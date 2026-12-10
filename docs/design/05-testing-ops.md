@@ -8,6 +8,8 @@
 | **Revision** | 1.0 |
 | **Audience** | Engineering, QA, DevOps, product |
 
+> **Current operational status:** the detailed [operations and security plan](../operations.md) distinguishes existing local/CI capabilities from proposed environments, KPIs, controls and runbooks. The sections below are design targets unless explicitly recorded as verified; they do not establish deployed services or tested recovery.
+
 ## 1. Quality gates
 
 Every change should pass:
