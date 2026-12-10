@@ -41,6 +41,8 @@
 
 - **D18 — PR check reporting:** use the required `verify` job summary for bounded test counts and step outcomes, with the PR Checks view as the live authority for separate CodeQL and branch-name workflows. Do not post comments or expose raw reports. A cancelled job or checkout failure can prevent the detailed summary; fork approval and CodeQL upload constraints remain visible as missing/failed checks. Status: proposed pending hosted verification; owner: Engineering/Security (unassigned).
 
+- **D19 — coding standards:** enforce a Google-inspired Prettier baseline on handwritten supported source/config files and type-aware promise rules on TS/TSX in the root project. Markdown, snapshots, lockfiles and generated files are excluded from formatting; framework and formatter exceptions and human-review rules are documented in [CONTRIBUTING](../../CONTRIBUTING.md). Status: proposed pending hosted verification; owner: Engineering (unassigned).
+
 ## Open questions
 
 | ID | Question | Why it matters | Proposed default / next step | Owner | Blocking? |

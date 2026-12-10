@@ -7,7 +7,9 @@ const match = /^(feat|chore|bug)\/[a-z0-9]+(?:-[a-z0-9]+)*$/.exec(branchName);
 const valid = match !== null && match[0] === branchName;
 
 if (!valid) {
-  console.error('Invalid branch name. Use feat/, chore/ or bug/ followed by lowercase words or numbers separated by single hyphens. Example: bug/fix-year-selection');
+  console.error(
+    'Invalid branch name. Use feat/, chore/ or bug/ followed by lowercase words or numbers separated by single hyphens. Example: bug/fix-year-selection',
+  );
   process.exitCode = 1;
 } else {
   console.log('Branch name follows the convention.');

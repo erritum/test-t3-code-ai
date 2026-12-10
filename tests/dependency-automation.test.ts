@@ -3,14 +3,29 @@ import { describe, expect, it } from 'vitest';
 import { parse } from 'yaml';
 import { z } from 'zod';
 
-const step = z.object({ name: z.string().optional(), run: z.string().optional(), uses: z.string().optional(), with: z.record(z.string(), z.unknown()).optional() });
+const step = z.object({
+  name: z.string().optional(),
+  run: z.string().optional(),
+  uses: z.string().optional(),
+  with: z.record(z.string(), z.unknown()).optional(),
+});
 const workflow = z.object({
-  on: z.object({ schedule: z.array(z.object({ cron: z.string() })), workflow_dispatch: z.unknown() }).passthrough(),
-  jobs: z.object({ propose: z.object({ if: z.string(), permissions: z.object({ contents: z.string(), 'pull-requests': z.string() }), steps: z.array(step) }) }),
+  on: z
+    .object({ schedule: z.array(z.object({ cron: z.string() })), workflow_dispatch: z.unknown() })
+    .passthrough(),
+  jobs: z.object({
+    propose: z.object({
+      if: z.string(),
+      permissions: z.object({ contents: z.string(), 'pull-requests': z.string() }),
+      steps: z.array(step),
+    }),
+  }),
 });
 
 describe('dependency update automation configuration', () => {
-  const config = workflow.parse(parse(readFileSync('.github/workflows/dependency-updates.yml', 'utf8')));
+  const config = workflow.parse(
+    parse(readFileSync('.github/workflows/dependency-updates.yml', 'utf8')),
+  );
   const job = config.jobs.propose;
   it('runs weekly and permits manual execution only for main', () => {
     expect(config.on.schedule).toEqual([{ cron: '23 4 * * 0' }]);
@@ -31,6 +46,7 @@ describe('dependency update automation configuration', () => {
   });
   it('uses limited job-level write permissions and SHA-pinned actions', () => {
     expect(job.permissions).toEqual({ contents: 'write', 'pull-requests': 'write' });
-    for (const item of job.steps.filter((item) => item.uses)) expect(item.uses).toMatch(/@[a-f0-9]{40}$/);
+    for (const item of job.steps.filter((item) => item.uses))
+      expect(item.uses).toMatch(/@[a-f0-9]{40}$/);
   });
 });

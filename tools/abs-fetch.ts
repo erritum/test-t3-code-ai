@@ -4,15 +4,25 @@ export const MAX_RESPONSE_BYTES = 10_000_000;
 /** Fetch only the official HTTPS endpoint; never follow redirects. */
 export async function fetchAbsCsv(url: string, fetchImpl: typeof fetch = fetch): Promise<Buffer> {
   const parsed = new URL(url);
-  if (parsed.protocol !== 'https:' || parsed.hostname !== ABS_HOST || parsed.port || parsed.username || parsed.password) {
+  if (
+    parsed.protocol !== 'https:' ||
+    parsed.hostname !== ABS_HOST ||
+    parsed.port ||
+    parsed.username ||
+    parsed.password
+  ) {
     throw new Error('Invalid ABS source URL');
   }
   const response = await fetchImpl(url, {
-    headers: { Accept: 'application/vnd.sdmx.data+csv;version=1.0.0;labels=both', 'User-Agent': 'ABS-Statistics-Explorer/0.1' },
+    headers: {
+      Accept: 'application/vnd.sdmx.data+csv;version=1.0.0;labels=both',
+      'User-Agent': 'ABS-Statistics-Explorer/0.1',
+    },
     redirect: 'error',
     signal: AbortSignal.timeout(30_000),
   });
-  if (response.redirected || (response.status >= 300 && response.status < 400)) throw new Error('ABS redirects are not allowed');
+  if (response.redirected || (response.status >= 300 && response.status < 400))
+    throw new Error('ABS redirects are not allowed');
   if (!response.ok) throw new Error(`ABS returned HTTP ${response.status}`);
   if (!response.body) throw new Error('ABS returned an empty response');
 

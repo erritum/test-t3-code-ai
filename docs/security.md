@@ -38,7 +38,7 @@ For PRs the summary records both the validated PR head SHA and GitHub's tested c
 
 This approach writes no PR comments and uses no write token, so no separate comment permission is needed for forks. Fork workflows can still require approval, be restricted, or fail CodeQL upload; inspect their actual checks and do not interpret absent checks as passes. The reporter only includes allowlisted statuses, validated identifiers and bounded numeric counts from Vitest; it never publishes the raw report, test names, failures or arbitrary PR text. Existing job logs remain governed by GitHub access and may contain their own output. Do not publish secrets or sensitive findings. PR code can modify its own CI workflow, so protect workflow changes with appropriate review.
 
-To reproduce the individual checks locally run `pnpm typecheck`, `pnpm lint`, `pnpm security:secrets`, `pnpm security:audit`, `pnpm test` and `pnpm build`; [README](../README.md#checks-and-build) documents the optional web smoke test. Local commands do not run hosted CodeQL or provide evidence for unconfigured tests.
+To reproduce the individual checks locally run `pnpm format:check`, `pnpm typecheck`, `pnpm lint`, `pnpm security:secrets`, `pnpm security:audit`, `pnpm test` and `pnpm build`; [README](../README.md#checks-and-build) documents the optional web smoke test. Local commands do not run hosted CodeQL or provide evidence for unconfigured tests.
 
 ## ASD Essentials mapping and other jurisdictions
 

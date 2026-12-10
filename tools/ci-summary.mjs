@@ -1,10 +1,16 @@
 import { appendFileSync, readFileSync } from 'node:fs';
 import { pathToFileURL } from 'node:url';
 
-const outcomes = new Map([['success', 'Passed'], ['failure', 'Failed'], ['skipped', 'Skipped'], ['cancelled', 'Cancelled']]);
+const outcomes = new Map([
+  ['success', 'Passed'],
+  ['failure', 'Failed'],
+  ['skipped', 'Skipped'],
+  ['cancelled', 'Cancelled'],
+]);
 const status = (value) => outcomes.get(value) ?? 'Not run or unavailable';
-const fullMatch = (pattern, value) => typeof value === 'string' && pattern.exec(value)?.[0] === value;
-const sha = (value) => fullMatch(/^[a-f0-9]{40}$/i, value) ? value : 'Unavailable';
+const fullMatch = (pattern, value) =>
+  typeof value === 'string' && pattern.exec(value)?.[0] === value;
+const sha = (value) => (fullMatch(/^[a-f0-9]{40}$/i, value) ? value : 'Unavailable');
 
 /** Only fixed labels, allowlisted outcomes, validated SHAs and numeric counts enter the summary. */
 export function buildSummary(env, report) {
@@ -21,23 +27,40 @@ export function buildSummary(env, report) {
     ['Node setup', status(env.NODE_STATUS)],
     ['Dependency installation', status(env.INSTALL_STATUS)],
     ['Typecheck', status(env.TYPE_STATUS)],
+    ['Formatting', status(env.FORMAT_STATUS)],
     ['Unit, data and security tests', status(env.TEST_STATUS)],
     ['Web production build', status(env.BUILD_STATUS)],
     ['Web E2E, native E2E and accessibility audits', 'Not configured in CI'],
     ['Branch name', 'See separate Branch name check'],
   ];
-  const allowedCounts = ['numTotalTests', 'numPassedTests', 'numFailedTests', 'numPendingTests', 'numTodoTests'];
-  const safeReport = report && allowedCounts.every((key) => Number.isSafeInteger(report[key]) && report[key] >= 0 && report[key] <= 1_000_000) &&
-    report.numPassedTests + report.numFailedTests + report.numPendingTests + report.numTodoTests <= report.numTotalTests;
-  const counts = ['success', 'failure'].includes(env.TEST_STATUS) && safeReport
-    ? `Vitest reported ${report.numTotalTests} tests: ${report.numPassedTests} passed, ${report.numFailedTests} failed, ${report.numPendingTests} pending/unfinished and ${report.numTodoTests} todo. Pending includes skips; suite or process errors may not appear in these counts.`
-    : 'Vitest counts unavailable.';
-  const run = fullMatch(/^\d+$/, env.GITHUB_RUN_ID) && fullMatch(/^[A-Za-z0-9_.-]+\/[A-Za-z0-9_.-]+$/, env.GITHUB_REPOSITORY)
-    ? `[Open this workflow run](https://github.com/${env.GITHUB_REPOSITORY}/actions/runs/${env.GITHUB_RUN_ID})`
-    : 'Workflow run link unavailable.';
-  const checksLink = fullMatch(/^\d+$/, env.PR_NUMBER) && fullMatch(/^[A-Za-z0-9_.-]+\/[A-Za-z0-9_.-]+$/, env.GITHUB_REPOSITORY)
-    ? `[Open PR Checks](https://github.com/${env.GITHUB_REPOSITORY}/pull/${env.PR_NUMBER}/checks)`
-    : 'PR Checks link unavailable.';
+  const allowedCounts = [
+    'numTotalTests',
+    'numPassedTests',
+    'numFailedTests',
+    'numPendingTests',
+    'numTodoTests',
+  ];
+  const safeReport =
+    report &&
+    allowedCounts.every(
+      (key) => Number.isSafeInteger(report[key]) && report[key] >= 0 && report[key] <= 1_000_000,
+    ) &&
+    report.numPassedTests + report.numFailedTests + report.numPendingTests + report.numTodoTests <=
+      report.numTotalTests;
+  const counts =
+    ['success', 'failure'].includes(env.TEST_STATUS) && safeReport
+      ? `Vitest reported ${report.numTotalTests} tests: ${report.numPassedTests} passed, ${report.numFailedTests} failed, ${report.numPendingTests} pending/unfinished and ${report.numTodoTests} todo. Pending includes skips; suite or process errors may not appear in these counts.`
+      : 'Vitest counts unavailable.';
+  const run =
+    fullMatch(/^\d+$/, env.GITHUB_RUN_ID) &&
+    fullMatch(/^[A-Za-z0-9_.-]+\/[A-Za-z0-9_.-]+$/, env.GITHUB_REPOSITORY)
+      ? `[Open this workflow run](https://github.com/${env.GITHUB_REPOSITORY}/actions/runs/${env.GITHUB_RUN_ID})`
+      : 'Workflow run link unavailable.';
+  const checksLink =
+    fullMatch(/^\d+$/, env.PR_NUMBER) &&
+    fullMatch(/^[A-Za-z0-9_.-]+\/[A-Za-z0-9_.-]+$/, env.GITHUB_REPOSITORY)
+      ? `[Open PR Checks](https://github.com/${env.GITHUB_REPOSITORY}/pull/${env.PR_NUMBER}/checks)`
+      : 'PR Checks link unavailable.';
   return [
     '# Test and security summary',
     `PR head: ${sha(env.PR_HEAD_SHA)}  `,
@@ -47,12 +70,18 @@ export function buildSummary(env, report) {
     checksLink,
     '',
     '## Security',
-    '| Check | Status |', '| --- | --- |',
+    '| Check | Status |',
+    '| --- | --- |',
     ...rows.slice(0, 7).map(([name, result]) => `| ${name} | ${result} |`),
-    '', '## Other checks', '| Check | Status |', '| --- | --- |',
+    '',
+    '## Other checks',
+    '| Check | Status |',
+    '| --- | --- |',
     ...rows.slice(7).map(([name, result]) => `| ${name} | ${result} |`),
-    '', counts,
-    '', 'The PR Checks view is authoritative for this commit, including the separate CodeQL and Branch name workflows. A summary belongs to one run; inspect the latest run for the current PR head. Skipped, unavailable or unconfigured checks are not passes.',
+    '',
+    counts,
+    '',
+    'The PR Checks view is authoritative for this commit, including the separate CodeQL and Branch name workflows. A summary belongs to one run; inspect the latest run for the current PR head. Skipped, unavailable or unconfigured checks are not passes.',
     '',
   ].join('\n');
 }
@@ -60,7 +89,11 @@ export function buildSummary(env, report) {
 if (process.argv[1] && import.meta.url === pathToFileURL(process.argv[1]).href) {
   let report = null;
   if (process.env.TEST_STATUS === 'success' || process.env.TEST_STATUS === 'failure') {
-    try { report = JSON.parse(readFileSync(process.env.VITEST_REPORT, 'utf8')); } catch { /* Missing or malformed reports are explicitly unavailable. */ }
+    try {
+      report = JSON.parse(readFileSync(process.env.VITEST_REPORT, 'utf8'));
+    } catch {
+      /* Missing or malformed reports are explicitly unavailable. */
+    }
   }
   appendFileSync(process.env.GITHUB_STEP_SUMMARY, buildSummary(process.env, report));
 }

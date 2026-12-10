@@ -1,5 +1,9 @@
 import { chromium } from '@playwright/test';
-const browser = await chromium.launch({ executablePath: process.env.CHROME_PATH || 'C:/Program Files/Google/Chrome/Application/chrome.exe', headless: true });
+const browser = await chromium.launch({
+  executablePath:
+    process.env.CHROME_PATH || 'C:/Program Files/Google/Chrome/Application/chrome.exe',
+  headless: true,
+});
 const page = await browser.newPage();
 const baseUrl = process.env.E2E_BASE_URL || 'http://localhost:8081';
 await page.goto(baseUrl, { waitUntil: 'networkidle', timeout: 120000 });
@@ -7,14 +11,21 @@ await page.getByLabel('Search statistics').fill('inflation');
 await page.getByLabel('Open Consumer Price Index, all groups, Australia').click();
 // Regression: open the To-year list with its arrow and pick a different year.
 await page.getByRole('button', { name: 'Choose to year from list' }).click();
-await page.getByRole('listbox', { name: 'To year choices' }).getByRole('option', { name: '2024', exact: true }).click();
-if (await page.getByLabel('To year', { exact: true }).inputValue() !== '2024') throw new Error('Choosing a year from the To-year list did not update the field');
+await page
+  .getByRole('listbox', { name: 'To year choices' })
+  .getByRole('option', { name: '2024', exact: true })
+  .click();
+if ((await page.getByLabel('To year', { exact: true }).inputValue()) !== '2024')
+  throw new Error('Choosing a year from the To-year list did not update the field');
 await page.getByRole('button', { name: 'Apply range' }).click();
-if (!page.url().includes('end=2024-Q3')) throw new Error('Chosen To year was not applied to the chart URL');
+if (!page.url().includes('end=2024-Q3'))
+  throw new Error('Chosen To year was not applied to the chart URL');
 await page.getByText('Showing: 1948-Q3 to 2024-Q3').waitFor();
 await page.getByLabel('From year', { exact: true }).fill('2024');
-if (await page.getByLabel('From year', { exact: true }).count() !== 1) throw new Error('Expected one combined year control');
-if (await page.getByRole('option', { name: '2024', exact: true }).count() !== 1) throw new Error('Quarter year missing from combobox');
+if ((await page.getByLabel('From year', { exact: true }).count()) !== 1)
+  throw new Error('Expected one combined year control');
+if ((await page.getByRole('option', { name: '2024', exact: true }).count()) !== 1)
+  throw new Error('Quarter year missing from combobox');
 await page.getByRole('option', { name: '2024', exact: true }).click();
 await page.getByLabel('From quarter').selectOption('Q1');
 await page.getByLabel('To year', { exact: true }).fill('2024');
@@ -33,13 +44,18 @@ await page.goto(baseUrl, { waitUntil: 'networkidle' });
 await page.getByLabel('Search statistics').fill('unemployment');
 await page.getByRole('button', { name: 'Open Unemployment rate' }).click();
 await page.getByLabel('From year', { exact: true }).fill('1978');
-if (await page.getByLabel('From month').locator('option[value="01"]').count()) throw new Error('Off-range start month offered');
-if (await page.getByLabel('From month').inputValue() !== '02') throw new Error('First year did not clamp to the first available month');
+if (await page.getByLabel('From month').locator('option[value="01"]').count())
+  throw new Error('Off-range start month offered');
+if ((await page.getByLabel('From month').inputValue()) !== '02')
+  throw new Error('First year did not clamp to the first available month');
 await page.getByLabel('From year', { exact: true }).fill('');
 await page.getByLabel('From year', { exact: true }).pressSequentially('202');
 await page.getByLabel('From year', { exact: true }).press('ArrowDown');
 await page.getByLabel('From year', { exact: true }).press('Enter');
-if (await page.getByLabel('From year', { exact: true }).inputValue() !== '2020') throw new Error(`Combobox keyboard selection failed: ${await page.getByLabel('From year', { exact: true }).inputValue()}`);
+if ((await page.getByLabel('From year', { exact: true }).inputValue()) !== '2020')
+  throw new Error(
+    `Combobox keyboard selection failed: ${await page.getByLabel('From year', { exact: true }).inputValue()}`,
+  );
 await page.getByLabel('From year', { exact: true }).fill('2024');
 await page.getByLabel('From month').selectOption('01');
 await page.getByLabel('To year', { exact: true }).fill('2024');
@@ -51,18 +67,29 @@ if (!page.url().includes('series=unemployment-rate')) throw new Error('Wrong ser
 const rateDownload = page.waitForEvent('download');
 await page.getByRole('button', { name: 'Download CSV' }).click();
 const rateCsv = await rateDownload;
-if (rateCsv.suggestedFilename() !== 'abs-unemployment-rate-observations.csv') throw new Error('Wrong series CSV');
+if (rateCsv.suggestedFilename() !== 'abs-unemployment-rate-observations.csv')
+  throw new Error('Wrong series CSV');
 const fs = await import('node:fs/promises');
 const contents = await fs.readFile(await rateCsv.path(), 'utf8');
-if (!contents.includes('4.08967041') || !contents.includes('per cent') || contents.includes('2024-03')) throw new Error('Wrong rate export contents');
+if (
+  !contents.includes('4.08967041') ||
+  !contents.includes('per cent') ||
+  contents.includes('2024-03')
+)
+  throw new Error('Wrong rate export contents');
 await page.reload({ waitUntil: 'networkidle' });
 await page.getByLabel('From month').waitFor();
-if (await page.getByLabel('From year', { exact: true }).inputValue() !== '2024' || await page.getByLabel('From month').inputValue() !== '01') throw new Error('Monthly range not restored');
+if (
+  (await page.getByLabel('From year', { exact: true }).inputValue()) !== '2024' ||
+  (await page.getByLabel('From month').inputValue()) !== '01'
+)
+  throw new Error('Monthly range not restored');
 await page.getByLabel('From year', { exact: true }).fill('abcd');
 await page.getByRole('button', { name: 'Apply range' }).click();
 await page.getByText('Enter a four-digit year.').waitFor();
 await page.getByLabel('From month').selectOption('02');
-if (await page.getByLabel('From year', { exact: true }).inputValue() !== 'abcd') throw new Error('Changing month discarded an invalid typed year');
+if ((await page.getByLabel('From year', { exact: true }).inputValue()) !== 'abcd')
+  throw new Error('Changing month discarded an invalid typed year');
 await page.getByRole('button', { name: 'Apply range' }).click();
 if (!page.url().includes('start=2024-01')) throw new Error('Malformed year changed the chart');
 await page.getByLabel('From year', { exact: true }).fill('1977');
@@ -72,10 +99,12 @@ await page.getByLabel('From year', { exact: true }).fill('');
 await page.getByRole('button', { name: 'Apply range' }).click();
 await page.getByText('Enter a four-digit year.').waitFor();
 await page.getByLabel('From year', { exact: true }).fill('2024');
-if (await page.getByText('Enter a four-digit year.').count()) throw new Error('Typed year error did not clear');
+if (await page.getByText('Enter a four-digit year.').count())
+  throw new Error('Typed year error did not clear');
 await page.getByLabel('To year', { exact: true }).fill('1977');
 await page.getByRole('button', { name: 'Full returned range' }).click();
-if (await page.getByLabel('To year', { exact: true }).inputValue() !== '2026') throw new Error('Full range did not reset invalid typed year');
+if ((await page.getByLabel('To year', { exact: true }).inputValue()) !== '2026')
+  throw new Error('Full range did not reset invalid typed year');
 await page.getByLabel('From year', { exact: true }).fill('2024');
 await page.getByLabel('To year', { exact: true }).fill('2024');
 await page.getByLabel('From month').selectOption('01');
@@ -86,28 +115,43 @@ await page.getByRole('button', { name: 'Apply range' }).click();
 await page.getByText(/Choose a start on or before the end/).waitFor();
 if (!page.url().includes('start=2024-01')) throw new Error('Invalid range changed the chart');
 await page.getByLabel('From month').selectOption('01');
-if (await page.getByText(/Choose a start on or before the end/).count()) throw new Error('Error not cleared on correction');
+if (await page.getByText(/Choose a start on or before the end/).count())
+  throw new Error('Error not cleared on correction');
 await page.getByRole('button', { name: 'Full returned range' }).click();
 await page.getByText(/Showing: 1978-02 to/).waitFor();
 await page.getByRole('button', { name: /Back to discover/ }).click();
 await page.getByLabel('Search statistics').fill('gdp');
 await page.getByRole('button', { name: 'Open Gross domestic product' }).click();
-await page.getByText('million Australian dollars · quarterly · vertical axis starts at zero').waitFor();
+await page
+  .getByText('million Australian dollars · quarterly · vertical axis starts at zero')
+  .waitFor();
 // On narrow layouts the From list overlaps the To controls; both must remain clickable.
 await page.setViewportSize({ width: 390, height: 844 });
 await page.goto(baseUrl, { waitUntil: 'networkidle' });
 await page.getByLabel('Open Consumer Price Index, all groups, Australia').click();
 await page.getByRole('button', { name: 'Choose from year from list' }).click();
-await page.getByRole('listbox', { name: 'From year choices' }).getByRole('option', { name: '2023', exact: true }).click();
-if (await page.getByLabel('From year', { exact: true }).inputValue() !== '2023') throw new Error('Narrow From-year list selection failed');
+await page
+  .getByRole('listbox', { name: 'From year choices' })
+  .getByRole('option', { name: '2023', exact: true })
+  .click();
+if ((await page.getByLabel('From year', { exact: true }).inputValue()) !== '2023')
+  throw new Error('Narrow From-year list selection failed');
 await page.getByRole('button', { name: 'Choose to year from list' }).click();
-await page.getByRole('listbox', { name: 'To year choices' }).getByRole('option', { name: '2024', exact: true }).click();
-if (await page.getByLabel('To year', { exact: true }).inputValue() !== '2024') throw new Error('Narrow To-year list selection failed');
+await page
+  .getByRole('listbox', { name: 'To year choices' })
+  .getByRole('option', { name: '2024', exact: true })
+  .click();
+if ((await page.getByLabel('To year', { exact: true }).inputValue()) !== '2024')
+  throw new Error('Narrow To-year list selection failed');
 await page.getByRole('button', { name: 'Apply range' }).click();
-if (!page.url().includes('start=2023-Q3') || !page.url().includes('end=2024-Q3')) throw new Error('Narrow selected range was not applied');
+if (!page.url().includes('start=2023-Q3') || !page.url().includes('end=2024-Q3'))
+  throw new Error('Narrow selected range was not applied');
 await page.reload({ waitUntil: 'networkidle' });
-if (await page.getByLabel('To year', { exact: true }).inputValue() !== '2024') throw new Error('Selected To year was not restored');
+if ((await page.getByLabel('To year', { exact: true }).inputValue()) !== '2024')
+  throw new Error('Selected To year was not restored');
 await page.goto(`${baseUrl}/?series=unknown`, { waitUntil: 'networkidle' });
 await page.getByText(/chart link is invalid or unavailable/).waitFor();
-console.log('Web smoke passed: CPI, monthly unemployment, GDP, ranges, tables, CSV content and URL reload');
+console.log(
+  'Web smoke passed: CPI, monthly unemployment, GDP, ranges, tables, CSV content and URL reload',
+);
 await browser.close();
