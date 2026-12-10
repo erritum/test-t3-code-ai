@@ -29,6 +29,8 @@ export function parseSeries(csv: string, definition: SeriesDefinition, provenanc
     if (periodIndex(row.TIME_PERIOD, definition.frequency) === null || periods.has(row.TIME_PERIOD)) throw new Error(`Invalid or duplicate period: ${row.TIME_PERIOD}`);
     periods.add(row.TIME_PERIOD);
     const value = row.OBS_VALUE === '' ? null : Number(row.OBS_VALUE);
+    // The optional fractional group starts with a dot, so its digits cannot overlap the integer.
+    // eslint-disable-next-line security/detect-unsafe-regex
     if (value !== null && (!Number.isFinite(value) || value < 0 || !/^\d+(?:\.\d+)?$/.test(row.OBS_VALUE))) throw new Error(`Invalid value at ${row.TIME_PERIOD}`);
     const attributeNames = definition.columns.filter((key) => !['DATAFLOW', ...dimensionNames, 'TIME_PERIOD', 'OBS_VALUE', 'OBS_STATUS', 'OBS_COMMENT'].includes(key));
     observations.push({ period: row.TIME_PERIOD, value, valueText: row.OBS_VALUE, status: row.OBS_STATUS, comment: row.OBS_COMMENT, attributes: Object.fromEntries(attributeNames.map((key) => [key, row[key]])) });

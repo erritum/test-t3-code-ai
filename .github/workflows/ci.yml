@@ -1,19 +1,55 @@
 name: CI
-on: [push, pull_request]
+on:
+  push:
+  pull_request:
+  merge_group:
+    types: [checks_requested]
+  workflow_dispatch:
+  schedule:
+    - cron: '17 2 * * 1'
+permissions:
+  contents: read
 jobs:
   verify:
     runs-on: ubuntu-latest
     steps:
-      - uses: actions/checkout@v4
-      - uses: pnpm/action-setup@v4
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4
+        with:
+          persist-credentials: false
+      - uses: pnpm/action-setup@f40ffcd9367d9f12939873eb1018b921a783ffaa # v4
         with:
           version: 10.34.9
-      - uses: actions/setup-node@v4
+      - uses: actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020 # v4
         with:
           node-version-file: .nvmrc
           cache: pnpm
       - run: pnpm install --frozen-lockfile
       - run: pnpm typecheck
-      - run: pnpm lint
+      - name: Static analysis and lint
+        id: security_lint
+        run: pnpm lint
+      - name: Secret scan
+        id: security_secrets
+        run: pnpm security:secrets
+      - name: Dependency audit (high and critical)
+        id: security_audit
+        run: pnpm security:audit
       - run: pnpm test
       - run: pnpm build
+      - name: Summarise security checks
+        if: always()
+        env:
+          STATIC_STATUS: ${{ steps.security_lint.outcome }}
+          SECRET_STATUS: ${{ steps.security_secrets.outcome }}
+          AUDIT_STATUS: ${{ steps.security_audit.outcome }}
+        run: |
+          {
+            echo '## Security checks in verify'
+            echo '| Check | Status |'
+            echo '| --- | --- |'
+            echo "| Security lint | ${STATIC_STATUS:-not run} |"
+            echo "| Secret scan | ${SECRET_STATUS:-not run} |"
+            echo "| Dependency audit (high/critical) | ${AUDIT_STATUS:-not run} |"
+            echo ''
+            echo 'CodeQL runs separately: see the CodeQL checks. DAST, penetration testing and native security testing are not configured.'
+          } >> "$GITHUB_STEP_SUMMARY"

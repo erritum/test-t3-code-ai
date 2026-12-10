@@ -33,6 +33,8 @@ export function parseCpi(csv: string, provenance: Pick<Snapshot, 'retrievedAt' |
     }
     periods.add(row.TIME_PERIOD);
     const value = row.OBS_VALUE === '' ? null : Number(row.OBS_VALUE);
+    // The optional fractional group starts with a dot, so its digits cannot overlap the integer.
+    // eslint-disable-next-line security/detect-unsafe-regex
     if (value !== null && (!Number.isFinite(value) || value < 0 || !/^\d+(?:\.\d+)?$/.test(row.OBS_VALUE))) {
       throw new Error(`Invalid CPI value at ${row.TIME_PERIOD}`);
     }
