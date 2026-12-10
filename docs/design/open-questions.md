@@ -43,6 +43,8 @@
 
 - **D19 — coding standards:** enforce a Google-inspired Prettier baseline on handwritten supported source/config files and type-aware promise rules on TS/TSX in the root project. Markdown, snapshots, lockfiles and generated files are excluded from formatting; framework and formatter exceptions and human-review rules are documented in [CONTRIBUTING](../../CONTRIBUTING.md). Status: proposed pending hosted verification; owner: Engineering (unassigned).
 
+- **D20 — scoped fingerprint patch:** temporarily override only `@expo/fingerprint@0.22.0` to `minimatch` 11.0.12 to remediate two moderate advisories. This crosses the declared upstream range and requires ongoing Expo compatibility review; remove it when a compatible upstream release is available. Three `css-what` advisories remain without an Expo-verified fix. See [dependency maintenance](../dependency-maintenance.md). Status: proposed pending PR and hosted checks; owner: Engineering/Security (unassigned).
+
 ## Open questions
 
 | ID | Question | Why it matters | Proposed default / next step | Owner | Blocking? |
