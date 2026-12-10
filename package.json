@@ -2,6 +2,9 @@
   "name": "abs-statistics-explorer",
   "private": true,
   "packageManager": "pnpm@10.34.9",
+  "engines": {
+    "node": "^26.15.0"
+  },
   "scripts": {
     "dev": "pnpm --filter explorer start",
     "web": "pnpm --filter explorer web",
@@ -16,7 +19,7 @@
   "devDependencies": {
     "@eslint/js": "^9.39.0",
     "@playwright/test": "^1.65.2",
-    "@types/node": "^24.0.0",
+    "@types/node": "^26.6.11",
     "csv-parse": "^6.1.0",
     "eslint": "^9.39.0",
     "globals": "^16.0.0",
