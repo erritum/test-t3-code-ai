@@ -1,0 +1,44 @@
+# Dependency maintenance
+
+This is a point-in-time review, not a claim that every vulnerability is known or that the application is secure. Review with [security](security.md) and [operations](operations.md). Security and engineering owners are **unassigned**; assign them before beta.
+
+## Version and advisory review — 10 December 2026
+
+| Area | Before → selected version | Decision / verification |
+| --- | --- | --- |
+| Node / pnpm | Node 26.15.0 CI, 26.14+ local; pnpm 10.34.9 → unchanged | Node 26 is current LTS; retain pnpm 10 and the existing lockfile format. Evaluate pnpm major upgrades separately. |
+| Expo / client | Expo 58.1.2, React/DOM 19.3.0, React Native 0.88.2, RN Web 0.21.4, SVG 15.16.0, picker 2.11.4, Metro runtime 58.0.19 and status bar 58.0.6 → unchanged | These match Expo SDK 58's installed compatibility map. Newer individual releases are not automatically assumed compatible. Upgrade Expo and its native dependencies together, with device/build verification. |
+| Ingestion | `csv-parse` 6.2.1 → 7.0.3 | Addresses [GHSA-8cw4-87c7-c6xx](https://github.com/advisories/GHSA-8cw4-87c7-c6xx). Schema/duplicate-header and source-data tests must pass; source data must not be changed as a side effect. |
+| Lint / test | ESLint 9.39.5 → 10.16.0, `@eslint/js` 9.39.5 → 10.0.1, globals 16.5.0 → 17.15.0, Vitest 4.1.12 → 5.1.2; YAML 2.9.1 added for workflow configuration tests | Tested locally with Node 26.14; verify hosted CI before merging. |
+| Other tooling | TypeScript 5.9.3, typescript-eslint 8.75.0, Playwright 1.65.2, tsx 4.23.15, Zod 4.6.7, Secretlint 14.1.0 and ESLint security plugin 4.2.1 → unchanged | TypeScript 7 is outside the installed typescript-eslint peer range; review separately. Review tool updates and breaking changes regularly. |
+| GitHub Actions | checkout → 7.0.1; setup-node → 7.2.0; upload-artifact → 7.0.2; pnpm/action-setup → 6.1.1. CodeQL v4 unchanged | Actions are pinned to full commit SHAs. Hosted verification is required; update the SHA only after verifying the upstream release. |
+
+At review time `pnpm audit` returned **0 critical, 0 high and 5 moderate** advisories. The csv-parse advisory above is addressed; two remaining advisories involve Expo fingerprint's `minimatch` range and three involve `react-native-svg` → `css-select` → `css-what`. Their fixes require crossing transitive major-version ranges. Reachability and overrides have not been established; do not force them across major versions without upstream compatibility and native/SVG tests. Triage, monitor upstream fixes, and document owner/risk/expiry before a release. Advisory counts change over time; run the audit again rather than relying on this snapshot.
+
+## Recommendation and automation
+
+**Decision:** weekly, range-constrained lockfile update PRs; daily advisory checks; manual/on-demand execution for urgent work. Do not silently update dependencies on every push to `main` or auto-merge. PR CI continues to validate the committed lockfile on every push/PR; the daily scheduled `verify` job includes the high/critical audit gate. Review moderate findings too: they are not blocked by the current gate. GitHub notifications and a named triage owner are not yet configured or verified; do not assume failures are noticed automatically.
+
+The [dependency update workflow](../.github/workflows/dependency-updates.yml) runs Sundays at 04:23 UTC and supports **Run workflow** from Actions on `main`. It checks out `main`, runs `pnpm update -r --include-workspace-root --lockfile-only --no-save --ignore-scripts --ignore-pnpmfile`, and opens/updates a PR containing only `pnpm-lock.yaml` on the reserved `chore/13-automated-dependency-updates` branch. It does not directly push `main`, approve or merge. The branch passes the existing naming policy. Keep this branch reserved for the bot: later runs can update or close its PR when changes are no longer needed. Concurrency prevents overlapping update runs.
+
+**Activation prerequisites:** an administrator must allow GitHub Actions to create pull requests in repository **Settings → Actions → General → Workflow permissions**. This setting is currently off; it also mentions approval permissions, but this workflow has no auto-approval step. Review the security implications before enabling. GitHub may hold PR workflows created by `GITHUB_TOKEN` for a maintainer to approve; check the PR Actions banner, then require existing **Branch name** and **verify** checks and review before merging. The job requests `contents: write` and `pull-requests: write` only for this trusted `main` job, does not execute package lifecycle scripts or pnpm hooks, and does not persist checkout credentials. It has not yet been verified creating a hosted PR. A failed update or insufficient permission fails the workflow; inspect the Actions run, don't bypass gates, and create a manual PR if needed.
+
+The schedule covers only updates within declared ranges. Coordinated Expo/React Native and Node/pnpm major upgrades, GitHub Action SHA updates, and fixes outside current ranges require a separate manual reviewed PR. Security advisories need prompt human triage: daily CI audit is not an instant advisory trigger, and Dependabot security updates/alerts were disabled when checked. Evaluate an advisory notification service or GitHub App before relying on event-driven alerts; bot-created branches must satisfy the existing naming policy, and no unreviewed automatic merging is allowed.
+
+### Manual path
+
+From a clean, dedicated `chore/…` worktree based on current `origin/main`:
+
+```sh
+pnpm update -r --include-workspace-root --lockfile-only --no-save --ignore-scripts --ignore-pnpmfile
+pnpm install --frozen-lockfile
+pnpm --filter explorer exec expo install --check
+pnpm typecheck
+pnpm lint
+pnpm security:secrets
+pnpm security:audit
+pnpm test
+pnpm build
+```
+
+Inspect `git diff` and advisories, run applicable web and native smoke/build tests, and submit a PR. Use `pnpm add`/Expo's supported upgrade guidance deliberately for changes outside existing ranges, updating `.nvmrc`, `engines`, CI pins, manifests, lockfile and docs together as applicable. Never commit updated ABS snapshots incidentally. For an urgent critical/high advisory, the security owner should triage immediately, assess exposure, prepare a narrowly scoped patch and follow the same review/test gates; record a time-limited exception if blocked. If an upgrade fails, revert its PR/commit or deploy the previously approved artefact rather than forcing it through. To pause automation, disable the workflow in Actions; no deployed release process exists yet. See [operations](operations.md) for escalation and rollback limitations.
