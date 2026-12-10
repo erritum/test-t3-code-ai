@@ -99,9 +99,21 @@ describe('CI summary', () => {
       PR_NUMBER: '3',
       SECRET_STATUS: 'cancelled',
     });
-    expect(text).toContain('https://github.com/owner/repo/actions/runs/42');
+    expect(text).toContain('(https://github.com/owner/repo/actions/runs/42/attempts/2)');
     expect(text).toContain('https://github.com/owner/repo/pull/3/checks');
     expect(text).toContain('Run attempt: 2');
     expect(text).toContain('| Secret scan | Cancelled |');
+  });
+  it('falls back to the latest run link when the attempt is missing or invalid', () => {
+    for (const attempt of ['', '0', '2\nforged-attempt']) {
+      const text = summarise({
+        GITHUB_REPOSITORY: 'owner/repo',
+        GITHUB_RUN_ID: '42',
+        GITHUB_RUN_ATTEMPT: attempt,
+      });
+      expect(text).toContain('Run attempt: Unavailable');
+      expect(text).toContain('(https://github.com/owner/repo/actions/runs/42)');
+      expect(text).not.toContain('forged-attempt');
+    }
   });
 });
