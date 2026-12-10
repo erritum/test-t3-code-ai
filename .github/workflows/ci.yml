@@ -36,7 +36,8 @@ jobs:
       - name: Typecheck
         id: typecheck
         if: ${{ !cancelled() && steps.install.outcome == 'success' }}
-        run: pnpm typecheck
+        # Temporary hosted verification fixture. Do not merge.
+        run: exit 1
       - name: Formatting check
         id: format
         if: ${{ !cancelled() && steps.install.outcome == 'success' }}
