@@ -13,18 +13,28 @@ jobs:
   verify:
     runs-on: ubuntu-latest
     steps:
-      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+      - name: Checkout
+        id: checkout
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:
           persist-credentials: false
-      - uses: pnpm/action-setup@73e46992e05b19abd31f2f3c20e0e7370d762115 # v6.1.1
+      - name: Set up pnpm
+        id: pnpm_setup
+        uses: pnpm/action-setup@73e46992e05b19abd31f2f3c20e0e7370d762115 # v6.1.1
         with:
           version: 10.34.9
-      - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
+      - name: Set up Node
+        id: node_setup
+        uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
         with:
           node-version-file: .nvmrc
           cache: pnpm
-      - run: pnpm install --frozen-lockfile
-      - run: pnpm typecheck
+      - name: Frozen install
+        id: install
+        run: pnpm install --frozen-lockfile
+      - name: Typecheck
+        id: typecheck
+        run: pnpm typecheck
       - name: Static analysis and lint
         id: security_lint
         run: pnpm lint
@@ -48,6 +58,7 @@ jobs:
           sha256sum pnpm-lock.yaml "$RUNNER_TEMP/abs-source-sbom.cdx.json" >> "$RUNNER_TEMP/abs-sbom-provenance.txt"
       # Only publish SBOMs for the trusted main ref; PR lockfiles are untrusted.
       - name: Upload source dependency SBOM
+        id: security_sbom_upload
         if: github.ref == 'refs/heads/main' && github.event_name != 'pull_request'
         uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
         with:
@@ -57,24 +68,35 @@ jobs:
             ${{ runner.temp }}/abs-sbom-provenance.txt
           if-no-files-found: error
           retention-days: 14
-      - run: pnpm test
-      - run: pnpm build
-      - name: Summarise security checks
+      - name: Unit, data and security tests
+        id: tests
+        run: |
+          rm -f "$RUNNER_TEMP/vitest-summary.json"
+          pnpm test --reporter=default --reporter=json --outputFile.json="$RUNNER_TEMP/vitest-summary.json"
+      - name: Web build
+        id: build
+        run: pnpm build
+      - name: Summarise tests and security checks
         if: always()
         env:
+          PR_HEAD_SHA: ${{ github.event.pull_request.head.sha }}
+          PR_NUMBER: ${{ github.event.pull_request.number }}
+          CHECKOUT_STATUS: ${{ steps.checkout.outcome }}
+          PNPM_STATUS: ${{ steps.pnpm_setup.outcome }}
+          NODE_STATUS: ${{ steps.node_setup.outcome }}
+          INSTALL_STATUS: ${{ steps.install.outcome }}
+          TYPE_STATUS: ${{ steps.typecheck.outcome }}
           STATIC_STATUS: ${{ steps.security_lint.outcome }}
           SECRET_STATUS: ${{ steps.security_secrets.outcome }}
           AUDIT_STATUS: ${{ steps.security_audit.outcome }}
           SBOM_STATUS: ${{ steps.security_sbom.outcome }}
+          SBOM_UPLOAD_STATUS: ${{ steps.security_sbom_upload.outcome }}
+          TEST_STATUS: ${{ steps.tests.outcome }}
+          BUILD_STATUS: ${{ steps.build.outcome }}
+          VITEST_REPORT: ${{ runner.temp }}/vitest-summary.json
         run: |
-          {
-            echo '## Security checks in verify'
-            echo '| Check | Status |'
-            echo '| --- | --- |'
-            echo "| Security lint | ${STATIC_STATUS:-not run} |"
-            echo "| Secret scan | ${SECRET_STATUS:-not run} |"
-            echo "| Dependency audit (high/critical) | ${AUDIT_STATUS:-not run} |"
-            echo "| Source dependency SBOM | ${SBOM_STATUS:-not run} |"
-            echo ''
-            echo 'CodeQL runs separately: see the CodeQL checks. DAST, penetration testing and native security testing are not configured.'
-          } >> "$GITHUB_STEP_SUMMARY"
+          if [ -f tools/ci-summary.mjs ]; then
+            node tools/ci-summary.mjs
+          else
+            echo 'Test and security summary unavailable; inspect the current run and PR Checks.' >> "$GITHUB_STEP_SUMMARY"
+          fi
