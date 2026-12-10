@@ -6,7 +6,7 @@ import unemployment from '../data/unemployment-rate.json';
 import participation from '../data/participation-rate.json';
 import employment from '../data/employment-population-ratio.json';
 import gdp from '../data/gross-domestic-product.json';
-import { missingPeriods, observationsCsv, periodIndex, selectRange, type Snapshot } from '../../../packages/core/src/domain';
+import { missingPeriods, observationsCsv, periodIndex, selectRange, yearValidationError, type Snapshot } from '../../../packages/core/src/domain';
 import { seriesDefinitions } from '../../../packages/core/src/catalog';
 import { Chart } from './Chart';
 import { PeriodPicker } from './PeriodPicker';
@@ -53,6 +53,9 @@ export default function App() {
   const [end, setEnd] = useState(initial.end);
   const [draftStart, setDraftStart] = useState(initial.start);
   const [draftEnd, setDraftEnd] = useState(initial.end);
+  const [fromYearText, setFromYearText] = useState(initial.start.slice(0, 4));
+  const [toYearText, setToYearText] = useState(initial.end.slice(0, 4));
+  const [showYearErrors, setShowYearErrors] = useState(false);
   const [rangeError, setRangeError] = useState('');
   const [message, setMessage] = useState(initial.message);
   const [showTable, setShowTable] = useState(false);
@@ -88,6 +91,7 @@ export default function App() {
     const from = points[0].period;
     const to = points.at(-1)!.period;
     setSelectedId(id); setStart(from); setEnd(to); setDraftStart(from); setDraftEnd(to);
+    setFromYearText(from.slice(0, 4)); setToYearText(to.slice(0, 4)); setShowYearErrors(false);
     setShowTable(false); setMessage(''); setRangeError('');
     navigateDetail(true, from, to, id);
   }
@@ -97,8 +101,19 @@ export default function App() {
       setRangeError(`Choose a start on or before the end, within ${first} to ${last}.`);
       return;
     }
-    setStart(nextStart); setEnd(nextEnd); setDraftStart(nextStart); setDraftEnd(nextEnd); setRangeError(''); setMessage('');
+    setStart(nextStart); setEnd(nextEnd); setDraftStart(nextStart); setDraftEnd(nextEnd);
+    setFromYearText(nextStart.slice(0, 4)); setToYearText(nextEnd.slice(0, 4)); setShowYearErrors(false);
+    setRangeError(''); setMessage('');
     navigateDetail(true, nextStart, nextEnd);
+  }
+
+  function applyDraft() {
+    setShowYearErrors(true);
+    if (yearValidationError(fromYearText, first, last) || yearValidationError(toYearText, first, last)) {
+      setRangeError('Correct the year fields below before applying the range.');
+      return;
+    }
+    applyRange(draftStart, draftEnd);
   }
 
   function download() {
@@ -172,11 +187,11 @@ export default function App() {
           <View style={styles.chartCard}>
             <View style={styles.chartHeading}><View><Text style={styles.sectionKicker}>THE LONG VIEW</Text><Text accessibilityRole="header" style={styles.sectionTitle}>How it has changed</Text><Text style={styles.bodyMuted}>{definition.unit} · {definition.frequency} · vertical axis starts at zero</Text></View><Text style={styles.chartBadge}>ABS</Text></View>
             <View style={styles.rangeHeader}><Text style={styles.rangeTitle}>Choose a time range</Text><Button label="Full returned range" secondary onPress={() => applyRange(first, last)} /></View>
-            <Text style={styles.rangeHelp}>Select a year and {definition.frequency === 'monthly' ? 'month' : 'quarter'} for each end of the range. Available: {first} to {last}.</Text>
+            <Text style={styles.rangeHelp}>Type or select a year, then choose a {definition.frequency === 'monthly' ? 'month' : 'quarter'} for each end of the range. Available: {first} to {last}.</Text>
             <View style={styles.rangeRow}>
-              <PeriodPicker label="From" value={draftStart} first={first} last={last} frequency={definition.frequency} onChange={(value) => { setDraftStart(value); setRangeError(''); }} />
-              <PeriodPicker label="To" value={draftEnd} first={first} last={last} frequency={definition.frequency} onChange={(value) => { setDraftEnd(value); setRangeError(''); }} />
-              <Button label="Apply range" onPress={() => applyRange(draftStart, draftEnd)} />
+              <PeriodPicker label="From" value={draftStart} yearText={fromYearText} showYearErrors={showYearErrors} first={first} last={last} frequency={definition.frequency} onYearTextChange={(value) => { setFromYearText(value); setRangeError(''); }} onChange={(value) => { setDraftStart(value); setFromYearText(value.slice(0, 4)); setRangeError(''); }} />
+              <PeriodPicker label="To" value={draftEnd} yearText={toYearText} showYearErrors={showYearErrors} first={first} last={last} frequency={definition.frequency} onYearTextChange={(value) => { setToYearText(value); setRangeError(''); }} onChange={(value) => { setDraftEnd(value); setToYearText(value.slice(0, 4)); setRangeError(''); }} />
+              <Button label="Apply range" onPress={applyDraft} />
             </View>
             {rangeError ? <Text accessibilityRole="alert" accessibilityLiveRegion="polite" style={styles.rangeError}>{rangeError} The chart has not changed.</Text> : null}
             <Text accessibilityLiveRegion="polite" style={styles.rangeHelp}>Showing: {start} to {end}</Text>

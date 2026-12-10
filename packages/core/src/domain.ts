@@ -31,6 +31,15 @@ export function periodIndex(period: string, frequency: Frequency): number | null
   return match ? Number(match[1]) * 12 + Number(match[2]) - 1 : null;
 }
 
+/** Give actionable feedback without changing an invalid year to a different value. */
+export function yearValidationError(value: string, first: string, last: string): string {
+  if (!/^\d{4}$/.test(value)) return 'Enter a four-digit year.';
+  const firstYear = first.slice(0, 4);
+  const lastYear = last.slice(0, 4);
+  if (value < firstYear || value > lastYear) return `Choose a year from ${firstYear} to ${lastYear}.`;
+  return '';
+}
+
 /** Enumerate calendar periods inside the returned bounds, including possible gaps. */
 export function periodChoices(first: string, last: string, frequency: Frequency): string[] {
   const from = periodIndex(first, frequency);

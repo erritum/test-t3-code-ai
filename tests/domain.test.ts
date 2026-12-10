@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest';
-import { chartSegments, csvCell, missingPeriods, observationsCsv, periodChoices, periodIndex, quarterIndex, selectRange, type Observation } from '../packages/core/src/domain';
+import { chartSegments, csvCell, missingPeriods, observationsCsv, periodChoices, periodIndex, quarterIndex, selectRange, yearValidationError, type Observation } from '../packages/core/src/domain';
 import { parseCpi } from '../tools/parse-cpi';
 import { parseSeries } from '../tools/parse-series';
 import { seriesDefinitions } from '../packages/core/src/catalog';
@@ -13,6 +13,16 @@ const header = 'DATAFLOW,MEASURE: Measure,INDEX: Index,TSEST: Adjustment Type,RE
 const row = (period: string, value = '3.7', status = '', comment = '') => `ABS:CPI(2.0.0),1: Index numbers,10001: All groups CPI,10: Original,50: Australia,Q: Quarterly,${period},${value},IN: Index Numbers,${status},,${comment},25: Sep 2025 = 100.0`;
 const provenance = { retrievedAt: '2026-12-10T00:00:00Z', requestUrl: 'https://example.com', checksum: 'abc' };
 const observation = (period: string, value: number | null = 1, status = ''): Observation => ({ period, value, valueText: String(value ?? ''), status, comment: '', attributes: {} });
+
+describe('typed year validation', () => {
+  it('rejects empty, malformed and out-of-bounds years', () => {
+    for (const text of ['', '20', '20245', 'abcd', ' 2024']) expect(yearValidationError(text, '1978-02', '2026-10')).toBe('Enter a four-digit year.');
+    for (const text of ['1977', '2027']) expect(yearValidationError(text, '1978-02', '2026-10')).toBe('Choose a year from 1978 to 2026.');
+  });
+  it('accepts both boundary years and the years between them', () => {
+    for (const text of ['1978', '2024', '2026']) expect(yearValidationError(text, '1978-02', '2026-10')).toBe('');
+  });
+});
 
 describe('period selection', () => {
   it('enumerates only valid months at partial year boundaries including gaps', () => {
