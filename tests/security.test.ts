@@ -4,7 +4,21 @@ import { createRequire } from 'node:module';
 import { tmpdir } from 'node:os';
 import { dirname, join, resolve } from 'node:path';
 import { describe, expect, it } from 'vitest';
-import { csvCell } from '../packages/core/src/domain';
+import {
+  csvCell,
+  observationsCsv,
+  periodIndex,
+  quarterIndex,
+  trustedAbsUrl,
+  yearValidationError,
+} from '../packages/core/src/domain';
+import { seriesDefinitions } from '../packages/core/src/catalog';
+import snapshot from '../apps/explorer/data/cpi.json';
+import unemployment from '../apps/explorer/data/unemployment-rate.json';
+import participation from '../apps/explorer/data/participation-rate.json';
+import employment from '../apps/explorer/data/employment-population-ratio.json';
+import gdp from '../apps/explorer/data/gross-domestic-product.json';
+import { parse } from 'csv-parse/sync';
 
 const require = createRequire(import.meta.url);
 const secretlint = resolve(
@@ -17,6 +31,53 @@ const auditGate = resolve('tools/security-audit.mjs');
 
 // Synthetic values are assembled at runtime and are not real credentials.
 const fakeToken = () => 'gh' + 'p_' + 'a'.repeat(36);
+
+describe('untrusted source and range input', () => {
+  it('accepts configured official sources and rejects deceptive or unsafe URLs', () => {
+    for (const item of [snapshot, unemployment, participation, employment, gdp]) {
+      expect(trustedAbsUrl(item.requestUrl)).not.toBeNull();
+    }
+    for (const series of seriesDefinitions) expect(trustedAbsUrl(series.sourcePage)).not.toBeNull();
+    for (const value of [
+      'javascript:alert(1)',
+      'file:///etc/passwd',
+      'http://www.abs.gov.au/',
+      'https://www.abs.gov.au.evil.example/',
+      'https://www.abs.gov.au@evil.example/',
+      'https://data.api.abs.gov.au.evil.example/rest/data/x',
+      'https://data.api.abs.gov.au:444/rest/data/x',
+      'https://data.api.abs.gov.au/rest/other',
+      'https://user@www.abs.gov.au/',
+      'https://www.abs.gov.au/\nmalicious',
+      'not a url',
+      '',
+    ])
+      expect(trustedAbsUrl(value)).toBeNull();
+  });
+  it('rejects trailing newlines in years and periods instead of accepting partial matches', () => {
+    expect(yearValidationError('2024\n', '1978-02', '2026-10')).toBe('Enter a four-digit year.');
+    expect(quarterIndex('2024-Q1\n')).toBeNull();
+    expect(periodIndex('2024-01\n', 'monthly')).toBeNull();
+  });
+  it('omits untrusted source links and neutralises formula-like exported fields', () => {
+    const fake = { ...snapshot, requestUrl: 'javascript:alert(1)' };
+    const observation = {
+      ...snapshot.observations[0],
+      period: '=1+1',
+      valueText: '+42',
+      status: '@status',
+      comment: '\t=cmd',
+      attributes: { note: '=bad' },
+    };
+    const result = observationsCsv(fake, [observation], '=unit');
+    const rows = parse(result, { relax_column_count: true }) as string[][];
+    expect(rows[0][2]).toBe('Unrecognised source URL omitted');
+    expect(result).not.toContain('javascript:alert(1)');
+    expect(rows[4][1]).toBe("'=unit");
+    expect(rows[5].slice(0, 4)).toEqual(["'=1+1", "'+42", "'@status", "'\t=cmd"]);
+    expect(rows[5][4]).toBe('{"note":"=bad"}');
+  });
+});
 
 describe('security gates', () => {
   it('detects a synthetic credential without printing its value', () => {

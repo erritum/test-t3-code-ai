@@ -21,6 +21,7 @@ import {
   observationsCsv,
   periodIndex,
   selectRange,
+  trustedAbsUrl,
   yearValidationError,
   type Snapshot,
 } from '../../../packages/core/src/domain';
@@ -98,16 +99,33 @@ function Button({
 }
 
 function Link({ label, url }: { label: string; url: string }) {
+  const [failed, setFailed] = useState(false);
+  const safeUrl = trustedAbsUrl(url);
+  if (!safeUrl) {
+    return (
+      <Text accessibilityRole="alert" style={styles.bodyMuted}>
+        {label} unavailable: the source address is not recognised.
+      </Text>
+    );
+  }
   return (
-    <Text
-      accessibilityRole="link"
-      onPress={() => {
-        void Linking.openURL(url);
-      }}
-      style={styles.link}
-    >
-      {label} ↗
-    </Text>
+    <View>
+      <Text
+        accessibilityRole="link"
+        onPress={() => {
+          setFailed(false);
+          void Linking.openURL(safeUrl).catch(() => setFailed(true));
+        }}
+        style={styles.link}
+      >
+        {label} ↗
+      </Text>
+      {failed ? (
+        <Text accessibilityRole="alert" style={styles.bodyMuted}>
+          Could not open the source link. Please try again.
+        </Text>
+      ) : null}
+    </View>
   );
 }
 

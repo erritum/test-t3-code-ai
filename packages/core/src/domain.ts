@@ -20,7 +20,7 @@ export type Snapshot = {
 /** Statistical quarters have a natural, timezone-free ordering. */
 export function quarterIndex(period: string): number | null {
   const match = /^(\d{4})-Q([1-4])$/.exec(period);
-  return match ? Number(match[1]) * 4 + Number(match[2]) - 1 : null;
+  return match?.[0] === period ? Number(match[1]) * 4 + Number(match[2]) - 1 : null;
 }
 
 export type Frequency = 'monthly' | 'quarterly';
@@ -28,12 +28,12 @@ export type Frequency = 'monthly' | 'quarterly';
 export function periodIndex(period: string, frequency: Frequency): number | null {
   if (frequency === 'quarterly') return quarterIndex(period);
   const match = /^(\d{4})-(0[1-9]|1[0-2])$/.exec(period);
-  return match ? Number(match[1]) * 12 + Number(match[2]) - 1 : null;
+  return match?.[0] === period ? Number(match[1]) * 12 + Number(match[2]) - 1 : null;
 }
 
 /** Give actionable feedback without changing an invalid year to a different value. */
 export function yearValidationError(value: string, first: string, last: string): string {
-  if (!/^\d{4}$/.test(value)) return 'Enter a four-digit year.';
+  if (value.length !== 4 || !/^\d{4}$/.test(value)) return 'Enter a four-digit year.';
   const firstYear = first.slice(0, 4);
   const lastYear = last.slice(0, 4);
   if (value < firstYear || value > lastYear)
@@ -111,6 +111,25 @@ export function selectRange(
   );
 }
 
+/** Allow external navigation only to the ABS sites used by the catalogue. */
+export function trustedAbsUrl(value: string): string | null {
+  // Reject control characters and whitespace before URL normalisation can hide them.
+  // eslint-disable-next-line no-control-regex -- Control characters are deliberately rejected.
+  if (/[\u0000-\u0020\u007f]/.test(value)) return null;
+  try {
+    const parsed = new URL(value);
+    if (parsed.protocol !== 'https:' || parsed.port || parsed.username || parsed.password)
+      return null;
+    if (parsed.hostname === 'www.abs.gov.au') return parsed.href;
+    if (parsed.hostname === 'data.api.abs.gov.au' && parsed.pathname.startsWith('/rest/data/')) {
+      return parsed.href;
+    }
+    return null;
+  } catch {
+    return null;
+  }
+}
+
 /** Quote every field and neutralise spreadsheet formula prefixes in textual cells. */
 export function csvCell(value: string): string {
   const safe = /^[\s]*[=+\-@\t\r]/.test(value) ? `'${value}` : value;
@@ -122,8 +141,11 @@ export function observationsCsv(
   observations: Observation[],
   unit = 'Index number',
 ): string {
+  const sourceUrl = trustedAbsUrl(snapshot.requestUrl)
+    ? snapshot.requestUrl
+    : 'Unrecognised source URL omitted';
   const rows = [
-    ['Source', 'Australian Bureau of Statistics', snapshot.requestUrl],
+    ['Source', 'Australian Bureau of Statistics', sourceUrl],
     ['Dataflow', snapshot.dataflow, 'Series', snapshot.seriesKey],
     [
       'Retrieved',
