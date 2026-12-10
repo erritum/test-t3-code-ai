@@ -1,0 +1,2975 @@
+{
+  "dataflow": "ABS:ANA_AGG(1.0.0)",
+  "seriesKey": "M1.GPM.20.AUS.Q",
+  "retrievedAt": "2026-12-10T06:11:47.514Z",
+  "requestUrl": "https://data.api.abs.gov.au/rest/data/ABS,ANA_AGG,1.0.0/M1.GPM.20.AUS.Q?dimensionAtObservation=AllDimensions",
+  "checksum": "42f97f740989c28b8c5a81e379cb1d1274639c0ec0bc8f37a66bffc3acacd110",
+  "dimensions": {
+    "MEASURE": "M1: Chain volume measures",
+    "DATA_ITEM": "GPM: Gross domestic product",
+    "TSEST": "20: Seasonally Adjusted",
+    "REGION": "AUS: Australia",
+    "FREQ": "Q: Quarterly"
+  },
+  "observations": [
+    {
+      "period": "1959-Q3",
+      "value": 83388,
+      "valueText": "83388",
+      "status": "",
+      "comment": "",
+      "attributes": {
+        "UNIT_MEASURE": "AUD: Australian Dollars",
+        "UNIT_MULT": "6: Millions"
+      }
+    },
+    {
+      "period": "1959-Q4",
+      "value": 84176,
+      "valueText": "84176",
+      "status": "",
+      "comment": "",
+      "attributes": {
+        "UNIT_MEASURE": "AUD: Australian Dollars",
+        "UNIT_MULT": "6: Millions"
+      }
+    },
+    {
+      "period": "1960-Q1",
+      "value": 84599,
+      "valueText": "84599",
+      "status": "",
+      "comment": "",
+      "attributes": {
+        "UNIT_MEASURE": "AUD: Australian Dollars",
+        "UNIT_MULT": "6: Millions"
+      }
+    },
+    {
+      "period": "1960-Q2",
+      "value": 86908,
+      "valueText": "86908",
+      "status": "",
+      "comment": "",
+      "attributes": {
+        "UNIT_MEASURE": "AUD: Australian Dollars",
+        "UNIT_MULT": "6: Millions"
+      }
+    },
+    {
+      "period": "1960-Q3",
+      "value": 87104,
+      "valueText": "87104",
+      "status": "",
+      "comment": "",
+      "attributes": {
+        "UNIT_MEASURE": "AUD: Australian Dollars",
+        "UNIT_MULT": "6: Millions"
+      }
+    },
+    {
+      "period": "1960-Q4",
+      "value": 86928,
+      "valueText": "86928",
+      "status": "",
+      "comment": "",
+      "attributes": {
+        "UNIT_MEASURE": "AUD: Australian Dollars",
+        "UNIT_MULT": "6: Millions"
+      }
+    },
+    {
+      "period": "1961-Q1",
+      "value": 87207,
+      "valueText": "87207",
+      "status": "",
+      "comment": "",
+      "attributes": {
+        "UNIT_MEASURE": "AUD: Australian Dollars",
+        "UNIT_MULT": "6: Millions"
+      }
+    },
+    {
+      "period": "1961-Q2",
+      "value": 86249,
+      "valueText": "86249",
+      "status": "",
+      "comment": "",
+      "attributes": {
+        "UNIT_MEASURE": "AUD: Australian Dollars",
+        "UNIT_MULT": "6: Millions"
+      }
+    },
+    {
+      "period": "1961-Q3",
+      "value": 85627,
+      "valueText": "85627",
+      "status": "",
+      "comment": "",
+      "attributes": {
+        "UNIT_MEASURE": "AUD: Australian Dollars",
+        "UNIT_MULT": "6: Millions"
+      }
+    },
+    {
+      "period": "1961-Q4",
+      "value": 86608,
+      "valueText": "86608",
+      "status": "",
+      "comment": "",
+      "attributes": {
+        "UNIT_MEASURE": "AUD: Australian Dollars",
+        "UNIT_MULT": "6: Millions"
+      }
+    },
+    {
+      "period": "1962-Q1",
+      "value": 89039,
+      "valueText": "89039",
+      "status": "",
+      "comment": "",
+      "attributes": {
+        "UNIT_MEASURE": "AUD: Australian Dollars",
+        "UNIT_MULT": "6: Millions"
+      }
+    },
+    {
+      "period": "1962-Q2",
+      "value": 90749,
+      "valueText": "90749",
+      "status": "",
+      "comment": "",
+      "attributes": {
+        "UNIT_MEASURE": "AUD: Australian Dollars",
+        "UNIT_MULT": "6: Millions"
+      }
+    },
+    {
+      "period": "1962-Q3",
+      "value": 91473,
+      "valueText": "91473",
+      "status": "",
+      "comment": "",
+      "attributes": {
+        "UNIT_MEASURE": "AUD: Australian Dollars",
+        "UNIT_MULT": "6: Millions"
+      }
+    },
+    {
+      "period": "1962-Q4",
+      "value": 93114,
+      "valueText": "93114",
+      "status": "",
+      "comment": "",
+      "attributes": {
+        "UNIT_MEASURE": "AUD: Australian Dollars",
+        "UNIT_MULT": "6: Millions"
+      }
+    },
+    {
+      "period": "1963-Q1",
+      "value": 95278,
+      "valueText": "95278",
+      "status": "",
+      "comment": "",
+      "attributes": {
+        "UNIT_MEASURE": "AUD: Australian Dollars",
+        "UNIT_MULT": "6: Millions"
+      }
+    },
+    {
+      "period": "1963-Q2",
+      "value": 94046,
+      "valueText": "94046",
+      "status": "",
+      "comment": "",
+      "attributes": {
+        "UNIT_MEASURE": "AUD: Australian Dollars",
+        "UNIT_MULT": "6: Millions"
+      }
+    },
+    {
+      "period": "1963-Q3",
+      "value": 97902,
+      "valueText": "97902",
+      "status": "",
+      "comment": "",
+      "attributes": {
+        "UNIT_MEASURE": "AUD: Australian Dollars",
+        "UNIT_MULT": "6: Millions"
+      }
+    },
+    {
+      "period": "1963-Q4",
+      "value": 99991,
+      "valueText": "99991",
+      "status": "",
+      "comment": "",
+      "attributes": {
+        "UNIT_MEASURE": "AUD: Australian Dollars",
+        "UNIT_MULT": "6: Millions"
+      }
+    },
+    {
+      "period": "1964-Q1",
+      "value": 99828,
+      "valueText": "99828",
+      "status": "",
+      "comment": "",
+      "attributes": {
+        "UNIT_MEASURE": "AUD: Australian Dollars",
+        "UNIT_MULT": "6: Millions"
+      }
+    },
+    {
+      "period": "1964-Q2",
+      "value": 102294,
+      "valueText": "102294",
+      "status": "",
+      "comment": "",
+      "attributes": {
+        "UNIT_MEASURE": "AUD: Australian Dollars",
+        "UNIT_MULT": "6: Millions"
+      }
+    },
+    {
+      "period": "1964-Q3",
+      "value": 102924,
+      "valueText": "102924",
+      "status": "",
+      "comment": "",
+      "attributes": {
+        "UNIT_MEASURE": "AUD: Australian Dollars",
+        "UNIT_MULT": "6: Millions"
+      }
+    },
+    {
+      "period": "1964-Q4",
+      "value": 105833,
+      "valueText": "105833",
+      "status": "",
+      "comment": "",
+      "attributes": {
+        "UNIT_MEASURE": "AUD: Australian Dollars",
+        "UNIT_MULT": "6: Millions"
+      }
+    },
+    {
+      "period": "1965-Q1",
+      "value": 106749,
+      "valueText": "106749",
+      "status": "",
+      "comment": "",
+      "attributes": {
+        "UNIT_MEASURE": "AUD: Australian Dollars",
+        "UNIT_MULT": "6: Millions"
+      }
+    },
+    {
+      "period": "1965-Q2",
+      "value": 108411,
+      "valueText": "108411",
+      "status": "",
+      "comment": "",
+      "attributes": {
+        "UNIT_MEASURE": "AUD: Australian Dollars",
+        "UNIT_MULT": "6: Millions"
+      }
+    },
+    {
+      "period": "1965-Q3",
+      "value": 108087,
+      "valueText": "108087",
+      "status": "",
+      "comment": "",
+      "attributes": {
+        "UNIT_MEASURE": "AUD: Australian Dollars",
+        "UNIT_MULT": "6: Millions"
+      }
+    },
+    {
+      "period": "1965-Q4",
+      "value": 108359,
+      "valueText": "108359",
+      "status": "",
+      "comment": "",
+      "attributes": {
+        "UNIT_MEASURE": "AUD: Australian Dollars",
+        "UNIT_MULT": "6: Millions"
+      }
+    },
+    {
+      "period": "1966-Q1",
+      "value": 108056,
+      "valueText": "108056",
+      "status": "",
+      "comment": "",
+      "attributes": {
+        "UNIT_MEASURE": "AUD: Australian Dollars",
+        "UNIT_MULT": "6: Millions"
+      }
+    },
+    {
+      "period": "1966-Q2",
+      "value": 109527,
+      "valueText": "109527",
+      "status": "",
+      "comment": "",
+      "attributes": {
+        "UNIT_MEASURE": "AUD: Australian Dollars",
+        "UNIT_MULT": "6: Millions"
+      }
+    },
+    {
+      "period": "1966-Q3",
+      "value": 112626,
+      "valueText": "112626",
+      "status": "",
+      "comment": "",
+      "attributes": {
+        "UNIT_MEASURE": "AUD: Australian Dollars",
+        "UNIT_MULT": "6: Millions"
+      }
+    },
+    {
+      "period": "1966-Q4",
+      "value": 113374,
+      "valueText": "113374",
+      "status": "",
+      "comment": "",
+      "attributes": {
+        "UNIT_MEASURE": "AUD: Australian Dollars",
+        "UNIT_MULT": "6: Millions"
+      }
+    },
+    {
+      "period": "1967-Q1",
+      "value": 117811,
+      "valueText": "117811",
+      "status": "",
+      "comment": "",
+      "attributes": {
+        "UNIT_MEASURE": "AUD: Australian Dollars",
+        "UNIT_MULT": "6: Millions"
+      }
+    },
+    {
+      "period": "1967-Q2",
+      "value": 117637,
+      "valueText": "117637",
+      "status": "",
+      "comment": "",
+      "attributes": {
+        "UNIT_MEASURE": "AUD: Australian Dollars",
+        "UNIT_MULT": "6: Millions"
+      }
+    },
+    {
+      "period": "1967-Q3",
+      "value": 119839,
+      "valueText": "119839",
+      "status": "",
+      "comment": "",
+      "attributes": {
+        "UNIT_MEASURE": "AUD: Australian Dollars",
+        "UNIT_MULT": "6: Millions"
+      }
+    },
+    {
+      "period": "1967-Q4",
+      "value": 120888,
+      "valueText": "120888",
+      "status": "",
+      "comment": "",
+      "attributes": {
+        "UNIT_MEASURE": "AUD: Australian Dollars",
+        "UNIT_MULT": "6: Millions"
+      }
+    },
+    {
+      "period": "1968-Q1",
+      "value": 119827,
+      "valueText": "119827",
+      "status": "",
+      "comment": "",
+      "attributes": {
+        "UNIT_MEASURE": "AUD: Australian Dollars",
+        "UNIT_MULT": "6: Millions"
+      }
+    },
+    {
+      "period": "1968-Q2",
+      "value": 124425,
+      "valueText": "124425",
+      "status": "",
+      "comment": "",
+      "attributes": {
+        "UNIT_MEASURE": "AUD: Australian Dollars",
+        "UNIT_MULT": "6: Millions"
+      }
+    },
+    {
+      "period": "1968-Q3",
+      "value": 126059,
+      "valueText": "126059",
+      "status": "",
+      "comment": "",
+      "attributes": {
+        "UNIT_MEASURE": "AUD: Australian Dollars",
+        "UNIT_MULT": "6: Millions"
+      }
+    },
+    {
+      "period": "1968-Q4",
+      "value": 130767,
+      "valueText": "130767",
+      "status": "",
+      "comment": "",
+      "attributes": {
+        "UNIT_MEASURE": "AUD: Australian Dollars",
+        "UNIT_MULT": "6: Millions"
+      }
+    },
+    {
+      "period": "1969-Q1",
+      "value": 129883,
+      "valueText": "129883",
+      "status": "",
+      "comment": "",
+      "attributes": {
+        "UNIT_MEASURE": "AUD: Australian Dollars",
+        "UNIT_MULT": "6: Millions"
+      }
+    },
+    {
+      "period": "1969-Q2",
+      "value": 132460,
+      "valueText": "132460",
+      "status": "",
+      "comment": "",
+      "attributes": {
+        "UNIT_MEASURE": "AUD: Australian Dollars",
+        "UNIT_MULT": "6: Millions"
+      }
+    },
+    {
+      "period": "1969-Q3",
+      "value": 134654,
+      "valueText": "134654",
+      "status": "",
+      "comment": "",
+      "attributes": {
+        "UNIT_MEASURE": "AUD: Australian Dollars",
+        "UNIT_MULT": "6: Millions"
+      }
+    },
+    {
+      "period": "1969-Q4",
+      "value": 137710,
+      "valueText": "137710",
+      "status": "",
+      "comment": "",
+      "attributes": {
+        "UNIT_MEASURE": "AUD: Australian Dollars",
+        "UNIT_MULT": "6: Millions"
+      }
+    },
+    {
+      "period": "1970-Q1",
+      "value": 140551,
+      "valueText": "140551",
+      "status": "",
+      "comment": "",
+      "attributes": {
+        "UNIT_MEASURE": "AUD: Australian Dollars",
+        "UNIT_MULT": "6: Millions"
+      }
+    },
+    {
+      "period": "1970-Q2",
+      "value": 143487,
+      "valueText": "143487",
+      "status": "",
+      "comment": "",
+      "attributes": {
+        "UNIT_MEASURE": "AUD: Australian Dollars",
+        "UNIT_MULT": "6: Millions"
+      }
+    },
+    {
+      "period": "1970-Q3",
+      "value": 143177,
+      "valueText": "143177",
+      "status": "",
+      "comment": "",
+      "attributes": {
+        "UNIT_MEASURE": "AUD: Australian Dollars",
+        "UNIT_MULT": "6: Millions"
+      }
+    },
+    {
+      "period": "1970-Q4",
+      "value": 143758,
+      "valueText": "143758",
+      "status": "",
+      "comment": "",
+      "attributes": {
+        "UNIT_MEASURE": "AUD: Australian Dollars",
+        "UNIT_MULT": "6: Millions"
+      }
+    },
+    {
+      "period": "1971-Q1",
+      "value": 145496,
+      "valueText": "145496",
+      "status": "",
+      "comment": "",
+      "attributes": {
+        "UNIT_MEASURE": "AUD: Australian Dollars",
+        "UNIT_MULT": "6: Millions"
+      }
+    },
+    {
+      "period": "1971-Q2",
+      "value": 146244,
+      "valueText": "146244",
+      "status": "",
+      "comment": "",
+      "attributes": {
+        "UNIT_MEASURE": "AUD: Australian Dollars",
+        "UNIT_MULT": "6: Millions"
+      }
+    },
+    {
+      "period": "1971-Q3",
+      "value": 150805,
+      "valueText": "150805",
+      "status": "",
+      "comment": "",
+      "attributes": {
+        "UNIT_MEASURE": "AUD: Australian Dollars",
+        "UNIT_MULT": "6: Millions"
+      }
+    },
+    {
+      "period": "1971-Q4",
+      "value": 150256,
+      "valueText": "150256",
+      "status": "",
+      "comment": "",
+      "attributes": {
+        "UNIT_MEASURE": "AUD: Australian Dollars",
+        "UNIT_MULT": "6: Millions"
+      }
+    },
+    {
+      "period": "1972-Q1",
+      "value": 148430,
+      "valueText": "148430",
+      "status": "",
+      "comment": "",
+      "attributes": {
+        "UNIT_MEASURE": "AUD: Australian Dollars",
+        "UNIT_MULT": "6: Millions"
+      }
+    },
+    {
+      "period": "1972-Q2",
+      "value": 151839,
+      "valueText": "151839",
+      "status": "",
+      "comment": "",
+      "attributes": {
+        "UNIT_MEASURE": "AUD: Australian Dollars",
+        "UNIT_MULT": "6: Millions"
+      }
+    },
+    {
+      "period": "1972-Q3",
+      "value": 151069,
+      "valueText": "151069",
+      "status": "",
+      "comment": "",
+      "attributes": {
+        "UNIT_MEASURE": "AUD: Australian Dollars",
+        "UNIT_MULT": "6: Millions"
+      }
+    },
+    {
+      "period": "1972-Q4",
+      "value": 152596,
+      "valueText": "152596",
+      "status": "",
+      "comment": "",
+      "attributes": {
+        "UNIT_MEASURE": "AUD: Australian Dollars",
+        "UNIT_MULT": "6: Millions"
+      }
+    },
+    {
+      "period": "1973-Q1",
+      "value": 156560,
+      "valueText": "156560",
+      "status": "",
+      "comment": "",
+      "attributes": {
+        "UNIT_MEASURE": "AUD: Australian Dollars",
+        "UNIT_MULT": "6: Millions"
+      }
+    },
+    {
+      "period": "1973-Q2",
+      "value": 156881,
+      "valueText": "156881",
+      "status": "",
+      "comment": "",
+      "attributes": {
+        "UNIT_MEASURE": "AUD: Australian Dollars",
+        "UNIT_MULT": "6: Millions"
+      }
+    },
+    {
+      "period": "1973-Q3",
+      "value": 158440,
+      "valueText": "158440",
+      "status": "",
+      "comment": "",
+      "attributes": {
+        "UNIT_MEASURE": "AUD: Australian Dollars",
+        "UNIT_MULT": "6: Millions"
+      }
+    },
+    {
+      "period": "1973-Q4",
+      "value": 162390,
+      "valueText": "162390",
+      "status": "",
+      "comment": "",
+      "attributes": {
+        "UNIT_MEASURE": "AUD: Australian Dollars",
+        "UNIT_MULT": "6: Millions"
+      }
+    },
+    {
+      "period": "1974-Q1",
+      "value": 162468,
+      "valueText": "162468",
+      "status": "",
+      "comment": "",
+      "attributes": {
+        "UNIT_MEASURE": "AUD: Australian Dollars",
+        "UNIT_MULT": "6: Millions"
+      }
+    },
+    {
+      "period": "1974-Q2",
+      "value": 159177,
+      "valueText": "159177",
+      "status": "",
+      "comment": "",
+      "attributes": {
+        "UNIT_MEASURE": "AUD: Australian Dollars",
+        "UNIT_MULT": "6: Millions"
+      }
+    },
+    {
+      "period": "1974-Q3",
+      "value": 161051,
+      "valueText": "161051",
+      "status": "",
+      "comment": "",
+      "attributes": {
+        "UNIT_MEASURE": "AUD: Australian Dollars",
+        "UNIT_MULT": "6: Millions"
+      }
+    },
+    {
+      "period": "1974-Q4",
+      "value": 161280,
+      "valueText": "161280",
+      "status": "",
+      "comment": "",
+      "attributes": {
+        "UNIT_MEASURE": "AUD: Australian Dollars",
+        "UNIT_MULT": "6: Millions"
+      }
+    },
+    {
+      "period": "1975-Q1",
+      "value": 161899,
+      "valueText": "161899",
+      "status": "",
+      "comment": "",
+      "attributes": {
+        "UNIT_MEASURE": "AUD: Australian Dollars",
+        "UNIT_MULT": "6: Millions"
+      }
+    },
+    {
+      "period": "1975-Q2",
+      "value": 166985,
+      "valueText": "166985",
+      "status": "",
+      "comment": "",
+      "attributes": {
+        "UNIT_MEASURE": "AUD: Australian Dollars",
+        "UNIT_MULT": "6: Millions"
+      }
+    },
+    {
+      "period": "1975-Q3",
+      "value": 165097,
+      "valueText": "165097",
+      "status": "",
+      "comment": "",
+      "attributes": {
+        "UNIT_MEASURE": "AUD: Australian Dollars",
+        "UNIT_MULT": "6: Millions"
+      }
+    },
+    {
+      "period": "1975-Q4",
+      "value": 162602,
+      "valueText": "162602",
+      "status": "",
+      "comment": "",
+      "attributes": {
+        "UNIT_MEASURE": "AUD: Australian Dollars",
+        "UNIT_MULT": "6: Millions"
+      }
+    },
+    {
+      "period": "1976-Q1",
+      "value": 169811,
+      "valueText": "169811",
+      "status": "",
+      "comment": "",
+      "attributes": {
+        "UNIT_MEASURE": "AUD: Australian Dollars",
+        "UNIT_MULT": "6: Millions"
+      }
+    },
+    {
+      "period": "1976-Q2",
+      "value": 170335,
+      "valueText": "170335",
+      "status": "",
+      "comment": "",
+      "attributes": {
+        "UNIT_MEASURE": "AUD: Australian Dollars",
+        "UNIT_MULT": "6: Millions"
+      }
+    },
+    {
+      "period": "1976-Q3",
+      "value": 171734,
+      "valueText": "171734",
+      "status": "",
+      "comment": "",
+      "attributes": {
+        "UNIT_MEASURE": "AUD: Australian Dollars",
+        "UNIT_MULT": "6: Millions"
+      }
+    },
+    {
+      "period": "1976-Q4",
+      "value": 173222,
+      "valueText": "173222",
+      "status": "",
+      "comment": "",
+      "attributes": {
+        "UNIT_MEASURE": "AUD: Australian Dollars",
+        "UNIT_MULT": "6: Millions"
+      }
+    },
+    {
+      "period": "1977-Q1",
+      "value": 172349,
+      "valueText": "172349",
+      "status": "",
+      "comment": "",
+      "attributes": {
+        "UNIT_MEASURE": "AUD: Australian Dollars",
+        "UNIT_MULT": "6: Millions"
+      }
+    },
+    {
+      "period": "1977-Q2",
+      "value": 174785,
+      "valueText": "174785",
+      "status": "",
+      "comment": "",
+      "attributes": {
+        "UNIT_MEASURE": "AUD: Australian Dollars",
+        "UNIT_MULT": "6: Millions"
+      }
+    },
+    {
+      "period": "1977-Q3",
+      "value": 174068,
+      "valueText": "174068",
+      "status": "",
+      "comment": "",
+      "attributes": {
+        "UNIT_MEASURE": "AUD: Australian Dollars",
+        "UNIT_MULT": "6: Millions"
+      }
+    },
+    {
+      "period": "1977-Q4",
+      "value": 173527,
+      "valueText": "173527",
+      "status": "",
+      "comment": "",
+      "attributes": {
+        "UNIT_MEASURE": "AUD: Australian Dollars",
+        "UNIT_MULT": "6: Millions"
+      }
+    },
+    {
+      "period": "1978-Q1",
+      "value": 174763,
+      "valueText": "174763",
+      "status": "",
+      "comment": "",
+      "attributes": {
+        "UNIT_MEASURE": "AUD: Australian Dollars",
+        "UNIT_MULT": "6: Millions"
+      }
+    },
+    {
+      "period": "1978-Q2",
+      "value": 176207,
+      "valueText": "176207",
+      "status": "",
+      "comment": "",
+      "attributes": {
+        "UNIT_MEASURE": "AUD: Australian Dollars",
+        "UNIT_MULT": "6: Millions"
+      }
+    },
+    {
+      "period": "1978-Q3",
+      "value": 178867,
+      "valueText": "178867",
+      "status": "",
+      "comment": "",
+      "attributes": {
+        "UNIT_MEASURE": "AUD: Australian Dollars",
+        "UNIT_MULT": "6: Millions"
+      }
+    },
+    {
+      "period": "1978-Q4",
+      "value": 180283,
+      "valueText": "180283",
+      "status": "",
+      "comment": "",
+      "attributes": {
+        "UNIT_MEASURE": "AUD: Australian Dollars",
+        "UNIT_MULT": "6: Millions"
+      }
+    },
+    {
+      "period": "1979-Q1",
+      "value": 185294,
+      "valueText": "185294",
+      "status": "",
+      "comment": "",
+      "attributes": {
+        "UNIT_MEASURE": "AUD: Australian Dollars",
+        "UNIT_MULT": "6: Millions"
+      }
+    },
+    {
+      "period": "1979-Q2",
+      "value": 182280,
+      "valueText": "182280",
+      "status": "",
+      "comment": "",
+      "attributes": {
+        "UNIT_MEASURE": "AUD: Australian Dollars",
+        "UNIT_MULT": "6: Millions"
+      }
+    },
+    {
+      "period": "1979-Q3",
+      "value": 183956,
+      "valueText": "183956",
+      "status": "",
+      "comment": "",
+      "attributes": {
+        "UNIT_MEASURE": "AUD: Australian Dollars",
+        "UNIT_MULT": "6: Millions"
+      }
+    },
+    {
+      "period": "1979-Q4",
+      "value": 187503,
+      "valueText": "187503",
+      "status": "",
+      "comment": "",
+      "attributes": {
+        "UNIT_MEASURE": "AUD: Australian Dollars",
+        "UNIT_MULT": "6: Millions"
+      }
+    },
+    {
+      "period": "1980-Q1",
+      "value": 188400,
+      "valueText": "188400",
+      "status": "",
+      "comment": "",
+      "attributes": {
+        "UNIT_MEASURE": "AUD: Australian Dollars",
+        "UNIT_MULT": "6: Millions"
+      }
+    },
+    {
+      "period": "1980-Q2",
+      "value": 188857,
+      "valueText": "188857",
+      "status": "",
+      "comment": "",
+      "attributes": {
+        "UNIT_MEASURE": "AUD: Australian Dollars",
+        "UNIT_MULT": "6: Millions"
+      }
+    },
+    {
+      "period": "1980-Q3",
+      "value": 189871,
+      "valueText": "189871",
+      "status": "",
+      "comment": "",
+      "attributes": {
+        "UNIT_MEASURE": "AUD: Australian Dollars",
+        "UNIT_MULT": "6: Millions"
+      }
+    },
+    {
+      "period": "1980-Q4",
+      "value": 193107,
+      "valueText": "193107",
+      "status": "",
+      "comment": "",
+      "attributes": {
+        "UNIT_MEASURE": "AUD: Australian Dollars",
+        "UNIT_MULT": "6: Millions"
+      }
+    },
+    {
+      "period": "1981-Q1",
+      "value": 193859,
+      "valueText": "193859",
+      "status": "",
+      "comment": "",
+      "attributes": {
+        "UNIT_MEASURE": "AUD: Australian Dollars",
+        "UNIT_MULT": "6: Millions"
+      }
+    },
+    {
+      "period": "1981-Q2",
+      "value": 196865,
+      "valueText": "196865",
+      "status": "",
+      "comment": "",
+      "attributes": {
+        "UNIT_MEASURE": "AUD: Australian Dollars",
+        "UNIT_MULT": "6: Millions"
+      }
+    },
+    {
+      "period": "1981-Q3",
+      "value": 200837,
+      "valueText": "200837",
+      "status": "",
+      "comment": "",
+      "attributes": {
+        "UNIT_MEASURE": "AUD: Australian Dollars",
+        "UNIT_MULT": "6: Millions"
+      }
+    },
+    {
+      "period": "1981-Q4",
+      "value": 200033,
+      "valueText": "200033",
+      "status": "",
+      "comment": "",
+      "attributes": {
+        "UNIT_MEASURE": "AUD: Australian Dollars",
+        "UNIT_MULT": "6: Millions"
+      }
+    },
+    {
+      "period": "1982-Q1",
+      "value": 198456,
+      "valueText": "198456",
+      "status": "",
+      "comment": "",
+      "attributes": {
+        "UNIT_MEASURE": "AUD: Australian Dollars",
+        "UNIT_MULT": "6: Millions"
+      }
+    },
+    {
+      "period": "1982-Q2",
+      "value": 200225,
+      "valueText": "200225",
+      "status": "",
+      "comment": "",
+      "attributes": {
+        "UNIT_MEASURE": "AUD: Australian Dollars",
+        "UNIT_MULT": "6: Millions"
+      }
+    },
+    {
+      "period": "1982-Q3",
+      "value": 198899,
+      "valueText": "198899",
+      "status": "",
+      "comment": "",
+      "attributes": {
+        "UNIT_MEASURE": "AUD: Australian Dollars",
+        "UNIT_MULT": "6: Millions"
+      }
+    },
+    {
+      "period": "1982-Q4",
+      "value": 195730,
+      "valueText": "195730",
+      "status": "",
+      "comment": "",
+      "attributes": {
+        "UNIT_MEASURE": "AUD: Australian Dollars",
+        "UNIT_MULT": "6: Millions"
+      }
+    },
+    {
+      "period": "1983-Q1",
+      "value": 193842,
+      "valueText": "193842",
+      "status": "",
+      "comment": "",
+      "attributes": {
+        "UNIT_MEASURE": "AUD: Australian Dollars",
+        "UNIT_MULT": "6: Millions"
+      }
+    },
+    {
+      "period": "1983-Q2",
+      "value": 193424,
+      "valueText": "193424",
+      "status": "",
+      "comment": "",
+      "attributes": {
+        "UNIT_MEASURE": "AUD: Australian Dollars",
+        "UNIT_MULT": "6: Millions"
+      }
+    },
+    {
+      "period": "1983-Q3",
+      "value": 198820,
+      "valueText": "198820",
+      "status": "",
+      "comment": "",
+      "attributes": {
+        "UNIT_MEASURE": "AUD: Australian Dollars",
+        "UNIT_MULT": "6: Millions"
+      }
+    },
+    {
+      "period": "1983-Q4",
+      "value": 202179,
+      "valueText": "202179",
+      "status": "",
+      "comment": "",
+      "attributes": {
+        "UNIT_MEASURE": "AUD: Australian Dollars",
+        "UNIT_MULT": "6: Millions"
+      }
+    },
+    {
+      "period": "1984-Q1",
+      "value": 207104,
+      "valueText": "207104",
+      "status": "",
+      "comment": "",
+      "attributes": {
+        "UNIT_MEASURE": "AUD: Australian Dollars",
+        "UNIT_MULT": "6: Millions"
+      }
+    },
+    {
+      "period": "1984-Q2",
+      "value": 209435,
+      "valueText": "209435",
+      "status": "",
+      "comment": "",
+      "attributes": {
+        "UNIT_MEASURE": "AUD: Australian Dollars",
+        "UNIT_MULT": "6: Millions"
+      }
+    },
+    {
+      "period": "1984-Q3",
+      "value": 211337,
+      "valueText": "211337",
+      "status": "",
+      "comment": "",
+      "attributes": {
+        "UNIT_MEASURE": "AUD: Australian Dollars",
+        "UNIT_MULT": "6: Millions"
+      }
+    },
+    {
+      "period": "1984-Q4",
+      "value": 212617,
+      "valueText": "212617",
+      "status": "",
+      "comment": "",
+      "attributes": {
+        "UNIT_MEASURE": "AUD: Australian Dollars",
+        "UNIT_MULT": "6: Millions"
+      }
+    },
+    {
+      "period": "1985-Q1",
+      "value": 215765,
+      "valueText": "215765",
+      "status": "",
+      "comment": "",
+      "attributes": {
+        "UNIT_MEASURE": "AUD: Australian Dollars",
+        "UNIT_MULT": "6: Millions"
+      }
+    },
+    {
+      "period": "1985-Q2",
+      "value": 220588,
+      "valueText": "220588",
+      "status": "",
+      "comment": "",
+      "attributes": {
+        "UNIT_MEASURE": "AUD: Australian Dollars",
+        "UNIT_MULT": "6: Millions"
+      }
+    },
+    {
+      "period": "1985-Q3",
+      "value": 223429,
+      "valueText": "223429",
+      "status": "",
+      "comment": "",
+      "attributes": {
+        "UNIT_MEASURE": "AUD: Australian Dollars",
+        "UNIT_MULT": "6: Millions"
+      }
+    },
+    {
+      "period": "1985-Q4",
+      "value": 222794,
+      "valueText": "222794",
+      "status": "",
+      "comment": "",
+      "attributes": {
+        "UNIT_MEASURE": "AUD: Australian Dollars",
+        "UNIT_MULT": "6: Millions"
+      }
+    },
+    {
+      "period": "1986-Q1",
+      "value": 224343,
+      "valueText": "224343",
+      "status": "",
+      "comment": "",
+      "attributes": {
+        "UNIT_MEASURE": "AUD: Australian Dollars",
+        "UNIT_MULT": "6: Millions"
+      }
+    },
+    {
+      "period": "1986-Q2",
+      "value": 223924,
+      "valueText": "223924",
+      "status": "",
+      "comment": "",
+      "attributes": {
+        "UNIT_MEASURE": "AUD: Australian Dollars",
+        "UNIT_MULT": "6: Millions"
+      }
+    },
+    {
+      "period": "1986-Q3",
+      "value": 224577,
+      "valueText": "224577",
+      "status": "",
+      "comment": "",
+      "attributes": {
+        "UNIT_MEASURE": "AUD: Australian Dollars",
+        "UNIT_MULT": "6: Millions"
+      }
+    },
+    {
+      "period": "1986-Q4",
+      "value": 228121,
+      "valueText": "228121",
+      "status": "",
+      "comment": "",
+      "attributes": {
+        "UNIT_MEASURE": "AUD: Australian Dollars",
+        "UNIT_MULT": "6: Millions"
+      }
+    },
+    {
+      "period": "1987-Q1",
+      "value": 230520,
+      "valueText": "230520",
+      "status": "",
+      "comment": "",
+      "attributes": {
+        "UNIT_MEASURE": "AUD: Australian Dollars",
+        "UNIT_MULT": "6: Millions"
+      }
+    },
+    {
+      "period": "1987-Q2",
+      "value": 234218,
+      "valueText": "234218",
+      "status": "",
+      "comment": "",
+      "attributes": {
+        "UNIT_MEASURE": "AUD: Australian Dollars",
+        "UNIT_MULT": "6: Millions"
+      }
+    },
+    {
+      "period": "1987-Q3",
+      "value": 238375,
+      "valueText": "238375",
+      "status": "",
+      "comment": "",
+      "attributes": {
+        "UNIT_MEASURE": "AUD: Australian Dollars",
+        "UNIT_MULT": "6: Millions"
+      }
+    },
+    {
+      "period": "1987-Q4",
+      "value": 243180,
+      "valueText": "243180",
+      "status": "",
+      "comment": "",
+      "attributes": {
+        "UNIT_MEASURE": "AUD: Australian Dollars",
+        "UNIT_MULT": "6: Millions"
+      }
+    },
+    {
+      "period": "1988-Q1",
+      "value": 244220,
+      "valueText": "244220",
+      "status": "",
+      "comment": "",
+      "attributes": {
+        "UNIT_MEASURE": "AUD: Australian Dollars",
+        "UNIT_MULT": "6: Millions"
+      }
+    },
+    {
+      "period": "1988-Q2",
+      "value": 244462,
+      "valueText": "244462",
+      "status": "",
+      "comment": "",
+      "attributes": {
+        "UNIT_MEASURE": "AUD: Australian Dollars",
+        "UNIT_MULT": "6: Millions"
+      }
+    },
+    {
+      "period": "1988-Q3",
+      "value": 246431,
+      "valueText": "246431",
+      "status": "",
+      "comment": "",
+      "attributes": {
+        "UNIT_MEASURE": "AUD: Australian Dollars",
+        "UNIT_MULT": "6: Millions"
+      }
+    },
+    {
+      "period": "1988-Q4",
+      "value": 250518,
+      "valueText": "250518",
+      "status": "",
+      "comment": "",
+      "attributes": {
+        "UNIT_MEASURE": "AUD: Australian Dollars",
+        "UNIT_MULT": "6: Millions"
+      }
+    },
+    {
+      "period": "1989-Q1",
+      "value": 252814,
+      "valueText": "252814",
+      "status": "",
+      "comment": "",
+      "attributes": {
+        "UNIT_MEASURE": "AUD: Australian Dollars",
+        "UNIT_MULT": "6: Millions"
+      }
+    },
+    {
+      "period": "1989-Q2",
+      "value": 258174,
+      "valueText": "258174",
+      "status": "",
+      "comment": "",
+      "attributes": {
+        "UNIT_MEASURE": "AUD: Australian Dollars",
+        "UNIT_MULT": "6: Millions"
+      }
+    },
+    {
+      "period": "1989-Q3",
+      "value": 260445,
+      "valueText": "260445",
+      "status": "",
+      "comment": "",
+      "attributes": {
+        "UNIT_MEASURE": "AUD: Australian Dollars",
+        "UNIT_MULT": "6: Millions"
+      }
+    },
+    {
+      "period": "1989-Q4",
+      "value": 259712,
+      "valueText": "259712",
+      "status": "",
+      "comment": "",
+      "attributes": {
+        "UNIT_MEASURE": "AUD: Australian Dollars",
+        "UNIT_MULT": "6: Millions"
+      }
+    },
+    {
+      "period": "1990-Q1",
+      "value": 261667,
+      "valueText": "261667",
+      "status": "",
+      "comment": "",
+      "attributes": {
+        "UNIT_MEASURE": "AUD: Australian Dollars",
+        "UNIT_MULT": "6: Millions"
+      }
+    },
+    {
+      "period": "1990-Q2",
+      "value": 262012,
+      "valueText": "262012",
+      "status": "",
+      "comment": "",
+      "attributes": {
+        "UNIT_MEASURE": "AUD: Australian Dollars",
+        "UNIT_MULT": "6: Millions"
+      }
+    },
+    {
+      "period": "1990-Q3",
+      "value": 260668,
+      "valueText": "260668",
+      "status": "",
+      "comment": "",
+      "attributes": {
+        "UNIT_MEASURE": "AUD: Australian Dollars",
+        "UNIT_MULT": "6: Millions"
+      }
+    },
+    {
+      "period": "1990-Q4",
+      "value": 262129,
+      "valueText": "262129",
+      "status": "",
+      "comment": "",
+      "attributes": {
+        "UNIT_MEASURE": "AUD: Australian Dollars",
+        "UNIT_MULT": "6: Millions"
+      }
+    },
+    {
+      "period": "1991-Q1",
+      "value": 258864,
+      "valueText": "258864",
+      "status": "",
+      "comment": "",
+      "attributes": {
+        "UNIT_MEASURE": "AUD: Australian Dollars",
+        "UNIT_MULT": "6: Millions"
+      }
+    },
+    {
+      "period": "1991-Q2",
+      "value": 258210,
+      "valueText": "258210",
+      "status": "",
+      "comment": "",
+      "attributes": {
+        "UNIT_MEASURE": "AUD: Australian Dollars",
+        "UNIT_MULT": "6: Millions"
+      }
+    },
+    {
+      "period": "1991-Q3",
+      "value": 259462,
+      "valueText": "259462",
+      "status": "",
+      "comment": "",
+      "attributes": {
+        "UNIT_MEASURE": "AUD: Australian Dollars",
+        "UNIT_MULT": "6: Millions"
+      }
+    },
+    {
+      "period": "1991-Q4",
+      "value": 259612,
+      "valueText": "259612",
+      "status": "",
+      "comment": "",
+      "attributes": {
+        "UNIT_MEASURE": "AUD: Australian Dollars",
+        "UNIT_MULT": "6: Millions"
+      }
+    },
+    {
+      "period": "1992-Q1",
+      "value": 261711,
+      "valueText": "261711",
+      "status": "",
+      "comment": "",
+      "attributes": {
+        "UNIT_MEASURE": "AUD: Australian Dollars",
+        "UNIT_MULT": "6: Millions"
+      }
+    },
+    {
+      "period": "1992-Q2",
+      "value": 263617,
+      "valueText": "263617",
+      "status": "",
+      "comment": "",
+      "attributes": {
+        "UNIT_MEASURE": "AUD: Australian Dollars",
+        "UNIT_MULT": "6: Millions"
+      }
+    },
+    {
+      "period": "1992-Q3",
+      "value": 266144,
+      "valueText": "266144",
+      "status": "",
+      "comment": "",
+      "attributes": {
+        "UNIT_MEASURE": "AUD: Australian Dollars",
+        "UNIT_MULT": "6: Millions"
+      }
+    },
+    {
+      "period": "1992-Q4",
+      "value": 271746,
+      "valueText": "271746",
+      "status": "",
+      "comment": "",
+      "attributes": {
+        "UNIT_MEASURE": "AUD: Australian Dollars",
+        "UNIT_MULT": "6: Millions"
+      }
+    },
+    {
+      "period": "1993-Q1",
+      "value": 273637,
+      "valueText": "273637",
+      "status": "",
+      "comment": "",
+      "attributes": {
+        "UNIT_MEASURE": "AUD: Australian Dollars",
+        "UNIT_MULT": "6: Millions"
+      }
+    },
+    {
+      "period": "1993-Q2",
+      "value": 275174,
+      "valueText": "275174",
+      "status": "",
+      "comment": "",
+      "attributes": {
+        "UNIT_MEASURE": "AUD: Australian Dollars",
+        "UNIT_MULT": "6: Millions"
+      }
+    },
+    {
+      "period": "1993-Q3",
+      "value": 275482,
+      "valueText": "275482",
+      "status": "",
+      "comment": "",
+      "attributes": {
+        "UNIT_MEASURE": "AUD: Australian Dollars",
+        "UNIT_MULT": "6: Millions"
+      }
+    },
+    {
+      "period": "1993-Q4",
+      "value": 280547,
+      "valueText": "280547",
+      "status": "",
+      "comment": "",
+      "attributes": {
+        "UNIT_MEASURE": "AUD: Australian Dollars",
+        "UNIT_MULT": "6: Millions"
+      }
+    },
+    {
+      "period": "1994-Q1",
+      "value": 285218,
+      "valueText": "285218",
+      "status": "",
+      "comment": "",
+      "attributes": {
+        "UNIT_MEASURE": "AUD: Australian Dollars",
+        "UNIT_MULT": "6: Millions"
+      }
+    },
+    {
+      "period": "1994-Q2",
+      "value": 288595,
+      "valueText": "288595",
+      "status": "",
+      "comment": "",
+      "attributes": {
+        "UNIT_MEASURE": "AUD: Australian Dollars",
+        "UNIT_MULT": "6: Millions"
+      }
+    },
+    {
+      "period": "1994-Q3",
+      "value": 290780,
+      "valueText": "290780",
+      "status": "",
+      "comment": "",
+      "attributes": {
+        "UNIT_MEASURE": "AUD: Australian Dollars",
+        "UNIT_MULT": "6: Millions"
+      }
+    },
+    {
+      "period": "1994-Q4",
+      "value": 293984,
+      "valueText": "293984",
+      "status": "",
+      "comment": "",
+      "attributes": {
+        "UNIT_MEASURE": "AUD: Australian Dollars",
+        "UNIT_MULT": "6: Millions"
+      }
+    },
+    {
+      "period": "1995-Q1",
+      "value": 293689,
+      "valueText": "293689",
+      "status": "",
+      "comment": "",
+      "attributes": {
+        "UNIT_MEASURE": "AUD: Australian Dollars",
+        "UNIT_MULT": "6: Millions"
+      }
+    },
+    {
+      "period": "1995-Q2",
+      "value": 295021,
+      "valueText": "295021",
+      "status": "",
+      "comment": "",
+      "attributes": {
+        "UNIT_MEASURE": "AUD: Australian Dollars",
+        "UNIT_MULT": "6: Millions"
+      }
+    },
+    {
+      "period": "1995-Q3",
+      "value": 301629,
+      "valueText": "301629",
+      "status": "",
+      "comment": "",
+      "attributes": {
+        "UNIT_MEASURE": "AUD: Australian Dollars",
+        "UNIT_MULT": "6: Millions"
+      }
+    },
+    {
+      "period": "1995-Q4",
+      "value": 301592,
+      "valueText": "301592",
+      "status": "",
+      "comment": "",
+      "attributes": {
+        "UNIT_MEASURE": "AUD: Australian Dollars",
+        "UNIT_MULT": "6: Millions"
+      }
+    },
+    {
+      "period": "1996-Q1",
+      "value": 306030,
+      "valueText": "306030",
+      "status": "",
+      "comment": "",
+      "attributes": {
+        "UNIT_MEASURE": "AUD: Australian Dollars",
+        "UNIT_MULT": "6: Millions"
+      }
+    },
+    {
+      "period": "1996-Q2",
+      "value": 307955,
+      "valueText": "307955",
+      "status": "",
+      "comment": "",
+      "attributes": {
+        "UNIT_MEASURE": "AUD: Australian Dollars",
+        "UNIT_MULT": "6: Millions"
+      }
+    },
+    {
+      "period": "1996-Q3",
+      "value": 310337,
+      "valueText": "310337",
+      "status": "",
+      "comment": "",
+      "attributes": {
+        "UNIT_MEASURE": "AUD: Australian Dollars",
+        "UNIT_MULT": "6: Millions"
+      }
+    },
+    {
+      "period": "1996-Q4",
+      "value": 313193,
+      "valueText": "313193",
+      "status": "",
+      "comment": "",
+      "attributes": {
+        "UNIT_MEASURE": "AUD: Australian Dollars",
+        "UNIT_MULT": "6: Millions"
+      }
+    },
+    {
+      "period": "1997-Q1",
+      "value": 315423,
+      "valueText": "315423",
+      "status": "",
+      "comment": "",
+      "attributes": {
+        "UNIT_MEASURE": "AUD: Australian Dollars",
+        "UNIT_MULT": "6: Millions"
+      }
+    },
+    {
+      "period": "1997-Q2",
+      "value": 324776,
+      "valueText": "324776",
+      "status": "",
+      "comment": "",
+      "attributes": {
+        "UNIT_MEASURE": "AUD: Australian Dollars",
+        "UNIT_MULT": "6: Millions"
+      }
+    },
+    {
+      "period": "1997-Q3",
+      "value": 325316,
+      "valueText": "325316",
+      "status": "",
+      "comment": "",
+      "attributes": {
+        "UNIT_MEASURE": "AUD: Australian Dollars",
+        "UNIT_MULT": "6: Millions"
+      }
+    },
+    {
+      "period": "1997-Q4",
+      "value": 330051,
+      "valueText": "330051",
+      "status": "",
+      "comment": "",
+      "attributes": {
+        "UNIT_MEASURE": "AUD: Australian Dollars",
+        "UNIT_MULT": "6: Millions"
+      }
+    },
+    {
+      "period": "1998-Q1",
+      "value": 332012,
+      "valueText": "332012",
+      "status": "",
+      "comment": "",
+      "attributes": {
+        "UNIT_MEASURE": "AUD: Australian Dollars",
+        "UNIT_MULT": "6: Millions"
+      }
+    },
+    {
+      "period": "1998-Q2",
+      "value": 335511,
+      "valueText": "335511",
+      "status": "",
+      "comment": "",
+      "attributes": {
+        "UNIT_MEASURE": "AUD: Australian Dollars",
+        "UNIT_MULT": "6: Millions"
+      }
+    },
+    {
+      "period": "1998-Q3",
+      "value": 341636,
+      "valueText": "341636",
+      "status": "",
+      "comment": "",
+      "attributes": {
+        "UNIT_MEASURE": "AUD: Australian Dollars",
+        "UNIT_MULT": "6: Millions"
+      }
+    },
+    {
+      "period": "1998-Q4",
+      "value": 346839,
+      "valueText": "346839",
+      "status": "",
+      "comment": "",
+      "attributes": {
+        "UNIT_MEASURE": "AUD: Australian Dollars",
+        "UNIT_MULT": "6: Millions"
+      }
+    },
+    {
+      "period": "1999-Q1",
+      "value": 349338,
+      "valueText": "349338",
+      "status": "",
+      "comment": "",
+      "attributes": {
+        "UNIT_MEASURE": "AUD: Australian Dollars",
+        "UNIT_MULT": "6: Millions"
+      }
+    },
+    {
+      "period": "1999-Q2",
+      "value": 350706,
+      "valueText": "350706",
+      "status": "",
+      "comment": "",
+      "attributes": {
+        "UNIT_MEASURE": "AUD: Australian Dollars",
+        "UNIT_MULT": "6: Millions"
+      }
+    },
+    {
+      "period": "1999-Q3",
+      "value": 354578,
+      "valueText": "354578",
+      "status": "",
+      "comment": "",
+      "attributes": {
+        "UNIT_MEASURE": "AUD: Australian Dollars",
+        "UNIT_MULT": "6: Millions"
+      }
+    },
+    {
+      "period": "1999-Q4",
+      "value": 360615,
+      "valueText": "360615",
+      "status": "",
+      "comment": "",
+      "attributes": {
+        "UNIT_MEASURE": "AUD: Australian Dollars",
+        "UNIT_MULT": "6: Millions"
+      }
+    },
+    {
+      "period": "2000-Q1",
+      "value": 361953,
+      "valueText": "361953",
+      "status": "",
+      "comment": "",
+      "attributes": {
+        "UNIT_MEASURE": "AUD: Australian Dollars",
+        "UNIT_MULT": "6: Millions"
+      }
+    },
+    {
+      "period": "2000-Q2",
+      "value": 365468,
+      "valueText": "365468",
+      "status": "",
+      "comment": "",
+      "attributes": {
+        "UNIT_MEASURE": "AUD: Australian Dollars",
+        "UNIT_MULT": "6: Millions"
+      }
+    },
+    {
+      "period": "2000-Q3",
+      "value": 366356,
+      "valueText": "366356",
+      "status": "",
+      "comment": "",
+      "attributes": {
+        "UNIT_MEASURE": "AUD: Australian Dollars",
+        "UNIT_MULT": "6: Millions"
+      }
+    },
+    {
+      "period": "2000-Q4",
+      "value": 364856,
+      "valueText": "364856",
+      "status": "",
+      "comment": "",
+      "attributes": {
+        "UNIT_MEASURE": "AUD: Australian Dollars",
+        "UNIT_MULT": "6: Millions"
+      }
+    },
+    {
+      "period": "2001-Q1",
+      "value": 368281,
+      "valueText": "368281",
+      "status": "",
+      "comment": "",
+      "attributes": {
+        "UNIT_MEASURE": "AUD: Australian Dollars",
+        "UNIT_MULT": "6: Millions"
+      }
+    },
+    {
+      "period": "2001-Q2",
+      "value": 371675,
+      "valueText": "371675",
+      "status": "",
+      "comment": "",
+      "attributes": {
+        "UNIT_MEASURE": "AUD: Australian Dollars",
+        "UNIT_MULT": "6: Millions"
+      }
+    },
+    {
+      "period": "2001-Q3",
+      "value": 375945,
+      "valueText": "375945",
+      "status": "",
+      "comment": "",
+      "attributes": {
+        "UNIT_MEASURE": "AUD: Australian Dollars",
+        "UNIT_MULT": "6: Millions"
+      }
+    },
+    {
+      "period": "2001-Q4",
+      "value": 380555,
+      "valueText": "380555",
+      "status": "",
+      "comment": "",
+      "attributes": {
+        "UNIT_MEASURE": "AUD: Australian Dollars",
+        "UNIT_MULT": "6: Millions"
+      }
+    },
+    {
+      "period": "2002-Q1",
+      "value": 383528,
+      "valueText": "383528",
+      "status": "",
+      "comment": "",
+      "attributes": {
+        "UNIT_MEASURE": "AUD: Australian Dollars",
+        "UNIT_MULT": "6: Millions"
+      }
+    },
+    {
+      "period": "2002-Q2",
+      "value": 390149,
+      "valueText": "390149",
+      "status": "",
+      "comment": "",
+      "attributes": {
+        "UNIT_MEASURE": "AUD: Australian Dollars",
+        "UNIT_MULT": "6: Millions"
+      }
+    },
+    {
+      "period": "2002-Q3",
+      "value": 390997,
+      "valueText": "390997",
+      "status": "",
+      "comment": "",
+      "attributes": {
+        "UNIT_MEASURE": "AUD: Australian Dollars",
+        "UNIT_MULT": "6: Millions"
+      }
+    },
+    {
+      "period": "2002-Q4",
+      "value": 394286,
+      "valueText": "394286",
+      "status": "",
+      "comment": "",
+      "attributes": {
+        "UNIT_MEASURE": "AUD: Australian Dollars",
+        "UNIT_MULT": "6: Millions"
+      }
+    },
+    {
+      "period": "2003-Q1",
+      "value": 395174,
+      "valueText": "395174",
+      "status": "",
+      "comment": "",
+      "attributes": {
+        "UNIT_MEASURE": "AUD: Australian Dollars",
+        "UNIT_MULT": "6: Millions"
+      }
+    },
+    {
+      "period": "2003-Q2",
+      "value": 396793,
+      "valueText": "396793",
+      "status": "",
+      "comment": "",
+      "attributes": {
+        "UNIT_MEASURE": "AUD: Australian Dollars",
+        "UNIT_MULT": "6: Millions"
+      }
+    },
+    {
+      "period": "2003-Q3",
+      "value": 403292,
+      "valueText": "403292",
+      "status": "",
+      "comment": "",
+      "attributes": {
+        "UNIT_MEASURE": "AUD: Australian Dollars",
+        "UNIT_MULT": "6: Millions"
+      }
+    },
+    {
+      "period": "2003-Q4",
+      "value": 410116,
+      "valueText": "410116",
+      "status": "",
+      "comment": "",
+      "attributes": {
+        "UNIT_MEASURE": "AUD: Australian Dollars",
+        "UNIT_MULT": "6: Millions"
+      }
+    },
+    {
+      "period": "2004-Q1",
+      "value": 413200,
+      "valueText": "413200",
+      "status": "",
+      "comment": "",
+      "attributes": {
+        "UNIT_MEASURE": "AUD: Australian Dollars",
+        "UNIT_MULT": "6: Millions"
+      }
+    },
+    {
+      "period": "2004-Q2",
+      "value": 416335,
+      "valueText": "416335",
+      "status": "",
+      "comment": "",
+      "attributes": {
+        "UNIT_MEASURE": "AUD: Australian Dollars",
+        "UNIT_MULT": "6: Millions"
+      }
+    },
+    {
+      "period": "2004-Q3",
+      "value": 419100,
+      "valueText": "419100",
+      "status": "",
+      "comment": "",
+      "attributes": {
+        "UNIT_MEASURE": "AUD: Australian Dollars",
+        "UNIT_MULT": "6: Millions"
+      }
+    },
+    {
+      "period": "2004-Q4",
+      "value": 422399,
+      "valueText": "422399",
+      "status": "",
+      "comment": "",
+      "attributes": {
+        "UNIT_MEASURE": "AUD: Australian Dollars",
+        "UNIT_MULT": "6: Millions"
+      }
+    },
+    {
+      "period": "2005-Q1",
+      "value": 425876,
+      "valueText": "425876",
+      "status": "",
+      "comment": "",
+      "attributes": {
+        "UNIT_MEASURE": "AUD: Australian Dollars",
+        "UNIT_MULT": "6: Millions"
+      }
+    },
+    {
+      "period": "2005-Q2",
+      "value": 427801,
+      "valueText": "427801",
+      "status": "",
+      "comment": "",
+      "attributes": {
+        "UNIT_MEASURE": "AUD: Australian Dollars",
+        "UNIT_MULT": "6: Millions"
+      }
+    },
+    {
+      "period": "2005-Q3",
+      "value": 432492,
+      "valueText": "432492",
+      "status": "",
+      "comment": "",
+      "attributes": {
+        "UNIT_MEASURE": "AUD: Australian Dollars",
+        "UNIT_MULT": "6: Millions"
+      }
+    },
+    {
+      "period": "2005-Q4",
+      "value": 436079,
+      "valueText": "436079",
+      "status": "",
+      "comment": "",
+      "attributes": {
+        "UNIT_MEASURE": "AUD: Australian Dollars",
+        "UNIT_MULT": "6: Millions"
+      }
+    },
+    {
+      "period": "2006-Q1",
+      "value": 436405,
+      "valueText": "436405",
+      "status": "",
+      "comment": "",
+      "attributes": {
+        "UNIT_MEASURE": "AUD: Australian Dollars",
+        "UNIT_MULT": "6: Millions"
+      }
+    },
+    {
+      "period": "2006-Q2",
+      "value": 437671,
+      "valueText": "437671",
+      "status": "",
+      "comment": "",
+      "attributes": {
+        "UNIT_MEASURE": "AUD: Australian Dollars",
+        "UNIT_MULT": "6: Millions"
+      }
+    },
+    {
+      "period": "2006-Q3",
+      "value": 444277,
+      "valueText": "444277",
+      "status": "",
+      "comment": "",
+      "attributes": {
+        "UNIT_MEASURE": "AUD: Australian Dollars",
+        "UNIT_MULT": "6: Millions"
+      }
+    },
+    {
+      "period": "2006-Q4",
+      "value": 449697,
+      "valueText": "449697",
+      "status": "",
+      "comment": "",
+      "attributes": {
+        "UNIT_MEASURE": "AUD: Australian Dollars",
+        "UNIT_MULT": "6: Millions"
+      }
+    },
+    {
+      "period": "2007-Q1",
+      "value": 455768,
+      "valueText": "455768",
+      "status": "",
+      "comment": "",
+      "attributes": {
+        "UNIT_MEASURE": "AUD: Australian Dollars",
+        "UNIT_MULT": "6: Millions"
+      }
+    },
+    {
+      "period": "2007-Q2",
+      "value": 458837,
+      "valueText": "458837",
+      "status": "",
+      "comment": "",
+      "attributes": {
+        "UNIT_MEASURE": "AUD: Australian Dollars",
+        "UNIT_MULT": "6: Millions"
+      }
+    },
+    {
+      "period": "2007-Q3",
+      "value": 464149,
+      "valueText": "464149",
+      "status": "",
+      "comment": "",
+      "attributes": {
+        "UNIT_MEASURE": "AUD: Australian Dollars",
+        "UNIT_MULT": "6: Millions"
+      }
+    },
+    {
+      "period": "2007-Q4",
+      "value": 465837,
+      "valueText": "465837",
+      "status": "",
+      "comment": "",
+      "attributes": {
+        "UNIT_MEASURE": "AUD: Australian Dollars",
+        "UNIT_MULT": "6: Millions"
+      }
+    },
+    {
+      "period": "2008-Q1",
+      "value": 471050,
+      "valueText": "471050",
+      "status": "",
+      "comment": "",
+      "attributes": {
+        "UNIT_MEASURE": "AUD: Australian Dollars",
+        "UNIT_MULT": "6: Millions"
+      }
+    },
+    {
+      "period": "2008-Q2",
+      "value": 472611,
+      "valueText": "472611",
+      "status": "",
+      "comment": "",
+      "attributes": {
+        "UNIT_MEASURE": "AUD: Australian Dollars",
+        "UNIT_MULT": "6: Millions"
+      }
+    },
+    {
+      "period": "2008-Q3",
+      "value": 475864,
+      "valueText": "475864",
+      "status": "",
+      "comment": "",
+      "attributes": {
+        "UNIT_MEASURE": "AUD: Australian Dollars",
+        "UNIT_MULT": "6: Millions"
+      }
+    },
+    {
+      "period": "2008-Q4",
+      "value": 473847,
+      "valueText": "473847",
+      "status": "",
+      "comment": "",
+      "attributes": {
+        "UNIT_MEASURE": "AUD: Australian Dollars",
+        "UNIT_MULT": "6: Millions"
+      }
+    },
+    {
+      "period": "2009-Q1",
+      "value": 478561,
+      "valueText": "478561",
+      "status": "",
+      "comment": "",
+      "attributes": {
+        "UNIT_MEASURE": "AUD: Australian Dollars",
+        "UNIT_MULT": "6: Millions"
+      }
+    },
+    {
+      "period": "2009-Q2",
+      "value": 481626,
+      "valueText": "481626",
+      "status": "",
+      "comment": "",
+      "attributes": {
+        "UNIT_MEASURE": "AUD: Australian Dollars",
+        "UNIT_MULT": "6: Millions"
+      }
+    },
+    {
+      "period": "2009-Q3",
+      "value": 483047,
+      "valueText": "483047",
+      "status": "",
+      "comment": "",
+      "attributes": {
+        "UNIT_MEASURE": "AUD: Australian Dollars",
+        "UNIT_MULT": "6: Millions"
+      }
+    },
+    {
+      "period": "2009-Q4",
+      "value": 486913,
+      "valueText": "486913",
+      "status": "",
+      "comment": "",
+      "attributes": {
+        "UNIT_MEASURE": "AUD: Australian Dollars",
+        "UNIT_MULT": "6: Millions"
+      }
+    },
+    {
+      "period": "2010-Q1",
+      "value": 489114,
+      "valueText": "489114",
+      "status": "",
+      "comment": "",
+      "attributes": {
+        "UNIT_MEASURE": "AUD: Australian Dollars",
+        "UNIT_MULT": "6: Millions"
+      }
+    },
+    {
+      "period": "2010-Q2",
+      "value": 492360,
+      "valueText": "492360",
+      "status": "",
+      "comment": "",
+      "attributes": {
+        "UNIT_MEASURE": "AUD: Australian Dollars",
+        "UNIT_MULT": "6: Millions"
+      }
+    },
+    {
+      "period": "2010-Q3",
+      "value": 495729,
+      "valueText": "495729",
+      "status": "",
+      "comment": "",
+      "attributes": {
+        "UNIT_MEASURE": "AUD: Australian Dollars",
+        "UNIT_MULT": "6: Millions"
+      }
+    },
+    {
+      "period": "2010-Q4",
+      "value": 499929,
+      "valueText": "499929",
+      "status": "",
+      "comment": "",
+      "attributes": {
+        "UNIT_MEASURE": "AUD: Australian Dollars",
+        "UNIT_MULT": "6: Millions"
+      }
+    },
+    {
+      "period": "2011-Q1",
+      "value": 498592,
+      "valueText": "498592",
+      "status": "",
+      "comment": "",
+      "attributes": {
+        "UNIT_MEASURE": "AUD: Australian Dollars",
+        "UNIT_MULT": "6: Millions"
+      }
+    },
+    {
+      "period": "2011-Q2",
+      "value": 504797,
+      "valueText": "504797",
+      "status": "",
+      "comment": "",
+      "attributes": {
+        "UNIT_MEASURE": "AUD: Australian Dollars",
+        "UNIT_MULT": "6: Millions"
+      }
+    },
+    {
+      "period": "2011-Q3",
+      "value": 511767,
+      "valueText": "511767",
+      "status": "",
+      "comment": "",
+      "attributes": {
+        "UNIT_MEASURE": "AUD: Australian Dollars",
+        "UNIT_MULT": "6: Millions"
+      }
+    },
+    {
+      "period": "2011-Q4",
+      "value": 517430,
+      "valueText": "517430",
+      "status": "",
+      "comment": "",
+      "attributes": {
+        "UNIT_MEASURE": "AUD: Australian Dollars",
+        "UNIT_MULT": "6: Millions"
+      }
+    },
+    {
+      "period": "2012-Q1",
+      "value": 522879,
+      "valueText": "522879",
+      "status": "",
+      "comment": "",
+      "attributes": {
+        "UNIT_MEASURE": "AUD: Australian Dollars",
+        "UNIT_MULT": "6: Millions"
+      }
+    },
+    {
+      "period": "2012-Q2",
+      "value": 526492,
+      "valueText": "526492",
+      "status": "",
+      "comment": "",
+      "attributes": {
+        "UNIT_MEASURE": "AUD: Australian Dollars",
+        "UNIT_MULT": "6: Millions"
+      }
+    },
+    {
+      "period": "2012-Q3",
+      "value": 529475,
+      "valueText": "529475",
+      "status": "",
+      "comment": "",
+      "attributes": {
+        "UNIT_MEASURE": "AUD: Australian Dollars",
+        "UNIT_MULT": "6: Millions"
+      }
+    },
+    {
+      "period": "2012-Q4",
+      "value": 531738,
+      "valueText": "531738",
+      "status": "",
+      "comment": "",
+      "attributes": {
+        "UNIT_MEASURE": "AUD: Australian Dollars",
+        "UNIT_MULT": "6: Millions"
+      }
+    },
+    {
+      "period": "2013-Q1",
+      "value": 534516,
+      "valueText": "534516",
+      "status": "",
+      "comment": "",
+      "attributes": {
+        "UNIT_MEASURE": "AUD: Australian Dollars",
+        "UNIT_MULT": "6: Millions"
+      }
+    },
+    {
+      "period": "2013-Q2",
+      "value": 536452,
+      "valueText": "536452",
+      "status": "",
+      "comment": "",
+      "attributes": {
+        "UNIT_MEASURE": "AUD: Australian Dollars",
+        "UNIT_MULT": "6: Millions"
+      }
+    },
+    {
+      "period": "2013-Q3",
+      "value": 540879,
+      "valueText": "540879",
+      "status": "",
+      "comment": "",
+      "attributes": {
+        "UNIT_MEASURE": "AUD: Australian Dollars",
+        "UNIT_MULT": "6: Millions"
+      }
+    },
+    {
+      "period": "2013-Q4",
+      "value": 545173,
+      "valueText": "545173",
+      "status": "",
+      "comment": "",
+      "attributes": {
+        "UNIT_MEASURE": "AUD: Australian Dollars",
+        "UNIT_MULT": "6: Millions"
+      }
+    },
+    {
+      "period": "2014-Q1",
+      "value": 549516,
+      "valueText": "549516",
+      "status": "",
+      "comment": "",
+      "attributes": {
+        "UNIT_MEASURE": "AUD: Australian Dollars",
+        "UNIT_MULT": "6: Millions"
+      }
+    },
+    {
+      "period": "2014-Q2",
+      "value": 552263,
+      "valueText": "552263",
+      "status": "",
+      "comment": "",
+      "attributes": {
+        "UNIT_MEASURE": "AUD: Australian Dollars",
+        "UNIT_MULT": "6: Millions"
+      }
+    },
+    {
+      "period": "2014-Q3",
+      "value": 554719,
+      "valueText": "554719",
+      "status": "",
+      "comment": "",
+      "attributes": {
+        "UNIT_MEASURE": "AUD: Australian Dollars",
+        "UNIT_MULT": "6: Millions"
+      }
+    },
+    {
+      "period": "2014-Q4",
+      "value": 556964,
+      "valueText": "556964",
+      "status": "",
+      "comment": "",
+      "attributes": {
+        "UNIT_MEASURE": "AUD: Australian Dollars",
+        "UNIT_MULT": "6: Millions"
+      }
+    },
+    {
+      "period": "2015-Q1",
+      "value": 562317,
+      "valueText": "562317",
+      "status": "",
+      "comment": "",
+      "attributes": {
+        "UNIT_MEASURE": "AUD: Australian Dollars",
+        "UNIT_MULT": "6: Millions"
+      }
+    },
+    {
+      "period": "2015-Q2",
+      "value": 563088,
+      "valueText": "563088",
+      "status": "",
+      "comment": "",
+      "attributes": {
+        "UNIT_MEASURE": "AUD: Australian Dollars",
+        "UNIT_MULT": "6: Millions"
+      }
+    },
+    {
+      "period": "2015-Q3",
+      "value": 568647,
+      "valueText": "568647",
+      "status": "",
+      "comment": "",
+      "attributes": {
+        "UNIT_MEASURE": "AUD: Australian Dollars",
+        "UNIT_MULT": "6: Millions"
+      }
+    },
+    {
+      "period": "2015-Q4",
+      "value": 572039,
+      "valueText": "572039",
+      "status": "",
+      "comment": "",
+      "attributes": {
+        "UNIT_MEASURE": "AUD: Australian Dollars",
+        "UNIT_MULT": "6: Millions"
+      }
+    },
+    {
+      "period": "2016-Q1",
+      "value": 576956,
+      "valueText": "576956",
+      "status": "",
+      "comment": "",
+      "attributes": {
+        "UNIT_MEASURE": "AUD: Australian Dollars",
+        "UNIT_MULT": "6: Millions"
+      }
+    },
+    {
+      "period": "2016-Q2",
+      "value": 580629,
+      "valueText": "580629",
+      "status": "",
+      "comment": "",
+      "attributes": {
+        "UNIT_MEASURE": "AUD: Australian Dollars",
+        "UNIT_MULT": "6: Millions"
+      }
+    },
+    {
+      "period": "2016-Q3",
+      "value": 580442,
+      "valueText": "580442",
+      "status": "",
+      "comment": "",
+      "attributes": {
+        "UNIT_MEASURE": "AUD: Australian Dollars",
+        "UNIT_MULT": "6: Millions"
+      }
+    },
+    {
+      "period": "2016-Q4",
+      "value": 587119,
+      "valueText": "587119",
+      "status": "",
+      "comment": "",
+      "attributes": {
+        "UNIT_MEASURE": "AUD: Australian Dollars",
+        "UNIT_MULT": "6: Millions"
+      }
+    },
+    {
+      "period": "2017-Q1",
+      "value": 589277,
+      "valueText": "589277",
+      "status": "",
+      "comment": "",
+      "attributes": {
+        "UNIT_MEASURE": "AUD: Australian Dollars",
+        "UNIT_MULT": "6: Millions"
+      }
+    },
+    {
+      "period": "2017-Q2",
+      "value": 592599,
+      "valueText": "592599",
+      "status": "",
+      "comment": "",
+      "attributes": {
+        "UNIT_MEASURE": "AUD: Australian Dollars",
+        "UNIT_MULT": "6: Millions"
+      }
+    },
+    {
+      "period": "2017-Q3",
+      "value": 598511,
+      "valueText": "598511",
+      "status": "",
+      "comment": "",
+      "attributes": {
+        "UNIT_MEASURE": "AUD: Australian Dollars",
+        "UNIT_MULT": "6: Millions"
+      }
+    },
+    {
+      "period": "2017-Q4",
+      "value": 600887,
+      "valueText": "600887",
+      "status": "",
+      "comment": "",
+      "attributes": {
+        "UNIT_MEASURE": "AUD: Australian Dollars",
+        "UNIT_MULT": "6: Millions"
+      }
+    },
+    {
+      "period": "2018-Q1",
+      "value": 607221,
+      "valueText": "607221",
+      "status": "",
+      "comment": "",
+      "attributes": {
+        "UNIT_MEASURE": "AUD: Australian Dollars",
+        "UNIT_MULT": "6: Millions"
+      }
+    },
+    {
+      "period": "2018-Q2",
+      "value": 611328,
+      "valueText": "611328",
+      "status": "",
+      "comment": "",
+      "attributes": {
+        "UNIT_MEASURE": "AUD: Australian Dollars",
+        "UNIT_MULT": "6: Millions"
+      }
+    },
+    {
+      "period": "2018-Q3",
+      "value": 613302,
+      "valueText": "613302",
+      "status": "",
+      "comment": "",
+      "attributes": {
+        "UNIT_MEASURE": "AUD: Australian Dollars",
+        "UNIT_MULT": "6: Millions"
+      }
+    },
+    {
+      "period": "2018-Q4",
+      "value": 614630,
+      "valueText": "614630",
+      "status": "",
+      "comment": "",
+      "attributes": {
+        "UNIT_MEASURE": "AUD: Australian Dollars",
+        "UNIT_MULT": "6: Millions"
+      }
+    },
+    {
+      "period": "2019-Q1",
+      "value": 619209,
+      "valueText": "619209",
+      "status": "",
+      "comment": "",
+      "attributes": {
+        "UNIT_MEASURE": "AUD: Australian Dollars",
+        "UNIT_MULT": "6: Millions"
+      }
+    },
+    {
+      "period": "2019-Q2",
+      "value": 620789,
+      "valueText": "620789",
+      "status": "",
+      "comment": "",
+      "attributes": {
+        "UNIT_MEASURE": "AUD: Australian Dollars",
+        "UNIT_MULT": "6: Millions"
+      }
+    },
+    {
+      "period": "2019-Q3",
+      "value": 624962,
+      "valueText": "624962",
+      "status": "",
+      "comment": "",
+      "attributes": {
+        "UNIT_MEASURE": "AUD: Australian Dollars",
+        "UNIT_MULT": "6: Millions"
+      }
+    },
+    {
+      "period": "2019-Q4",
+      "value": 628611,
+      "valueText": "628611",
+      "status": "",
+      "comment": "",
+      "attributes": {
+        "UNIT_MEASURE": "AUD: Australian Dollars",
+        "UNIT_MULT": "6: Millions"
+      }
+    },
+    {
+      "period": "2020-Q1",
+      "value": 628027,
+      "valueText": "628027",
+      "status": "",
+      "comment": "",
+      "attributes": {
+        "UNIT_MEASURE": "AUD: Australian Dollars",
+        "UNIT_MULT": "6: Millions"
+      }
+    },
+    {
+      "period": "2020-Q2",
+      "value": 583596,
+      "valueText": "583596",
+      "status": "",
+      "comment": "",
+      "attributes": {
+        "UNIT_MEASURE": "AUD: Australian Dollars",
+        "UNIT_MULT": "6: Millions"
+      }
+    },
+    {
+      "period": "2020-Q3",
+      "value": 604768,
+      "valueText": "604768",
+      "status": "",
+      "comment": "",
+      "attributes": {
+        "UNIT_MEASURE": "AUD: Australian Dollars",
+        "UNIT_MULT": "6: Millions"
+      }
+    },
+    {
+      "period": "2020-Q4",
+      "value": 625135,
+      "valueText": "625135",
+      "status": "",
+      "comment": "",
+      "attributes": {
+        "UNIT_MEASURE": "AUD: Australian Dollars",
+        "UNIT_MULT": "6: Millions"
+      }
+    },
+    {
+      "period": "2021-Q1",
+      "value": 639873,
+      "valueText": "639873",
+      "status": "",
+      "comment": "",
+      "attributes": {
+        "UNIT_MEASURE": "AUD: Australian Dollars",
+        "UNIT_MULT": "6: Millions"
+      }
+    },
+    {
+      "period": "2021-Q2",
+      "value": 643892,
+      "valueText": "643892",
+      "status": "",
+      "comment": "",
+      "attributes": {
+        "UNIT_MEASURE": "AUD: Australian Dollars",
+        "UNIT_MULT": "6: Millions"
+      }
+    },
+    {
+      "period": "2021-Q3",
+      "value": 633431,
+      "valueText": "633431",
+      "status": "",
+      "comment": "",
+      "attributes": {
+        "UNIT_MEASURE": "AUD: Australian Dollars",
+        "UNIT_MULT": "6: Millions"
+      }
+    },
+    {
+      "period": "2021-Q4",
+      "value": 656202,
+      "valueText": "656202",
+      "status": "",
+      "comment": "",
+      "attributes": {
+        "UNIT_MEASURE": "AUD: Australian Dollars",
+        "UNIT_MULT": "6: Millions"
+      }
+    },
+    {
+      "period": "2022-Q1",
+      "value": 662537,
+      "valueText": "662537",
+      "status": "",
+      "comment": "",
+      "attributes": {
+        "UNIT_MEASURE": "AUD: Australian Dollars",
+        "UNIT_MULT": "6: Millions"
+      }
+    },
+    {
+      "period": "2022-Q2",
+      "value": 667880,
+      "valueText": "667880",
+      "status": "",
+      "comment": "",
+      "attributes": {
+        "UNIT_MEASURE": "AUD: Australian Dollars",
+        "UNIT_MULT": "6: Millions"
+      }
+    },
+    {
+      "period": "2022-Q3",
+      "value": 671122,
+      "valueText": "671122",
+      "status": "",
+      "comment": "",
+      "attributes": {
+        "UNIT_MEASURE": "AUD: Australian Dollars",
+        "UNIT_MULT": "6: Millions"
+      }
+    },
+    {
+      "period": "2022-Q4",
+      "value": 676150,
+      "valueText": "676150",
+      "status": "",
+      "comment": "",
+      "attributes": {
+        "UNIT_MEASURE": "AUD: Australian Dollars",
+        "UNIT_MULT": "6: Millions"
+      }
+    },
+    {
+      "period": "2023-Q1",
+      "value": 680617,
+      "valueText": "680617",
+      "status": "",
+      "comment": "",
+      "attributes": {
+        "UNIT_MEASURE": "AUD: Australian Dollars",
+        "UNIT_MULT": "6: Millions"
+      }
+    },
+    {
+      "period": "2023-Q2",
+      "value": 683319,
+      "valueText": "683319",
+      "status": "",
+      "comment": "",
+      "attributes": {
+        "UNIT_MEASURE": "AUD: Australian Dollars",
+        "UNIT_MULT": "6: Millions"
+      }
+    },
+    {
+      "period": "2023-Q3",
+      "value": 684528,
+      "valueText": "684528",
+      "status": "",
+      "comment": "",
+      "attributes": {
+        "UNIT_MEASURE": "AUD: Australian Dollars",
+        "UNIT_MULT": "6: Millions"
+      }
+    },
+    {
+      "period": "2023-Q4",
+      "value": 685198,
+      "valueText": "685198",
+      "status": "",
+      "comment": "",
+      "attributes": {
+        "UNIT_MEASURE": "AUD: Australian Dollars",
+        "UNIT_MULT": "6: Millions"
+      }
+    },
+    {
+      "period": "2024-Q1",
+      "value": 687208,
+      "valueText": "687208",
+      "status": "",
+      "comment": "",
+      "attributes": {
+        "UNIT_MEASURE": "AUD: Australian Dollars",
+        "UNIT_MULT": "6: Millions"
+      }
+    },
+    {
+      "period": "2024-Q2",
+      "value": 688453,
+      "valueText": "688453",
+      "status": "",
+      "comment": "",
+      "attributes": {
+        "UNIT_MEASURE": "AUD: Australian Dollars",
+        "UNIT_MULT": "6: Millions"
+      }
+    },
+    {
+      "period": "2024-Q3",
+      "value": 690607,
+      "valueText": "690607",
+      "status": "",
+      "comment": "",
+      "attributes": {
+        "UNIT_MEASURE": "AUD: Australian Dollars",
+        "UNIT_MULT": "6: Millions"
+      }
+    },
+    {
+      "period": "2024-Q4",
+      "value": 695283,
+      "valueText": "695283",
+      "status": "",
+      "comment": "",
+      "attributes": {
+        "UNIT_MEASURE": "AUD: Australian Dollars",
+        "UNIT_MULT": "6: Millions"
+      }
+    },
+    {
+      "period": "2025-Q1",
+      "value": 698445,
+      "valueText": "698445",
+      "status": "",
+      "comment": "",
+      "attributes": {
+        "UNIT_MEASURE": "AUD: Australian Dollars",
+        "UNIT_MULT": "6: Millions"
+      }
+    },
+    {
+      "period": "2025-Q2",
+      "value": 704418,
+      "valueText": "704418",
+      "status": "",
+      "comment": "",
+      "attributes": {
+        "UNIT_MEASURE": "AUD: Australian Dollars",
+        "UNIT_MULT": "6: Millions"
+      }
+    },
+    {
+      "period": "2025-Q3",
+      "value": 707362,
+      "valueText": "707362",
+      "status": "",
+      "comment": "",
+      "attributes": {
+        "UNIT_MEASURE": "AUD: Australian Dollars",
+        "UNIT_MULT": "6: Millions"
+      }
+    },
+    {
+      "period": "2025-Q4",
+      "value": 712897,
+      "valueText": "712897",
+      "status": "",
+      "comment": "",
+      "attributes": {
+        "UNIT_MEASURE": "AUD: Australian Dollars",
+        "UNIT_MULT": "6: Millions"
+      }
+    },
+    {
+      "period": "2026-Q1",
+      "value": 714740,
+      "valueText": "714740",
+      "status": "",
+      "comment": "",
+      "attributes": {
+        "UNIT_MEASURE": "AUD: Australian Dollars",
+        "UNIT_MULT": "6: Millions"
+      }
+    },
+    {
+      "period": "2026-Q2",
+      "value": 718443,
+      "valueText": "718443",
+      "status": "",
+      "comment": "",
+      "attributes": {
+        "UNIT_MEASURE": "AUD: Australian Dollars",
+        "UNIT_MULT": "6: Millions"
+      }
+    },
+    {
+      "period": "2026-Q3",
+      "value": 720867,
+      "valueText": "720867",
+      "status": "",
+      "comment": "",
+      "attributes": {
+        "UNIT_MEASURE": "AUD: Australian Dollars",
+        "UNIT_MULT": "6: Millions"
+      }
+    }
+  ]
+}

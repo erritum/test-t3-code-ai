@@ -1,0 +1,86 @@
+export type Observation = {
+  period: string;
+  value: number | null;
+  valueText: string;
+  status: string;
+  comment: string;
+  attributes: Record<string, string>;
+};
+
+export type Snapshot = {
+  dataflow: string;
+  seriesKey: string;
+  retrievedAt: string;
+  requestUrl: string;
+  checksum: string;
+  dimensions: Record<string, string>;
+  observations: Observation[];
+};
+
+/** Statistical quarters have a natural, timezone-free ordering. */
+export function quarterIndex(period: string): number | null {
+  const match = /^(\d{4})-Q([1-4])$/.exec(period);
+  return match ? Number(match[1]) * 4 + Number(match[2]) - 1 : null;
+}
+
+export type Frequency = 'monthly' | 'quarterly';
+
+export function periodIndex(period: string, frequency: Frequency): number | null {
+  if (frequency === 'quarterly') return quarterIndex(period);
+  const match = /^(\d{4})-(0[1-9]|1[0-2])$/.exec(period);
+  return match ? Number(match[1]) * 12 + Number(match[2]) - 1 : null;
+}
+
+export function chartSegments(observations: Observation[], frequency: Frequency = 'quarterly'): Observation[][] {
+  const segments: Observation[][] = [];
+  let current: Observation[] = [];
+  let previous: Observation | undefined;
+  for (const observation of observations) {
+    const position = periodIndex(observation.period, frequency);
+    const prevPosition = previous ? periodIndex(previous.period, frequency) : null;
+    if (position === null || observation.value === null || observation.status ||
+        (previous && (prevPosition === null || position !== prevPosition + 1))) {
+      if (current.length) segments.push(current);
+      current = [];
+    }
+    // Flagged values remain in the table but are not connected across an unknown break.
+    if (position !== null && observation.value !== null && !observation.status) {
+      current.push(observation);
+    }
+    previous = observation;
+  }
+  if (current.length) segments.push(current);
+  return segments;
+}
+
+export function missingPeriods(observations: Observation[], frequency: Frequency = 'quarterly'): number {
+  let gaps = 0;
+  for (let i = 1; i < observations.length; i++) {
+    const current = periodIndex(observations[i].period, frequency);
+    const previous = periodIndex(observations[i - 1].period, frequency);
+    if (current !== null && previous !== null) gaps += Math.max(0, current - previous - 1);
+  }
+  return gaps;
+}
+
+export function selectRange(observations: Observation[], start: string, end: string): Observation[] {
+  return observations.filter((observation) => observation.period >= start && observation.period <= end);
+}
+
+/** Quote every field and neutralise spreadsheet formula prefixes in textual cells. */
+export function csvCell(value: string): string {
+  const safe = /^[\s]*[=+\-@\t\r]/.test(value) ? `'${value}` : value;
+  return `"${safe.replace(/"/g, '""')}"`;
+}
+
+export function observationsCsv(snapshot: Snapshot, observations: Observation[], unit = 'Index number'): string {
+  const rows = [
+    ['Source', 'Australian Bureau of Statistics', snapshot.requestUrl],
+    ['Dataflow', snapshot.dataflow, 'Series', snapshot.seriesKey],
+    ['Retrieved', snapshot.retrievedAt, 'Coverage in snapshot', `${snapshot.observations[0]?.period ?? 'unknown'} to ${snapshot.observations.at(-1)?.period ?? 'unknown'}`],
+    ['Note', 'Coverage before the first returned period is unknown. ABS API beta data may be revised.'],
+    ['Period', unit, 'Status', 'Comment', 'Source attributes (JSON)'],
+    ...observations.map((item) => [item.period, item.valueText, item.status, item.comment, JSON.stringify(item.attributes)]),
+  ];
+  return rows.map((row) => row.map(csvCell).join(',')).join('\r\n') + '\r\n';
+}
