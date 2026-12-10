@@ -31,6 +31,8 @@
 
 - **D13 — period selection:** Combine typed year entry and year selection in one field: the web uses an editable combobox with a filterable list and native platforms use an editable field with a searchable year list. Month/quarter selectors remain separate. Choices are constrained to returned coverage; if a chosen year has partial coverage, the period is adjusted to the nearest available boundary. Invalid typed years and reversed ranges produce feedback next to the controls and leave the applied chart unchanged. Choices represent calendar periods, not a guarantee of an observation; gaps remain visible. Owner: Product/Engineering; native accessibility and device verification remain required.
 
+- **D14 — operations and CI/CD:** propose automated staging deployment and promotion of the same verified immutable artefact to production, with explicit approval gates if required. Select hosts, named owners, credentials, monitoring and legal requirements before implementation; no environments or compliance are asserted. Use ASD Essentials as the primary security framework and assess additional jurisdictions for applicability. See [operations plan](../operations.md). Status: proposed; owner: Engineering/Security/Product (unassigned).
+
 ## Open questions
 
 | ID | Question | Why it matters | Proposed default / next step | Owner | Blocking? |
