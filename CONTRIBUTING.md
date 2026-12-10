@@ -58,8 +58,21 @@ If there are conflicts, resolve them deliberately or use `git merge --abort` to 
 
 After a pull request merges, other active branches should fetch and merge `origin/main` before their own merge. To update the local `main` in the worktree where it is checked out, ensure it is clean and use `git pull --ff-only origin main`. A local branch does not update automatically when its pull request merges.
 
-## Coding and checks
+## Coding standards
 
-Use two-space indentation, single-quoted TypeScript strings and descriptive names; use PascalCase for React components and camelCase for other TypeScript files and functions. Strict TypeScript and ESLint are enforced. This is inspired by Google's TypeScript guidance, not a claim of complete conformance: React/Expo JSX conventions and existing JSON formatting are exceptions.
+Use the [Google TypeScript](https://google.github.io/styleguide/tsguide.html) and [JavaScript](https://google.github.io/styleguide/jsguide.html) guides as references; use the [HTML/CSS guide](https://google.github.io/styleguide/htmlcssguide.html) when relevant. This is a selected, Google-inspired baseline, **not** a claim of complete compliance or Google endorsement.
 
-Run `pnpm typecheck`, `pnpm lint`, `pnpm security:secrets`, `pnpm security:audit`, `pnpm test` and `pnpm build` before submitting. Review the PR Checks tab and the latest `verify` job summary, including separate CodeQL and Branch name checks; see [security reporting](docs/security.md#pull-request-test-reporting). Verify source and licences before extending the catalogue; never commit credentials.
+### Automated checks
+
+- Prettier enforces two-space indentation, semicolons, single-quoted JS/TS strings, trailing commas, LF line endings and a 100-column formatting target. `pnpm format:check` is non-mutating; `pnpm format:fix` writes formatting changes. Prettier may exceed the target for unbreakable text and formats JSX attributes with double quotes and JSON with double quotes. Expo/React JSX and Prettier's choices are deliberate exceptions to the guides.
+- `pnpm lint` runs ESLint recommended JS/TypeScript rules and the selected security rules. Type-aware `no-floating-promises` and `no-misused-promises` run on TS/TSX against the root `tsconfig.json`; explicitly handle rejections, and use `void` only when deliberately discarding a promise and its failure is handled. `pnpm lint:fix` applies safe automatic ESLint fixes; review the diff.
+- `pnpm typecheck` uses the strict root TypeScript configuration. Avoid `any`, validate external inputs and use `unknown` plus narrowing where needed. Do not add broad lint suppressions; document narrowly justified exceptions.
+- Prettier checks supported handwritten TS/TSX, JS/MJS, JSON and YAML files, including workflows and configs. ESLint checks handwritten JS/MJS and TS/TSX; JSON/YAML receive formatting but not ESLint checks. `node_modules`, `.expo`, build output, coverage, lockfiles and committed ABS snapshots are excluded from formatting. Markdown is reviewed separately; `.prettierignore` lists exclusions. Generated data and lockfiles should be updated by their tools, not reformatted. Native Kotlin/Swift code is not currently present and would need its own tooling.
+
+### Review-only guidance
+
+Use descriptive names: PascalCase for React components and their files, lowerCamelCase for variables/functions, lower-case kebab-case for non-component modules, and `.web`/native suffixes for platform variants. Keep imports clear and grouped, functions small, and comments focused on why. Prefer explicit async error handling; do not silently swallow failures. Review accessible labels, semantics, focus and equivalent chart tables on each platform. These conventions and Google-specific rules not listed above require human review; Prettier is not a full Google-style validator.
+
+### Before submitting
+
+Run `pnpm format:check`, `pnpm typecheck`, `pnpm lint`, `pnpm security:secrets`, `pnpm security:audit`, `pnpm test` and `pnpm build`. The required `verify` CI job runs the same non-mutating checks. Review the PR Checks tab and latest `verify` summary, including separate CodeQL and Branch name checks; see [security reporting](docs/security.md#pull-request-test-reporting). Verify source and licences before extending the catalogue; never commit credentials. The formatter baseline was applied in a dedicated formatting commit; introduce future broad reformatting separately from behaviour changes.

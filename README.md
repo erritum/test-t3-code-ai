@@ -69,6 +69,7 @@ Refreshes use per-series lock files. If a refresh is interrupted, remove the cor
 ## Checks and build
 
 ```sh
+pnpm format:check
 pnpm typecheck
 pnpm lint
 pnpm test

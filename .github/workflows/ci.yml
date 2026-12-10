@@ -35,6 +35,9 @@ jobs:
       - name: Typecheck
         id: typecheck
         run: pnpm typecheck
+      - name: Formatting check
+        id: format
+        run: pnpm format:check
       - name: Static analysis and lint
         id: security_lint
         run: pnpm lint
@@ -86,6 +89,7 @@ jobs:
           NODE_STATUS: ${{ steps.node_setup.outcome }}
           INSTALL_STATUS: ${{ steps.install.outcome }}
           TYPE_STATUS: ${{ steps.typecheck.outcome }}
+          FORMAT_STATUS: ${{ steps.format.outcome }}
           STATIC_STATUS: ${{ steps.security_lint.outcome }}
           SECRET_STATUS: ${{ steps.security_secrets.outcome }}
           AUDIT_STATUS: ${{ steps.security_audit.outcome }}
