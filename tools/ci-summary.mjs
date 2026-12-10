@@ -51,10 +51,13 @@ export function buildSummary(env, report) {
     ['success', 'failure'].includes(env.TEST_STATUS) && safeReport
       ? `Vitest reported ${report.numTotalTests} tests: ${report.numPassedTests} passed, ${report.numFailedTests} failed, ${report.numPendingTests} pending/unfinished and ${report.numTodoTests} todo. Pending includes skips; suite or process errors may not appear in these counts.`
       : 'Vitest counts unavailable.';
+  const attempt = fullMatch(/^[1-9]\d*$/, env.GITHUB_RUN_ATTEMPT) ? env.GITHUB_RUN_ATTEMPT : null;
   const run =
     fullMatch(/^\d+$/, env.GITHUB_RUN_ID) &&
     fullMatch(/^[A-Za-z0-9_.-]+\/[A-Za-z0-9_.-]+$/, env.GITHUB_REPOSITORY)
-      ? `[Open this workflow run](https://github.com/${env.GITHUB_REPOSITORY}/actions/runs/${env.GITHUB_RUN_ID})`
+      ? attempt
+        ? `[Open this workflow attempt](https://github.com/${env.GITHUB_REPOSITORY}/actions/runs/${env.GITHUB_RUN_ID}/attempts/${attempt})`
+        : `[Open the latest attempt of this workflow run](https://github.com/${env.GITHUB_REPOSITORY}/actions/runs/${env.GITHUB_RUN_ID})`
       : 'Workflow run link unavailable.';
   const checksLink =
     fullMatch(/^\d+$/, env.PR_NUMBER) &&
@@ -65,7 +68,7 @@ export function buildSummary(env, report) {
     '# Test and security summary',
     `PR head: ${sha(env.PR_HEAD_SHA)}  `,
     `Checked commit: ${sha(env.GITHUB_SHA)}  `,
-    `Run attempt: ${fullMatch(/^\d+$/, env.GITHUB_RUN_ATTEMPT) ? env.GITHUB_RUN_ATTEMPT : 'Unavailable'}  `,
+    `Run attempt: ${attempt ?? 'Unavailable'}  `,
     run,
     checksLink,
     '',
