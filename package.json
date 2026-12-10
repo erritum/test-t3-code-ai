@@ -1,0 +1,29 @@
+{
+  "name": "abs-statistics-explorer",
+  "private": true,
+  "packageManager": "pnpm@10.34.9",
+  "scripts": {
+    "dev": "pnpm --filter explorer start",
+    "web": "pnpm --filter explorer web",
+    "android": "pnpm --filter explorer android",
+    "ios": "pnpm --filter explorer ios",
+    "ingest": "tsx tools/ingest.ts",
+    "test": "vitest run",
+    "typecheck": "tsc --noEmit",
+    "lint": "eslint .",
+    "build": "pnpm --filter explorer build"
+  },
+  "devDependencies": {
+    "@eslint/js": "^9.39.0",
+    "@playwright/test": "^1.65.2",
+    "@types/node": "^24.0.0",
+    "csv-parse": "^6.1.0",
+    "eslint": "^9.39.0",
+    "globals": "^16.0.0",
+    "tsx": "^4.21.0",
+    "typescript": "~5.9.2",
+    "typescript-eslint": "^8.55.0",
+    "vitest": "^4.0.0",
+    "zod": "^4.0.0"
+  }
+}
