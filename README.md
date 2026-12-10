@@ -92,5 +92,6 @@ This prototype does not yet provide a complete metadata-driven catalogue, compar
 - [Design overview](docs/design/00-design-doc.md)
 - [Decisions and open questions](docs/design/open-questions.md)
 - [Operations, CI/CD, security and runbooks](docs/operations.md) (proposed; not deployed)
+- [Security baseline, threat model and checks](docs/security.md)
 - [Testing and operations design](docs/design/05-testing-ops.md)
 - [Contributing, branch naming and parallel work](CONTRIBUTING.md)

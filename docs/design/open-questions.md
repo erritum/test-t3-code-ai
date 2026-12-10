@@ -33,6 +33,8 @@
 
 - **D14 — operations and CI/CD:** propose automated staging deployment and promotion of the same verified immutable artefact to production, with explicit approval gates if required. Select hosts, named owners, credentials, monitoring and legal requirements before implementation; no environments or compliance are asserted. Use ASD Essentials as the primary security framework and assess additional jurisdictions for applicability. See [operations plan](../operations.md). Status: proposed; owner: Engineering/Security/Product (unassigned).
 
+- **D15 — security gates:** add a required-`verify` baseline for selected security lint, working-tree Secretlint and high/critical dependency advisory checks, with weekly runs and failure on scanner errors. Add separate CodeQL analyses for JavaScript/TypeScript and Actions; branch protection for CodeQL and fork behaviour still require verification. Moderate findings, SBOM/provenance, staging DAST, mobile assessment, penetration testing and unassigned ownership remain explicit gaps in the [security baseline](../security.md). No compliance is claimed. Status: provisional pending hosted checks and review; owner: Security/Engineering (unassigned).
+
 ## Open questions
 
 | ID | Question | Why it matters | Proposed default / next step | Owner | Blocking? |
