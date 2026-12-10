@@ -1,29 +1,38 @@
 import React, { useState } from 'react';
 import { Linking, Platform, Pressable, ScrollView, StyleSheet, Text, TextInput, useWindowDimensions, View } from 'react-native';
 import { StatusBar } from 'expo-status-bar';
-import data from '../data/cpi.json';
-import { missingQuarters, observationsCsv, quarterIndex, selectRange, type Snapshot } from '../../../packages/core/src/domain';
+import cpi from '../data/cpi.json';
+import unemployment from '../data/unemployment-rate.json';
+import participation from '../data/participation-rate.json';
+import employment from '../data/employment-population-ratio.json';
+import gdp from '../data/gross-domestic-product.json';
+import { missingPeriods, observationsCsv, periodIndex, selectRange, type Snapshot } from '../../../packages/core/src/domain';
+import { seriesDefinitions } from '../../../packages/core/src/catalog';
 import { Chart } from './Chart';
 import { colours as c } from './tokens';
 
-const snapshot: Snapshot = data;
-const observations = snapshot.observations;
-const first = observations[0].period;
-const last = observations[observations.length - 1].period;
-const latest = observations[observations.length - 1];
-const format = (value: number | null) => value === null ? 'Not available' : new Intl.NumberFormat('en-AU', { maximumFractionDigits: 2 }).format(value);
-const sourcePage = 'https://www.abs.gov.au/statistics/economy/price-indexes-and-inflation/consumer-price-index-australia';
+const snapshots: Record<string, Snapshot> = {
+  '1.10001.10.50.Q': cpi,
+  'unemployment-rate': unemployment,
+  'participation-rate': participation,
+  'employment-population-ratio': employment,
+  'gross-domestic-product': gdp,
+};
+const format = (value: number | null, decimals: number) => value === null ? 'Not available' : new Intl.NumberFormat('en-AU', { maximumFractionDigits: decimals }).format(value);
 const sourceTerms = 'https://www.abs.gov.au/website-privacy-copyright-and-disclaimer#copyright-and-creative-commons';
 
 function initialView() {
-  if (Platform.OS !== 'web' || typeof window === 'undefined') return { detail: false, start: first, end: last, message: '' };
-  const params = new URLSearchParams(window.location.search);
+  const params = Platform.OS === 'web' && typeof window !== 'undefined' ? new URLSearchParams(window.location.search) : new URLSearchParams();
   const requested = params.get('series');
+  const definition = seriesDefinitions.find((item) => item.id === requested) ?? seriesDefinitions[0];
+  const snapshot = snapshots[definition.id];
+  const first = snapshot.observations[0].period;
+  const last = snapshot.observations.at(-1)!.period;
   const start = params.get('start') || first;
   const end = params.get('end') || last;
-  const valid = quarterIndex(start) !== null && quarterIndex(end) !== null && start <= end && start >= first && end <= last;
-  if ((requested && requested !== snapshot.seriesKey) || !valid) return { detail: false, start: first, end: last, message: 'That chart link is invalid or unavailable. Showing the catalogue instead.' };
-  return { detail: requested === snapshot.seriesKey, start, end, message: '' };
+  const valid = periodIndex(start, definition.frequency) !== null && periodIndex(end, definition.frequency) !== null && start <= end && start >= first && end <= last;
+  if ((requested && requested !== definition.id) || !valid) return { id: seriesDefinitions[0].id, detail: false, start: cpi.observations[0].period, end: cpi.observations.at(-1)!.period, message: 'That chart link is invalid or unavailable. Showing the catalogue instead.' };
+  return { id: definition.id, detail: requested === definition.id, start, end, message: '' };
 }
 
 function Button({ label, onPress, secondary = false }: { label: string; onPress: () => void; secondary?: boolean }) {
@@ -37,6 +46,7 @@ function Link({ label, url }: { label: string; url: string }) {
 export default function App() {
   const [initial] = useState(initialView);
   const [detail, setDetail] = useState(initial.detail);
+  const [selectedId, setSelectedId] = useState(initial.id);
   const [query, setQuery] = useState('');
   const [start, setStart] = useState(initial.start);
   const [end, setEnd] = useState(initial.end);
@@ -46,18 +56,24 @@ export default function App() {
   const [showTable, setShowTable] = useState(false);
   const { width } = useWindowDimensions();
   const compact = width < 760;
+  const definition = seriesDefinitions.find((item) => item.id === selectedId)!;
+  const snapshot = snapshots[selectedId];
+  const observations = snapshot.observations;
+  const first = observations[0].period;
+  const last = observations.at(-1)!.period;
+  const latest = observations.at(-1)!;
   const filtered = selectRange(observations, start, end);
   const flagged = observations.filter((item) => item.status || item.comment || item.value === null).length;
-  const missing = missingQuarters(observations);
-  const matches = 'consumer price index cpi inflation prices all groups australia quarterly index numbers economy'.includes(query.trim().toLowerCase());
+  const missing = missingPeriods(observations, definition.frequency);
+  const matches = seriesDefinitions.filter((item) => `${item.title} ${item.subtitle} ${item.topic} ${item.keywords} ${item.frequency} ${item.unit}`.toLowerCase().includes(query.trim().toLowerCase()));
 
-  function navigateDetail(show: boolean, nextStart = start, nextEnd = end) {
+  function navigateDetail(show: boolean, nextStart = start, nextEnd = end, nextId = selectedId) {
     setDetail(show);
     if (Platform.OS === 'web' && typeof window !== 'undefined') {
       const url = new URL(window.location.href);
       url.search = '';
       if (show) {
-        url.searchParams.set('series', snapshot.seriesKey);
+        url.searchParams.set('series', nextId);
         url.searchParams.set('start', nextStart);
         url.searchParams.set('end', nextEnd);
       }
@@ -65,9 +81,19 @@ export default function App() {
     }
   }
 
+  function openSeries(id: string) {
+    const points = snapshots[id].observations;
+    const from = points[0].period;
+    const to = points.at(-1)!.period;
+    setSelectedId(id); setStart(from); setEnd(to); setDraftStart(from); setDraftEnd(to);
+    setShowTable(false); setMessage('');
+    navigateDetail(true, from, to, id);
+  }
+
   function applyRange(nextStart: string, nextEnd: string) {
-    if (quarterIndex(nextStart) === null || quarterIndex(nextEnd) === null || nextStart > nextEnd || nextStart < first || nextEnd > last) {
-      setMessage(`Enter quarters as YYYY-Q1 to YYYY-Q4, within ${first} to ${last}, with the start before the end.`);
+    if (periodIndex(nextStart, definition.frequency) === null || periodIndex(nextEnd, definition.frequency) === null || nextStart > nextEnd || nextStart < first || nextEnd > last) {
+      const example = definition.frequency === 'monthly' ? 'YYYY-MM' : 'YYYY-Q1 to YYYY-Q4';
+      setMessage(`Enter periods as ${example}, within ${first} to ${last}, with the start before the end.`);
       return;
     }
     setStart(nextStart); setEnd(nextEnd); setDraftStart(nextStart); setDraftEnd(nextEnd); setMessage('');
@@ -76,10 +102,10 @@ export default function App() {
 
   function download() {
     if (Platform.OS !== 'web' || typeof document === 'undefined') return;
-    const blob = new Blob([observationsCsv(snapshot, filtered)], { type: 'text/csv;charset=utf-8' });
+    const blob = new Blob([observationsCsv(snapshot, filtered, definition.unit)], { type: 'text/csv;charset=utf-8' });
     const url = URL.createObjectURL(blob);
     const anchor = document.createElement('a');
-    anchor.href = url; anchor.download = 'abs-cpi-observations.csv'; anchor.click(); URL.revokeObjectURL(url);
+    anchor.href = url; anchor.download = `abs-${definition.id === '1.10001.10.50.Q' ? 'cpi' : definition.id}-observations.csv`; anchor.click(); URL.revokeObjectURL(url);
   }
 
   async function copyLink() {
@@ -117,38 +143,42 @@ export default function App() {
             <Text style={styles.searchIcon}>⌕</Text>
             <TextInput accessibilityLabel="Search statistics" placeholder="Search statistics, e.g. CPI or inflation" placeholderTextColor="#687d7a" value={query} onChangeText={setQuery} style={styles.searchInput} />
           </View>
-          <View style={styles.sectionHeader}><View><Text style={styles.sectionKicker}>YOUR STARTING POINT</Text><Text accessibilityRole="header" style={styles.sectionTitle}>Explore the catalogue</Text></View><Text style={styles.count}>{matches ? '1 statistic' : '0 statistics'}</Text></View>
-          <Text style={styles.bodyMuted}>This first release covers one CPI series. More ABS collections are not yet catalogued.</Text>
-          {matches ? <Pressable accessibilityRole="button" accessibilityLabel="Open Consumer Price Index, all groups, Australia" onPress={() => { setMessage(''); navigateDetail(true); }} style={({ pressed }) => [styles.card, pressed && { opacity: 0.8 }]}>
-            <View style={styles.cardTop}><Text style={styles.pill}>PRICES & INFLATION</Text><Text style={styles.cardArrow}>↗</Text></View>
-            <Text style={styles.cardTitle}>Consumer Price Index</Text>
-            <Text style={styles.cardDescription}>All groups · Australia · Original</Text>
-            <View style={styles.cardDivider} />
-            <View style={styles.facts}><View><Text style={styles.factLabel}>LATEST AVAILABLE</Text><Text style={styles.factValue}>{format(latest.value)} <Text style={styles.factUnit}>index points</Text></Text><Text style={styles.factSmall}>{latest.period}</Text></View><View><Text style={styles.factLabel}>RETURNED COVERAGE</Text><Text style={styles.factValueSmall}>{first} – {last}</Text><Text style={styles.factSmall}>Quarterly</Text></View></View>
-            <Text style={styles.cardAction}>Explore this statistic  →</Text>
-          </Pressable> : <View style={styles.empty}><Text style={styles.cardTitle}>No matching statistics</Text><Text style={styles.bodyMuted}>Try “CPI”, “prices” or “inflation”. Only one series is available in this prototype.</Text><Button label="Clear search" secondary onPress={() => setQuery('')} /></View>}
+          <View style={styles.sectionHeader}><View><Text style={styles.sectionKicker}>YOUR STARTING POINT</Text><Text accessibilityRole="header" style={styles.sectionTitle}>Explore the catalogue</Text></View><Text style={styles.count}>{matches.length} {matches.length === 1 ? 'statistic' : 'statistics'}</Text></View>
+          <Text style={styles.bodyMuted}>A small collection of prices, labour and economic series. Other ABS statistics are not yet catalogued.</Text>
+          {matches.length ? matches.map((item) => {
+            const points = snapshots[item.id].observations;
+            const newest = points.at(-1)!;
+            return <Pressable key={item.id} accessibilityRole="button" accessibilityLabel={item.id === '1.10001.10.50.Q' ? 'Open Consumer Price Index, all groups, Australia' : `Open ${item.title}`} onPress={() => openSeries(item.id)} style={({ pressed }) => [styles.card, pressed && { opacity: 0.8 }]}>
+              <View style={styles.cardTop}><Text style={styles.pill}>{item.topic}</Text><Text style={styles.cardArrow}>↗</Text></View>
+              <Text style={styles.cardTitle}>{item.title}</Text>
+              <Text style={styles.cardDescription}>{item.subtitle}</Text>
+              <View style={styles.cardDivider} />
+              <View style={styles.facts}><View><Text style={styles.factLabel}>LATEST AVAILABLE</Text><Text style={styles.factValue}>{format(newest.value, item.decimals)} <Text style={styles.factUnit}>{item.unit}</Text></Text><Text style={styles.factSmall}>{newest.period}</Text></View><View><Text style={styles.factLabel}>RETURNED COVERAGE</Text><Text style={styles.factValueSmall}>{points[0].period} – {newest.period}</Text><Text style={styles.factSmall}>{item.frequency}</Text></View></View>
+              <Text style={styles.cardAction}>Explore this statistic  →</Text>
+            </Pressable>;
+          }) : <View style={styles.empty}><Text style={styles.cardTitle}>No matching statistics</Text><Text style={styles.bodyMuted}>Try “CPI”, “unemployment”, “employment” or “GDP”. This catalogue contains only a small selection.</Text><Button label="Clear search" secondary onPress={() => setQuery('')} /></View>}
           <View style={styles.infoBand}><Text style={styles.infoTitle}>A note on coverage</Text><Text style={styles.infoCopy}>This is a bounded preview, not a complete catalogue. The ABS API is a beta service and may not contain the latest release or every historical record.</Text></View>
         </> : <>
           <Pressable accessibilityRole="button" onPress={() => { navigateDetail(false); setMessage(''); }} style={styles.back}><Text style={styles.backText}>←  Back to discover</Text></Pressable>
-          <Text style={styles.eyebrow}>PRICES & INFLATION  /  CPI</Text>
-          <Text accessibilityRole="header" style={styles.detailTitle}>Consumer Price Index</Text>
-          <Text style={styles.intro}>All groups CPI · Australia · Original</Text>
+          <Text style={styles.eyebrow}>{definition.topic}</Text>
+          <Text accessibilityRole="header" style={styles.detailTitle}>{definition.title}</Text>
+          <Text style={styles.intro}>{definition.subtitle}</Text>
           <View style={styles.detailFacts}>
-            <View style={styles.detailFact}><Text style={styles.factLabel}>LATEST AVAILABLE</Text><Text style={styles.bigNumber}>{format(latest.value)}</Text><Text style={styles.factSmall}>index points · {latest.period}</Text></View>
-            <View style={styles.detailFact}><Text style={styles.factLabel}>RETURNED COVERAGE</Text><Text style={styles.metaValue}>{first} – {last}</Text><Text style={styles.factSmall}>Quarterly observations</Text></View>
-            <View style={styles.detailFact}><Text style={styles.factLabel}>REFERENCE BASE</Text><Text style={styles.metaValue}>{latest.attributes.BASE_PERIOD.split(': ').slice(1).join(': ') || 'Not supplied'}</Text><Text style={styles.factSmall}>Index numbers</Text></View>
+            <View style={styles.detailFact}><Text style={styles.factLabel}>LATEST AVAILABLE</Text><Text style={styles.bigNumber}>{format(latest.value, definition.decimals)}</Text><Text style={styles.factSmall}>{definition.unit} · {latest.period}</Text></View>
+            <View style={styles.detailFact}><Text style={styles.factLabel}>RETURNED COVERAGE</Text><Text style={styles.metaValue}>{first} – {last}</Text><Text style={styles.factSmall}>{definition.frequency} observations</Text></View>
+            {latest.attributes.BASE_PERIOD ? <View style={styles.detailFact}><Text style={styles.factLabel}>REFERENCE BASE</Text><Text style={styles.metaValue}>{latest.attributes.BASE_PERIOD.split(': ').slice(1).join(': ')}</Text><Text style={styles.factSmall}>Index numbers</Text></View> : null}
           </View>
           <View style={styles.chartCard}>
-            <View style={styles.chartHeading}><View><Text style={styles.sectionKicker}>THE LONG VIEW</Text><Text accessibilityRole="header" style={styles.sectionTitle}>How it has changed</Text><Text style={styles.bodyMuted}>Index numbers · quarterly · vertical axis starts at zero</Text></View><Text style={styles.chartBadge}>ABS CPI</Text></View>
+            <View style={styles.chartHeading}><View><Text style={styles.sectionKicker}>THE LONG VIEW</Text><Text accessibilityRole="header" style={styles.sectionTitle}>How it has changed</Text><Text style={styles.bodyMuted}>{definition.unit} · {definition.frequency} · vertical axis starts at zero</Text></View><Text style={styles.chartBadge}>ABS</Text></View>
             <View style={styles.rangeHeader}><Text style={styles.rangeTitle}>Choose a time range</Text><Button label="Full returned range" secondary onPress={() => applyRange(first, last)} /></View>
-            <View style={styles.rangeRow}><View style={styles.rangeField}><Text style={styles.label}>From quarter</Text><TextInput accessibilityLabel="From quarter" value={draftStart} onChangeText={setDraftStart} autoCapitalize="characters" style={styles.input} /></View><View style={styles.rangeField}><Text style={styles.label}>To quarter</Text><TextInput accessibilityLabel="To quarter" value={draftEnd} onChangeText={setDraftEnd} autoCapitalize="characters" style={styles.input} /></View><Button label="Apply range" onPress={() => applyRange(draftStart.trim().toUpperCase(), draftEnd.trim().toUpperCase())} /></View>
-            <Chart observations={filtered} />
-            <Text style={styles.chartCaption}>Source: Australian Bureau of Statistics, CPI dataflow {snapshot.dataflow}. Lines do not bridge missing or flagged observations. {filtered.length} observations shown.</Text>
+            <View style={styles.rangeRow}><View style={styles.rangeField}><Text style={styles.label}>From {definition.frequency === 'monthly' ? 'month' : 'quarter'}</Text><TextInput accessibilityLabel={`From ${definition.frequency === 'monthly' ? 'month' : 'quarter'}`} value={draftStart} onChangeText={setDraftStart} autoCapitalize="characters" style={styles.input} /></View><View style={styles.rangeField}><Text style={styles.label}>To {definition.frequency === 'monthly' ? 'month' : 'quarter'}</Text><TextInput accessibilityLabel={`To ${definition.frequency === 'monthly' ? 'month' : 'quarter'}`} value={draftEnd} onChangeText={setDraftEnd} autoCapitalize="characters" style={styles.input} /></View><Button label="Apply range" onPress={() => applyRange(draftStart.trim().toUpperCase(), draftEnd.trim().toUpperCase())} /></View>
+            <Chart observations={filtered} frequency={definition.frequency} unit={definition.unit} />
+            <Text style={styles.chartCaption}>Source: Australian Bureau of Statistics, dataflow {snapshot.dataflow}. Lines do not bridge missing or flagged observations. {filtered.length} observations shown. Displayed values are rounded to {definition.decimals} decimal places; CSV retains source precision.</Text>
             <View style={styles.actions}><Button label={showTable ? 'Hide data table' : 'Show data table'} secondary onPress={() => setShowTable(!showTable)} />{Platform.OS === 'web' && <><Button label="Download CSV" secondary onPress={download} /><Button label="Copy chart link" secondary onPress={() => { void copyLink(); }} /></>}</View>
-            {showTable && <View style={styles.table}><Text accessibilityRole="header" style={styles.tableTitle}>Observations in selected range</Text><Text style={styles.bodyMuted}>Period · index number · status / comment</Text>{filtered.length === 0 ? <Text style={styles.bodyMuted}>No observations in this range.</Text> : filtered.map((item) => <View key={item.period} style={styles.tableRow} accessible accessibilityLabel={`${item.period}: ${format(item.value)} index points. ${item.status || 'No status flag'}. ${item.comment}`}><Text style={styles.tablePeriod}>{item.period}</Text><Text style={styles.tableValue}>{format(item.value)}</Text><Text style={styles.tableFlag}>{[item.status, item.comment].filter(Boolean).join(' · ') || '—'}</Text></View>)}</View>}
+            {showTable && <View style={styles.table}><Text accessibilityRole="header" style={styles.tableTitle}>Observations in selected range</Text><Text style={styles.bodyMuted}>Period · {definition.unit} · status / comment</Text>{filtered.length === 0 ? <Text style={styles.bodyMuted}>No observations in this range.</Text> : filtered.map((item) => <View key={item.period} style={styles.tableRow} accessible accessibilityLabel={`${item.period}: ${format(item.value, definition.decimals)} ${definition.unit}. ${item.status || 'No status flag'}. ${item.comment}`}><Text style={styles.tablePeriod}>{item.period}</Text><Text style={styles.tableValue}>{format(item.value, definition.decimals)}</Text><Text style={styles.tableFlag}>{[item.status, item.comment].filter(Boolean).join(' · ') || '—'}</Text></View>)}</View>}
           </View>
-          <View style={styles.infoBand}><Text accessibilityRole="header" style={styles.infoTitle}>Coverage & data quality</Text><Text style={styles.infoCopy}>The API returned {observations.length} observations from {first} to {last}. Earlier availability is unknown; this is not a claim about when records began. {missing} missing quarters within the returned range; {flagged} observations have a status, comment or missing value. Flags are shown in the table; flagged values are not connected on the chart. Values may be revised. The ABS API is beta and may not be up to date.</Text><Text style={styles.infoCopy}>Snapshot retrieved {new Date(snapshot.retrievedAt).toLocaleString('en-AU', { timeZone: 'Australia/Sydney', timeZoneName: 'short' })}. Refresh requires a new app build.</Text></View>
-          <View style={styles.metadata}><Text accessibilityRole="header" style={styles.sectionTitle}>About this series</Text><Text style={styles.bodyMuted}>An index tracks price changes relative to a reference period, rather than the dollar cost of a basket. The ABS may change the reference base or revise published observations.</Text><Text style={styles.metadataLine}>Dataflow: {snapshot.dataflow} · Series key: {snapshot.seriesKey}</Text>{Object.entries(snapshot.dimensions).map(([name, value]) => <Text key={name} style={styles.metadataLine}>{name}: {value}</Text>)}<Text style={styles.metadataLine}>Unit: {latest.attributes.UNIT_MEASURE} · Multiplier: not supplied in this extract</Text><Link label="ABS CPI release and definitions" url={sourcePage} /><Link label="View source API request" url={snapshot.requestUrl} /></View>
+          <View style={styles.infoBand}><Text accessibilityRole="header" style={styles.infoTitle}>Coverage & data quality</Text><Text style={styles.infoCopy}>The API returned {observations.length} observations from {first} to {last}. Earlier availability is unknown; this is not a claim about when records began. {missing} missing {definition.frequency === 'monthly' ? 'months' : 'quarters'} within the returned range; {flagged} observations have a status, comment or missing value. Flags are shown in the table; flagged values are not connected on the chart. Values may be revised. The ABS API is beta and may not be up to date.</Text><Text style={styles.infoCopy}>Snapshot retrieved {new Date(snapshot.retrievedAt).toLocaleString('en-AU', { timeZone: 'Australia/Sydney', timeZoneName: 'short' })}. Refresh requires a new app build.</Text></View>
+          <View style={styles.metadata}><Text accessibilityRole="header" style={styles.sectionTitle}>About this series</Text><Text style={styles.bodyMuted}>{definition.explanation}</Text><Text style={styles.metadataLine}>Dataflow: {snapshot.dataflow} · Series key: {snapshot.seriesKey}</Text>{Object.entries(snapshot.dimensions).map(([name, value]) => <Text key={name} style={styles.metadataLine}>{name}: {value}</Text>)}<Text style={styles.metadataLine}>Unit: {latest.attributes.UNIT_MEASURE} · Multiplier: {latest.attributes.UNIT_MULT || 'not supplied in this extract'}</Text><Link label="ABS release and definitions" url={definition.sourcePage} /><Link label="View source API request" url={snapshot.requestUrl} /></View>
         </>}
         <View style={styles.footer}><Text style={styles.footerText}>Data: Australian Bureau of Statistics. This independent project is not affiliated with or endorsed by the ABS.</Text><Link label="ABS copyright and attribution" url={sourceTerms} /></View>
       </ScrollView>

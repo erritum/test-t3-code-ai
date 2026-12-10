@@ -1,7 +1,7 @@
 {
   "dataflow": "ABS:CPI(2.0.0)",
   "seriesKey": "1.10001.10.50.Q",
-  "retrievedAt": "2026-12-10T02:19:37.815Z",
+  "retrievedAt": "2026-12-10T06:11:45.914Z",
   "requestUrl": "https://data.api.abs.gov.au/rest/data/ABS,CPI,2.0.0/1.10001.10.50.Q?dimensionAtObservation=AllDimensions",
   "checksum": "a9cb0ee44e7714fe91df367fc4bb02ecbca3839fd21691cce29d3e528e4a3374",
   "dimensions": {

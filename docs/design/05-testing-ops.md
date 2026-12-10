@@ -136,6 +136,10 @@ A release adds E2E, performance, restore/rollback, and licence/privacy checks.
 
 Local Windows run: strict typecheck, ESLint, seven Vitest cases, Expo dependency compatibility check and web production export passed. A Chrome/Playwright smoke test exercised search, detail, range, table, CSV download and web URL reload. Android emulator API 37 with Expo Go 58 loaded the native app; discover, opening the series and the chart accessibility summary were observed through Android UI hierarchy. This is a smoke test, not a full device, screen-reader or accessibility audit. iOS was not built or tested on this Windows machine. CI configuration has not yet run on a hosted runner. Production database/API, scheduled ingestion, source reconciliation beyond two sampled periods, mobile builds and release gates remain outstanding.
 
+## Catalogue expansion verification (2026-12-10)
+
+Four additional snapshots were loaded from the official ABS Data API. Direct, separate requests confirmed January 2024 labour-force rates and 2024-Q1 GDP values/units. Ten unit tests, typecheck, lint and a web export passed. Chrome smoke covered monthly and quarterly ranges, CPI and GDP detail, unemployment table and CSV precision, invalid URL, and URL reload. Android/iOS have not been re-tested for this expansion. See D12 in the decision log for current scope; the earlier one-series status below is historical.
+
 ## Implementation status — first working increment (2026-12-10)
 
 **Status:** provisional local prototype, not a production or release-approved implementation. **Owner/reviewers:** engineering implementation; product, data, accessibility, security and legal reviewers to be assigned. **Audience:** the discipline(s) named above and contributors evaluating the demo.

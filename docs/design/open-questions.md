@@ -27,6 +27,8 @@
 - **D10 — chart:** a small `react-native-svg` line renderer and a text/table alternative, sharing quarterly gap logic. This avoids unverified larger chart libraries; it is provisional until tested on actual web and native devices, including accessibility. No comparison, indexing, saved charts or image export in this first increment. Owner: Engineering.
 - **D11 — source:** the ABS guide accessed 2026-12-10 says no key is needed and confirms the 30-second/10 MB limits. The ABS website copyright page states CC BY 4.0 for website material with exceptions; API-specific redistribution and attribution still require review before public launch. Cite ABS, link terms, do not imply endorsement. Owner: Data/Legal.
 
+- **D12 — 2026-12-10 catalogue expansion:** add three monthly seasonally adjusted labour-force rates (LF 1.0.0) and quarterly seasonally adjusted chain-volume GDP (ANA_AGG 1.0.0) alongside CPI. The ABS API supplied and independently sampled their dimensions, units and values. Validate each pinned selection separately; support month/quarter ranges, source precision in CSV, and per-series snapshots. This is still a curated local catalogue, not general metadata discovery or a production refresh pipeline. User-refreshed CPI data is preserved during this expansion. Owner: Data/Engineering; provisional.
+
 ## Open questions
 
 | ID | Question | Why it matters | Proposed default / next step | Owner | Blocking? |

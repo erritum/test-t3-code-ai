@@ -1,6 +1,12 @@
 import { describe, expect, it } from 'vitest';
-import { chartSegments, csvCell, missingQuarters, observationsCsv, quarterIndex, selectRange, type Observation } from '../packages/core/src/domain';
+import { chartSegments, csvCell, missingPeriods, observationsCsv, periodIndex, quarterIndex, selectRange, type Observation } from '../packages/core/src/domain';
 import { parseCpi } from '../tools/parse-cpi';
+import { parseSeries } from '../tools/parse-series';
+import { seriesDefinitions } from '../packages/core/src/catalog';
+import unemployment from '../apps/explorer/data/unemployment-rate.json';
+import participation from '../apps/explorer/data/participation-rate.json';
+import employment from '../apps/explorer/data/employment-population-ratio.json';
+import gdp from '../apps/explorer/data/gross-domestic-product.json';
 import snapshot from '../apps/explorer/data/cpi.json';
 
 const header = 'DATAFLOW,MEASURE: Measure,INDEX: Index,TSEST: Adjustment Type,REGION: Region,FREQ: Frequency,TIME_PERIOD: Time Period,OBS_VALUE,UNIT_MEASURE: Unit of Measure,OBS_STATUS: Observation Status,DECIMALS: Decimals,OBS_COMMENT: Observation Comment,BASE_PERIOD: Reference Base Period';
@@ -16,7 +22,7 @@ describe('quarter and chart semantics', () => {
   });
   it('never connects gaps, nulls or flagged observations', () => {
     const points = [observation('2023-Q4'), observation('2024-Q1'), observation('2024-Q3'), observation('2024-Q4', null), observation('2025-Q1', 4, 'P'), observation('2025-Q2')];
-    expect(missingQuarters(points)).toBe(1);
+    expect(missingPeriods(points)).toBe(1);
     expect(chartSegments(points).map((part) => part.map((item) => item.period))).toEqual([['2023-Q4', '2024-Q1'], ['2024-Q3'], ['2025-Q2']]);
     expect(selectRange(points, '2024-Q1', '2024-Q3')).toHaveLength(2);
   });
@@ -43,6 +49,35 @@ describe('bounded CPI ingestion', () => {
     expect(snapshot.observations.find((item) => item.period === '2024-Q1')?.value).toBe(95.41);
     expect(snapshot.observations.find((item) => item.period === '2026-Q3')?.value).toBe(103.64);
     expect(snapshot.observations[0].period).toBe('1948-Q3');
+  });
+});
+
+describe('additional series', () => {
+  const labourHeader = 'DATAFLOW,MEASURE: Measure,SEX: Sex,AGE: Age,TSEST: Adjustment Type,REGION: Region,FREQ: Frequency,TIME_PERIOD: Time Period,OBS_VALUE,UNIT_MEASURE: Unit of Measure,UNIT_MULT: Unit of Multiplier,OBS_STATUS: Observation Status,OBS_COMMENT: Observation Comment,DECIMALS: Decimals';
+  const labourRow = (period: string, measure = 'M13', value = '4.08967041') => `ABS:LF(1.0.0),${measure}: Unemployment rate,3: Persons,1599: Total (age),20: Seasonally Adjusted,AUS: Australia,M: Monthly,${period},${value},PCT: Percent,0: Units,,,1: One`;
+  const definition = seriesDefinitions.find((item) => item.id === 'unemployment-rate')!;
+  it('validates month boundaries and avoids connecting missing months', () => {
+    expect(periodIndex('2024-12', 'monthly')! + 1).toBe(periodIndex('2025-01', 'monthly'));
+    expect(periodIndex('2024-13', 'monthly')).toBeNull();
+    const points = [observation('2024-12'), observation('2025-01'), observation('2025-03')];
+    expect(missingPeriods(points, 'monthly')).toBe(1);
+    expect(chartSegments(points, 'monthly').map((segment) => segment.length)).toEqual([2, 1]);
+  });
+  it('preserves precision and source attributes and rejects mismatched series and units', () => {
+    const csv = [labourHeader, labourRow('2024-02'), labourRow('2024-01')].join('\n');
+    const result = parseSeries(csv, definition, provenance);
+    expect(result.observations[0]).toMatchObject({ period: '2024-01', valueText: '4.08967041', attributes: { UNIT_MULT: '0: Units', DECIMALS: '1: One' } });
+    expect(parseSeries(csv, definition, provenance)).toEqual(result);
+    expect(() => parseSeries([labourHeader, labourRow('2024-01', 'M12')].join('\n'), definition, provenance)).toThrow(/dimension/);
+    expect(() => parseSeries([labourHeader, labourRow('2024-01').replace('PCT: Percent', 'AUD: Dollars')].join('\n'), definition, provenance)).toThrow(/unit/);
+    expect(() => parseSeries([labourHeader, labourRow('2024-01'), labourRow('2024-01')].join('\n'), definition, provenance)).toThrow(/duplicate/);
+  });
+  it('matches sampled official API observations and keeps series distinct', () => {
+    expect(unemployment.observations.find((o) => o.period === '2024-01')?.value).toBe(4.08967041);
+    expect(participation.observations.find((o) => o.period === '2024-01')?.value).toBe(66.57243616);
+    expect(employment.observations.find((o) => o.period === '2024-01')?.value).toBe(63.84984293);
+    expect(gdp.observations.find((o) => o.period === '2024-Q1')?.value).toBe(687208);
+    expect(gdp.observations.find((o) => o.period === '2024-Q1')?.attributes.UNIT_MULT).toBe('6: Millions');
   });
 });
 
