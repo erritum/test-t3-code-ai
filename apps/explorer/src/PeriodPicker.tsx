@@ -1,8 +1,9 @@
 import React, { useState } from 'react';
-import { Modal, Platform, Pressable, StyleSheet, Text, TextInput, View } from 'react-native';
+import { Modal, Platform, Pressable, StyleSheet, Text, View } from 'react-native';
 import { Picker } from '@react-native-picker/picker';
 import { periodChoices, periodIndex, yearValidationError, type Frequency } from '../../../packages/core/src/domain';
 import { colours as c } from './tokens';
+import { YearField } from './YearField';
 
 type Option = { value: string; label: string };
 
@@ -22,7 +23,7 @@ function Choice({ label, value, options, onChange }: { label: string; value: str
   </View>;
 }
 
-export function PeriodPicker({ label, value, yearText, showYearErrors, first, last, frequency, onYearTextChange, onChange }: { label: 'From' | 'To'; value: string; yearText: string; showYearErrors: boolean; first: string; last: string; frequency: Frequency; onYearTextChange: (value: string) => void; onChange: (period: string) => void }) {
+export function PeriodPicker({ label, value, yearText, showYearErrors, first, last, frequency, onYearTextChange, onChange, onPeriodChange }: { label: 'From' | 'To'; value: string; yearText: string; showYearErrors: boolean; first: string; last: string; frequency: Frequency; onYearTextChange: (value: string) => void; onChange: (period: string) => void; onPeriodChange: (period: string) => void }) {
   const [touched, setTouched] = useState(false);
   const choices = periodChoices(first, last, frequency);
   const years = [...new Set(choices.map((period) => period.slice(0, 4)))];
@@ -41,28 +42,25 @@ export function PeriodPicker({ label, value, yearText, showYearErrors, first, la
   const showError = !!error && (touched || showYearErrors);
   return <View style={styles.group}>
     <View style={styles.choice}>
-      <Text style={styles.label}>{label} year (type)</Text>
-      <TextInput accessibilityLabel={`${label} year (type)`} accessibilityHint={`Enter a four-digit year from ${first.slice(0, 4)} to ${last.slice(0, 4)}. Or use the year selector.`} aria-invalid={showError} value={yearText} keyboardType="number-pad" onBlur={() => setTouched(true)} onChangeText={(text) => {
+      <Text style={styles.label}>{label} year</Text>
+      <YearField label={`${label} year`} value={yearText} years={years} invalid={showError} hint={`Type a four-digit year from ${first.slice(0, 4)} to ${last.slice(0, 4)}, or choose from the list.`} onBlur={() => setTouched(true)} onChange={(text) => {
         onYearTextChange(text);
         if (years.includes(text)) changeYear(text);
-      }} style={[styles.yearInput, showError && styles.invalidInput]} />
+      }} />
       {showError ? <Text accessibilityLiveRegion="polite" style={styles.error}>{error}</Text> : null}
     </View>
-    <Choice label={`${label} year`} value={year} options={years.map((item) => ({ value: item, label: item }))} onChange={changeYear} />
     <Choice label={`${label} ${frequency === 'monthly' ? 'month' : 'quarter'}`} value={part} options={selectedYearChoices.map((period) => {
       const suffix = period.slice(5);
       const index = frequency === 'monthly' ? Number(suffix) : Number(suffix.slice(1));
       return { value: suffix, label: labels[index - 1] };
-    })} onChange={(nextPart) => onChange(`${year}-${nextPart}`)} />
+    })} onChange={(nextPart) => onPeriodChange(`${year}-${nextPart}`)} />
   </View>;
 }
 
 const styles = StyleSheet.create({
-  group: { flexDirection: 'row', flexWrap: 'wrap', gap: 8, flexGrow: 1, flexBasis: 310 },
+  group: { flexDirection: 'row', flexWrap: 'wrap', gap: 8, flexGrow: 1, flexBasis: 250 },
   choice: { flex: 1, minWidth: 100 },
   label: { color: c.muted, fontWeight: '700', fontSize: 12, marginBottom: 6 },
-  yearInput: { borderColor: '#a7bbb2', borderWidth: 1, borderRadius: 8, paddingHorizontal: 12, color: c.ink, minHeight: 48, fontSize: 15 },
-  invalidInput: { borderColor: '#9d2424', borderWidth: 2 },
   error: { color: '#9d2424', fontSize: 12, lineHeight: 18, marginTop: 4 },
   pickerBorder: { borderColor: '#a7bbb2', borderWidth: 1, borderRadius: 8, minHeight: 48, justifyContent: 'center', overflow: 'hidden' },
   picker: { color: c.ink, height: Platform.OS === 'ios' ? 210 : 48, width: '100%' },
