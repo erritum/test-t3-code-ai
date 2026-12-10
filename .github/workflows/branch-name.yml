@@ -1,0 +1,32 @@
+name: Branch naming
+
+on:
+  pull_request_target:
+    branches: [main]
+    types: [opened, reopened, synchronize, edited]
+  merge_group:
+    types: [checks_requested]
+
+permissions:
+  contents: read
+
+jobs:
+  branch-name:
+    name: Branch name
+    runs-on: ubuntu-latest
+    steps:
+      # pull_request_target uses the trusted base revision. Never check out or run PR code here.
+      - name: Check out trusted base revision
+        if: github.event_name == 'pull_request_target'
+        uses: actions/checkout@v4
+        with:
+          ref: ${{ github.event.pull_request.base.sha }}
+          persist-credentials: false
+      - name: Validate source branch name
+        if: github.event_name == 'pull_request_target'
+        env:
+          BRANCH_NAME: ${{ github.head_ref }}
+        run: node tools/validate-branch-name.mjs
+      - name: Accept merge queue candidate
+        if: github.event_name == 'merge_group'
+        run: echo "Source branch names were checked on their pull requests."
