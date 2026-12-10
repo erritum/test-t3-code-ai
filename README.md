@@ -83,6 +83,10 @@ node tests/web.e2e.mjs
 
 The smoke test expects Chrome at its standard Windows location, or a `CHROME_PATH` environment variable pointing to a Chrome executable.
 
+### Pull request test results
+
+Open the PR’s **Checks** tab and select the latest **verify** run for its test and security summary. The summary identifies the PR head and tested commit, reports step outcomes and available Vitest counts, and marks unavailable or unconfigured tests explicitly. **Branch name** and **CodeQL** run separately: use the PR Checks view for their current status. A cancelled job or failed checkout may not produce a summary; the Checks view is authoritative. See [security reporting details](docs/security.md#pull-request-test-reporting) for limitations and local commands.
+
 ## Current limitations
 
 This prototype does not yet provide a complete metadata-driven catalogue, comparison or indexing, saved charts, native sharing or CSV export, or automatic device refresh. It also has no production API, database, refresh scheduler, alerting or other production operational safeguards. Accessibility and device verification are incomplete.

@@ -39,6 +39,8 @@
 
 - **D17 — dependency maintenance:** use weekly range-constrained lockfile PRs, a daily audit and manual/on-demand operation. Do not auto-merge or run lifecycle scripts in the update job. GitHub Actions PR creation requires an administrator setting and may require workflow-run approval; the hosted automation remains unverified. Coordinate major Expo and action upgrades separately. See [dependency maintenance](../dependency-maintenance.md). Status: provisional; owners: Engineering/Security (unassigned).
 
+- **D18 — PR check reporting:** use the required `verify` job summary for bounded test counts and step outcomes, with the PR Checks view as the live authority for separate CodeQL and branch-name workflows. Do not post comments or expose raw reports. A cancelled job or checkout failure can prevent the detailed summary; fork approval and CodeQL upload constraints remain visible as missing/failed checks. Status: proposed pending hosted verification; owner: Engineering/Security (unassigned).
+
 ## Open questions
 
 | ID | Question | Why it matters | Proposed default / next step | Owner | Blocking? |
