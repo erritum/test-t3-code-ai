@@ -62,7 +62,7 @@ pnpm ingest unemployment-rate   # refresh one series
 
 Find the other series IDs in [`packages/core/src/catalog.ts`](packages/core/src/catalog.ts). Restart the development app or rebuild it to use refreshed snapshots.
 
-Each fetch validates the CSV and preserves the last good snapshot if that series fails validation or its coverage drops. If a later series fails, earlier successful refreshes remain in place. The snapshot records the request, retrieval time and SHA-256 checksum; the refresh command reports the row count.
+Each fetch uses the official ABS HTTPS host, rejects redirects and enforces the 10 MB response limit while streaming. It validates the CSV and preserves the last good snapshot if that series fails validation or a previously ingested period is missing. If a later series fails, earlier successful refreshes remain in place. The snapshot records the request, retrieval time and SHA-256 checksum; the refresh command reports the row count.
 
 Refreshes use per-series lock files. If a refresh is interrupted, remove the corresponding `apps/explorer/data/*.json.lock` file **only after confirming that no refresh is still running**.
 
