@@ -1,7 +1,7 @@
 name: Branch naming
 
 on:
-  pull_request_target:
+  pull_request:
     branches: [main]
     types: [opened, reopened, synchronize, edited]
   merge_group:
@@ -15,15 +15,15 @@ jobs:
     name: Branch name
     runs-on: ubuntu-latest
     steps:
-      # pull_request_target uses the trusted base revision. Never check out or run PR code here.
+      # Use the base validator so a pull request cannot change the script that checks its name.
       - name: Check out trusted base revision
-        if: github.event_name == 'pull_request_target'
+        if: github.event_name == 'pull_request'
         uses: actions/checkout@v4
         with:
           ref: ${{ github.event.pull_request.base.sha }}
           persist-credentials: false
       - name: Validate source branch name
-        if: github.event_name == 'pull_request_target'
+        if: github.event_name == 'pull_request'
         env:
           BRANCH_NAME: ${{ github.head_ref }}
         run: node tools/validate-branch-name.mjs

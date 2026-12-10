@@ -29,7 +29,7 @@ The workflow reports failures, but a failure alone does not prevent merging. Aft
 2. Require the **Branch name** and CI **verify** status checks to pass before merging. Select the checks produced by GitHub Actions. Require branches to be up to date before merging if the team wants GitHub to enforce that as well.
 3. Decide whether administrators or other designated roles may bypass the rule. If bypass is allowed, the check is not absolute for those users.
 
-Do not require **Branch name** before the workflow is on the default branch: the `pull_request_target` workflow runs the trusted base version, so it cannot report the check before that initial merge. It checks out only the base commit and runs the validator with read-only permissions; it never runs pull request code. The merge queue event reports the required check for a queue candidate after individual pull requests have been checked. This is a naming convention check, not a substitute for review or security controls.
+The naming workflow uses `pull_request` with read-only permissions, so it runs under the default public-repository Actions policy. It checks out the base commit to run the validator. Review workflow changes before merging; pull requests can change the workflow definition itself. The merge queue event reports the required check for a queue candidate after individual pull requests have been checked. This is a naming convention check, not a substitute for review or security controls.
 
 ## Working in parallel
 
