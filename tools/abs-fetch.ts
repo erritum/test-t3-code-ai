@@ -1,0 +1,39 @@
+const ABS_HOST = 'data.api.abs.gov.au';
+export const MAX_RESPONSE_BYTES = 10_000_000;
+
+/** Fetch only the official HTTPS endpoint; never follow redirects. */
+export async function fetchAbsCsv(url: string, fetchImpl: typeof fetch = fetch): Promise<Buffer> {
+  const parsed = new URL(url);
+  if (parsed.protocol !== 'https:' || parsed.hostname !== ABS_HOST || parsed.port || parsed.username || parsed.password) {
+    throw new Error('Invalid ABS source URL');
+  }
+  const response = await fetchImpl(url, {
+    headers: { Accept: 'application/vnd.sdmx.data+csv;version=1.0.0;labels=both', 'User-Agent': 'ABS-Statistics-Explorer/0.1' },
+    redirect: 'error',
+    signal: AbortSignal.timeout(30_000),
+  });
+  if (response.redirected || (response.status >= 300 && response.status < 400)) throw new Error('ABS redirects are not allowed');
+  if (!response.ok) throw new Error(`ABS returned HTTP ${response.status}`);
+  if (!response.body) throw new Error('ABS returned an empty response');
+
+  // Count the bytes delivered after fetch decompression rather than trusting a
+  // potentially absent or misleading Content-Length header.
+  const reader = response.body.getReader();
+  const chunks: Uint8Array[] = [];
+  let total = 0;
+  try {
+    while (true) {
+      const { done, value } = await reader.read();
+      if (done) break;
+      total += value.byteLength;
+      if (total > MAX_RESPONSE_BYTES) {
+        await reader.cancel();
+        throw new Error('Source response exceeds the 10 MB safety limit');
+      }
+      chunks.push(value);
+    }
+  } finally {
+    reader.releaseLock();
+  }
+  return Buffer.concat(chunks, total);
+}

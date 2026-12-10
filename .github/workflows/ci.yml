@@ -34,6 +34,29 @@ jobs:
       - name: Dependency audit (high and critical)
         id: security_audit
         run: pnpm security:audit
+      - name: Generate source dependency SBOM
+        id: security_sbom
+        run: |
+          curl --fail --silent --show-error --location --retry 3 \
+            https://github.com/anchore/syft/releases/download/v1.57.2/syft_1.57.2_linux_amd64.tar.gz \
+            --output "$RUNNER_TEMP/syft.tar.gz"
+          echo 'ad92bd3ec1b94a3df01d4d0aec199afa9c42b72e86da436ff5f837914d32706b  '"$RUNNER_TEMP/syft.tar.gz" | sha256sum --check --status
+          tar -xzf "$RUNNER_TEMP/syft.tar.gz" -C "$RUNNER_TEMP" syft
+          "$RUNNER_TEMP/syft" scan 'file:pnpm-lock.yaml' -o "cyclonedx-json=$RUNNER_TEMP/abs-source-sbom.cdx.json"
+          node -e 'const s = require(process.argv[1]); if (s.bomFormat !== "CycloneDX" || !s.components?.some(c => c.name === "expo") || !s.components?.some(c => c.name === "typescript")) process.exit(1)' "$RUNNER_TEMP/abs-source-sbom.cdx.json"
+          git rev-parse HEAD > "$RUNNER_TEMP/abs-sbom-provenance.txt"
+          sha256sum pnpm-lock.yaml "$RUNNER_TEMP/abs-source-sbom.cdx.json" >> "$RUNNER_TEMP/abs-sbom-provenance.txt"
+      # Only publish SBOMs for the trusted main ref; PR lockfiles are untrusted.
+      - name: Upload source dependency SBOM
+        if: github.ref == 'refs/heads/main' && github.event_name != 'pull_request'
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # v4
+        with:
+          name: source-dependency-sbom
+          path: |
+            ${{ runner.temp }}/abs-source-sbom.cdx.json
+            ${{ runner.temp }}/abs-sbom-provenance.txt
+          if-no-files-found: error
+          retention-days: 14
       - run: pnpm test
       - run: pnpm build
       - name: Summarise security checks
@@ -42,6 +65,7 @@ jobs:
           STATIC_STATUS: ${{ steps.security_lint.outcome }}
           SECRET_STATUS: ${{ steps.security_secrets.outcome }}
           AUDIT_STATUS: ${{ steps.security_audit.outcome }}
+          SBOM_STATUS: ${{ steps.security_sbom.outcome }}
         run: |
           {
             echo '## Security checks in verify'
@@ -50,6 +74,7 @@ jobs:
             echo "| Security lint | ${STATIC_STATUS:-not run} |"
             echo "| Secret scan | ${SECRET_STATUS:-not run} |"
             echo "| Dependency audit (high/critical) | ${AUDIT_STATUS:-not run} |"
+            echo "| Source dependency SBOM | ${SBOM_STATUS:-not run} |"
             echo ''
             echo 'CodeQL runs separately: see the CodeQL checks. DAST, penetration testing and native security testing are not configured.'
           } >> "$GITHUB_STEP_SUMMARY"

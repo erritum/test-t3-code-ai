@@ -35,6 +35,8 @@
 
 - **D15 — security gates:** add a required-`verify` baseline for selected security lint, working-tree Secretlint and high/critical dependency advisory checks, with weekly runs and failure on scanner errors. Add separate CodeQL analyses for JavaScript/TypeScript and Actions; branch protection for CodeQL and fork behaviour still require verification. Moderate findings, SBOM/provenance, staging DAST, mobile assessment, penetration testing and unassigned ownership remain explicit gaps in the [security baseline](../security.md). No compliance is claimed. Status: provisional pending hosted checks and review; owner: Security/Engineering (unassigned).
 
+- **D16 — ingestion and inventory hardening:** require the official ABS HTTPS host, reject redirects, enforce the response cap while streaming and preserve previously ingested periods. Generate a source-lockfile CycloneDX SBOM with a pinned/checksummed Syft release; the unsigned commit/hash record is not release attestation. Build-artifact inventory, signed provenance and security assessments remain release blockers. Status: implementation proposed pending PR/hosted verification; owner: Data/Security/Engineering (unassigned).
+
 ## Open questions
 
 | ID | Question | Why it matters | Proposed default / next step | Owner | Blocking? |
