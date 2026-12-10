@@ -1,0 +1,8 @@
+# Authored Markdown is reviewed separately; preserve source data and generated files.
+**/*.md
+apps/explorer/data/**
+pnpm-lock.yaml
+**/node_modules/**
+**/.expo/**
+**/dist/**
+**/coverage/**

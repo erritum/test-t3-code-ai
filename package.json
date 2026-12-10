@@ -14,6 +14,9 @@
     "test": "vitest run",
     "typecheck": "tsc --noEmit",
     "lint": "eslint .",
+    "lint:fix": "eslint . --fix",
+    "format:check": "prettier --check .",
+    "format:fix": "prettier --write .",
     "security:secrets": "node tools/security-secrets.mjs",
     "security:audit": "node tools/security-audit.mjs",
     "build": "pnpm --filter explorer build"
@@ -26,6 +29,7 @@
     "eslint": "^10.16.0",
     "eslint-plugin-security": "4.2.1",
     "globals": "^17.15.0",
+    "prettier": "3.10.2",
     "secretlint": "14.1.0",
     "tsx": "^4.21.0",
     "typescript": "~5.9.2",

@@ -36,7 +36,8 @@ export function yearValidationError(value: string, first: string, last: string):
   if (!/^\d{4}$/.test(value)) return 'Enter a four-digit year.';
   const firstYear = first.slice(0, 4);
   const lastYear = last.slice(0, 4);
-  if (value < firstYear || value > lastYear) return `Choose a year from ${firstYear} to ${lastYear}.`;
+  if (value < firstYear || value > lastYear)
+    return `Choose a year from ${firstYear} to ${lastYear}.`;
   return '';
 }
 
@@ -48,21 +49,32 @@ export function periodChoices(first: string, last: string, frequency: Frequency)
   const perYear = frequency === 'monthly' ? 12 : 4;
   return Array.from({ length: to - from + 1 }, (_, offset) => {
     const index = from + offset;
-    const year = Math.floor(index / perYear).toString().padStart(4, '0');
-    const part = index % perYear + 1;
-    return frequency === 'monthly' ? `${year}-${String(part).padStart(2, '0')}` : `${year}-Q${part}`;
+    const year = Math.floor(index / perYear)
+      .toString()
+      .padStart(4, '0');
+    const part = (index % perYear) + 1;
+    return frequency === 'monthly'
+      ? `${year}-${String(part).padStart(2, '0')}`
+      : `${year}-Q${part}`;
   });
 }
 
-export function chartSegments(observations: Observation[], frequency: Frequency = 'quarterly'): Observation[][] {
+export function chartSegments(
+  observations: Observation[],
+  frequency: Frequency = 'quarterly',
+): Observation[][] {
   const segments: Observation[][] = [];
   let current: Observation[] = [];
   let previous: Observation | undefined;
   for (const observation of observations) {
     const position = periodIndex(observation.period, frequency);
     const prevPosition = previous ? periodIndex(previous.period, frequency) : null;
-    if (position === null || observation.value === null || observation.status ||
-        (previous && (prevPosition === null || position !== prevPosition + 1))) {
+    if (
+      position === null ||
+      observation.value === null ||
+      observation.status ||
+      (previous && (prevPosition === null || position !== prevPosition + 1))
+    ) {
       if (current.length) segments.push(current);
       current = [];
     }
@@ -76,7 +88,10 @@ export function chartSegments(observations: Observation[], frequency: Frequency 
   return segments;
 }
 
-export function missingPeriods(observations: Observation[], frequency: Frequency = 'quarterly'): number {
+export function missingPeriods(
+  observations: Observation[],
+  frequency: Frequency = 'quarterly',
+): number {
   let gaps = 0;
   for (let i = 1; i < observations.length; i++) {
     const current = periodIndex(observations[i].period, frequency);
@@ -86,8 +101,14 @@ export function missingPeriods(observations: Observation[], frequency: Frequency
   return gaps;
 }
 
-export function selectRange(observations: Observation[], start: string, end: string): Observation[] {
-  return observations.filter((observation) => observation.period >= start && observation.period <= end);
+export function selectRange(
+  observations: Observation[],
+  start: string,
+  end: string,
+): Observation[] {
+  return observations.filter(
+    (observation) => observation.period >= start && observation.period <= end,
+  );
 }
 
 /** Quote every field and neutralise spreadsheet formula prefixes in textual cells. */
@@ -96,14 +117,32 @@ export function csvCell(value: string): string {
   return `"${safe.replace(/"/g, '""')}"`;
 }
 
-export function observationsCsv(snapshot: Snapshot, observations: Observation[], unit = 'Index number'): string {
+export function observationsCsv(
+  snapshot: Snapshot,
+  observations: Observation[],
+  unit = 'Index number',
+): string {
   const rows = [
     ['Source', 'Australian Bureau of Statistics', snapshot.requestUrl],
     ['Dataflow', snapshot.dataflow, 'Series', snapshot.seriesKey],
-    ['Retrieved', snapshot.retrievedAt, 'Coverage in snapshot', `${snapshot.observations[0]?.period ?? 'unknown'} to ${snapshot.observations.at(-1)?.period ?? 'unknown'}`],
-    ['Note', 'Coverage before the first returned period is unknown. ABS API beta data may be revised.'],
+    [
+      'Retrieved',
+      snapshot.retrievedAt,
+      'Coverage in snapshot',
+      `${snapshot.observations[0]?.period ?? 'unknown'} to ${snapshot.observations.at(-1)?.period ?? 'unknown'}`,
+    ],
+    [
+      'Note',
+      'Coverage before the first returned period is unknown. ABS API beta data may be revised.',
+    ],
     ['Period', unit, 'Status', 'Comment', 'Source attributes (JSON)'],
-    ...observations.map((item) => [item.period, item.valueText, item.status, item.comment, JSON.stringify(item.attributes)]),
+    ...observations.map((item) => [
+      item.period,
+      item.valueText,
+      item.status,
+      item.comment,
+      JSON.stringify(item.attributes),
+    ]),
   ];
   return rows.map((row) => row.map(csvCell).join(',')).join('\r\n') + '\r\n';
 }
