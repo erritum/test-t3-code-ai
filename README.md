@@ -1,30 +1,101 @@
-# test-t3-code-ai
+# ABS Statistics Explorer
 
-Test repository for T3 Code.
+Explore a small selection of Australian Bureau of Statistics (ABS) time series. Search for a statistic, view its source and coverage, and see how it changes over time.
 
-## ABS Statistics Explorer
+> **Prototype:** This is an independent project. It is not affiliated with or endorsed by the ABS, and its catalogue does not cover all ABS statistics.
 
-An independent, bounded prototype using the official Australian Bureau of Statistics (ABS) Data API. It is not affiliated with or endorsed by the ABS. The [design documents](docs/design/00-design-doc.md) describe the larger target and current implementation decisions.
+## What you can explore
 
-### Run locally
+| Statistic | Frequency | Series |
+| --- | --- | --- |
+| Consumer Price Index (CPI) | Quarterly | All groups, original |
+| Unemployment rate | Monthly | Seasonally adjusted |
+| Labour force participation rate | Monthly | Seasonally adjusted |
+| Employment-to-population ratio | Monthly | Seasonally adjusted |
+| Gross domestic product (GDP) | Quarterly | Chain volume measure, seasonally adjusted |
 
-Requires Node.js 22+ and pnpm 10.34.9 (or use `npx pnpm@10.34.9` in place of `pnpm`).
+All five series are for Australia. For each one, you can search, view details, select a time range, and inspect a line chart and observation table. On the web, you can also download the selected observations as CSV or copy a chart link.
+
+## Getting started
+
+### Prerequisites
+
+- Node.js 22 or later
+- pnpm 10.34.9
+
+Check your versions with `node -v` and `pnpm -v`. To install the version of pnpm used by this repository:
+
+```sh
+npm install -g pnpm@10.34.9
+```
+
+Alternatively, use `npx pnpm@10.34.9` wherever the commands below say `pnpm`.
+
+### Install and run
+
+From the repository directory:
 
 ```sh
 pnpm install --frozen-lockfile
-pnpm web               # Expo development server and web app
-pnpm android           # Expo Go / Android emulator
-pnpm ios               # Expo Go / iOS simulator (macOS required)
-pnpm ingest            # refresh local snapshot from ABS; then restart/rebuild app
+pnpm web
+```
+
+To run with Expo Go on a device or emulator:
+
+```sh
+pnpm android
+pnpm ios       # iOS simulator requires macOS
+```
+
+The app uses the committed data snapshots, so a database, paid service or live ABS connection is not needed to view them. Install dependencies before starting the app.
+
+## Data and coverage
+
+The snapshots come from the official ABS Data API. Each series shows its source, retrieval time and returned coverage. That coverage is **not** a verified statement about when all historical records began. The ABS may revise values, and its beta API may not contain the latest release.
+
+The app displays labour-force rates rounded to one decimal place; CSV downloads retain the source precision. The snapshots are bundled with the app and do not refresh automatically on a device.
+
+Sources: [ABS CPI](https://www.abs.gov.au/statistics/economy/price-indexes-and-inflation/consumer-price-index-australia), [Labour Force](https://www.abs.gov.au/statistics/labour/employment-and-unemployment/labour-force-australia), and [Australian National Accounts](https://www.abs.gov.au/statistics/economy/national-accounts/australian-national-accounts-national-income-expenditure-and-product). See also [ABS copyright and attribution](https://www.abs.gov.au/website-privacy-copyright-and-disclaimer#copyright-and-creative-commons). API-specific redistribution and attribution need review before public launch.
+
+### Refresh the snapshots
+
+With an internet connection, run:
+
+```sh
+pnpm ingest                     # refresh all five series, sequentially
+pnpm ingest unemployment-rate   # refresh one series
+```
+
+Find the other series IDs in [`packages/core/src/catalog.ts`](packages/core/src/catalog.ts). Restart the development app or rebuild it to use refreshed snapshots.
+
+Each fetch validates the CSV and preserves the last good snapshot if that series fails validation or its coverage drops. If a later series fails, earlier successful refreshes remain in place. The snapshot records the request, retrieval time and SHA-256 checksum; the refresh command reports the row count.
+
+Refreshes use per-series lock files. If a refresh is interrupted, remove the corresponding `apps/explorer/data/*.json.lock` file **only after confirming that no refresh is still running**.
+
+## Checks and build
+
+```sh
 pnpm typecheck
 pnpm lint
 pnpm test
-pnpm build             # static web export in apps/explorer/dist
+pnpm build       # web export: apps/explorer/dist
 ```
 
-The committed snapshots cover five series: quarterly all-groups CPI; monthly seasonally adjusted unemployment rate, labour force participation rate and employment-to-population ratio; and quarterly seasonally adjusted chain-volume GDP. All are for Australia. Search, detail, a line chart, custom month/quarter range, table, and web CSV download and share URL work for each series. Rate values are displayed to one decimal place; CSV retains the source precision. The snapshot is available offline but is not refreshed on the device; its retrieval time is displayed. The chart and table show the returned range, not a verified start of all historical records. ABS may revise data and the beta API may be stale. Data, source codes, flags and reference base come from the ABS; the API request and retrieval timestamp are recorded in the snapshot. Source: [ABS CPI](https://www.abs.gov.au/statistics/economy/price-indexes-and-inflation/consumer-price-index-australia); [ABS copyright and attribution](https://www.abs.gov.au/website-privacy-copyright-and-disclaimer#copyright-and-creative-commons). API-specific redistribution and attribution need review before public launch.
+An optional web smoke test is available after starting the development server on port 8081:
 
-`pnpm ingest` refreshes all snapshots sequentially; use `pnpm ingest unemployment-rate` (or another ID from `packages/core/src/catalog.ts`) to refresh one. Each pinned, bounded fetch validates CSV and protects its last good snapshot against failed loads and coverage drops. Earlier successful series remain updated if a later one fails. It records request, timestamp, count and SHA-256, and uses a per-series local lock. If interrupted, remove the corresponding `apps/explorer/data/*.json.lock` only after confirming no refresh is running. It has no scheduler, alerting, database or production API. The current scope does not implement full metadata discovery, comparison/indexing, native sharing/CSV, saved charts, or production operational safeguards. Accessibility and device verification remain incomplete. See [decisions and blockers](docs/design/open-questions.md).
+```sh
+node tests/web.e2e.mjs
+```
 
-The optional web smoke script `node tests/web.e2e.mjs` expects the development server on port 8081 and Chrome on Windows (or set `CHROME_PATH`).
+The smoke test expects Chrome at its standard Windows location, or a `CHROME_PATH` environment variable pointing to a Chrome executable.
 
+## Current limitations
+
+This prototype does not yet provide a complete metadata-driven catalogue, comparison or indexing, saved charts, native sharing or CSV export, or automatic device refresh. It also has no production API, database, refresh scheduler, alerting or other production operational safeguards. Accessibility and device verification are incomplete.
+
+## Documentation
+
+- [Design overview](docs/design/00-design-doc.md)
+- [Decisions and open questions](docs/design/open-questions.md)
+- [Testing and operations](docs/design/05-testing-ops.md)
+- [Contributing](CONTRIBUTING.md)

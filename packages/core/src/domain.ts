@@ -31,6 +31,29 @@ export function periodIndex(period: string, frequency: Frequency): number | null
   return match ? Number(match[1]) * 12 + Number(match[2]) - 1 : null;
 }
 
+/** Give actionable feedback without changing an invalid year to a different value. */
+export function yearValidationError(value: string, first: string, last: string): string {
+  if (!/^\d{4}$/.test(value)) return 'Enter a four-digit year.';
+  const firstYear = first.slice(0, 4);
+  const lastYear = last.slice(0, 4);
+  if (value < firstYear || value > lastYear) return `Choose a year from ${firstYear} to ${lastYear}.`;
+  return '';
+}
+
+/** Enumerate calendar periods inside the returned bounds, including possible gaps. */
+export function periodChoices(first: string, last: string, frequency: Frequency): string[] {
+  const from = periodIndex(first, frequency);
+  const to = periodIndex(last, frequency);
+  if (from === null || to === null || from > to) return [];
+  const perYear = frequency === 'monthly' ? 12 : 4;
+  return Array.from({ length: to - from + 1 }, (_, offset) => {
+    const index = from + offset;
+    const year = Math.floor(index / perYear).toString().padStart(4, '0');
+    const part = index % perYear + 1;
+    return frequency === 'monthly' ? `${year}-${String(part).padStart(2, '0')}` : `${year}-Q${part}`;
+  });
+}
+
 export function chartSegments(observations: Observation[], frequency: Frequency = 'quarterly'): Observation[][] {
   const segments: Observation[][] = [];
   let current: Observation[] = [];
