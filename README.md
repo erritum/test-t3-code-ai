@@ -20,16 +20,10 @@ All five series are for Australia. For each one, you can search, view details, s
 
 ### Prerequisites
 
-- Node.js 26 LTS (26.15.0 or a later 26.x release). Use the version in [`.nvmrc`](.nvmrc) to match CI.
-- pnpm 10.34.9
+- Node.js 26 LTS (26.14.0 or a later 26.x release). Use the version in [`.nvmrc`](.nvmrc) to match CI.
+- pnpm (use the version specified by `packageManager` in [`package.json`](package.json)).
 
-If your version manager reads `.nvmrc`, run `nvm install` and `nvm use` from the repository root. Otherwise, install Node.js 26.15.0 from [nodejs.org](https://nodejs.org/en/download). Check your versions with `node -v` and `pnpm -v`. To install the version of pnpm used by this repository:
-
-```sh
-npm install -g pnpm@10.34.9
-```
-
-Alternatively, use `npx pnpm@10.34.9` wherever the commands below say `pnpm`.
+If your version manager reads `.nvmrc`, run `nvm install` and `nvm use` from the repository root. Otherwise, install the version listed in `.nvmrc` from [nodejs.org](https://nodejs.org/en/download). Check your versions with `node -v` and `pnpm -v`. If you need to install pnpm, run `npm install -g pnpm@<version>`, replacing `<version>` with the number in `packageManager`.
 
 ### Install and run
 
