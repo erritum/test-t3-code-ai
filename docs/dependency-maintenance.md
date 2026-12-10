@@ -17,6 +17,8 @@ On 10 December 2026, a narrowly scoped pnpm override moved only `@expo/fingerpri
 
 The subsequent audit reported **0 critical, 0 high and 3 moderate** advisories, all involving `react-native-svg` → `css-select` → `css-what`. The patched `css-what` 8 is ESM-only and outside `css-select` 5's declared range. The application uses SVG primitives rather than CSS selector APIs, but exposure has not been formally assessed; do not assume this eliminates risk or force an unverified cross-major override. Triage, monitor upstream fixes, and document owner/risk/expiry before release. Advisory counts change over time; run the audit again rather than relying on this snapshot.
 
+The [on-demand updater run](https://github.com/erritum/test-t3-code-ai/actions/runs/48669994394) found a candidate and opened [PR #25](https://github.com/erritum/test-t3-code-ai/pull/25) using the reserved automation branch. The PR passed `Branch name`, `verify` and CodeQL before merge. This validates the manual trigger and PR path for that run; it does not establish that scheduled runs will always find updates or that the remaining advisories are fixed.
+
 ## Recommendation and automation
 
 **Decision:** weekly, range-constrained lockfile update PRs; daily advisory checks; manual/on-demand execution for urgent work. Do not silently update dependencies on every push to `main` or auto-merge. PR CI continues to validate the committed lockfile on every push/PR; the daily scheduled `verify` job includes the high/critical audit gate. Review moderate findings too: they are not blocked by the current gate. GitHub notifications and a named triage owner are not yet configured or verified; do not assume failures are noticed automatically.
