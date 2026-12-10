@@ -9,6 +9,7 @@ import gdp from '../data/gross-domestic-product.json';
 import { missingPeriods, observationsCsv, periodIndex, selectRange, type Snapshot } from '../../../packages/core/src/domain';
 import { seriesDefinitions } from '../../../packages/core/src/catalog';
 import { Chart } from './Chart';
+import { PeriodPicker } from './PeriodPicker';
 import { colours as c } from './tokens';
 
 const snapshots: Record<string, Snapshot> = {
@@ -52,6 +53,7 @@ export default function App() {
   const [end, setEnd] = useState(initial.end);
   const [draftStart, setDraftStart] = useState(initial.start);
   const [draftEnd, setDraftEnd] = useState(initial.end);
+  const [rangeError, setRangeError] = useState('');
   const [message, setMessage] = useState(initial.message);
   const [showTable, setShowTable] = useState(false);
   const { width } = useWindowDimensions();
@@ -86,17 +88,16 @@ export default function App() {
     const from = points[0].period;
     const to = points.at(-1)!.period;
     setSelectedId(id); setStart(from); setEnd(to); setDraftStart(from); setDraftEnd(to);
-    setShowTable(false); setMessage('');
+    setShowTable(false); setMessage(''); setRangeError('');
     navigateDetail(true, from, to, id);
   }
 
   function applyRange(nextStart: string, nextEnd: string) {
     if (periodIndex(nextStart, definition.frequency) === null || periodIndex(nextEnd, definition.frequency) === null || nextStart > nextEnd || nextStart < first || nextEnd > last) {
-      const example = definition.frequency === 'monthly' ? 'YYYY-MM' : 'YYYY-Q1 to YYYY-Q4';
-      setMessage(`Enter periods as ${example}, within ${first} to ${last}, with the start before the end.`);
+      setRangeError(`Choose a start on or before the end, within ${first} to ${last}.`);
       return;
     }
-    setStart(nextStart); setEnd(nextEnd); setDraftStart(nextStart); setDraftEnd(nextEnd); setMessage('');
+    setStart(nextStart); setEnd(nextEnd); setDraftStart(nextStart); setDraftEnd(nextEnd); setRangeError(''); setMessage('');
     navigateDetail(true, nextStart, nextEnd);
   }
 
@@ -171,7 +172,14 @@ export default function App() {
           <View style={styles.chartCard}>
             <View style={styles.chartHeading}><View><Text style={styles.sectionKicker}>THE LONG VIEW</Text><Text accessibilityRole="header" style={styles.sectionTitle}>How it has changed</Text><Text style={styles.bodyMuted}>{definition.unit} · {definition.frequency} · vertical axis starts at zero</Text></View><Text style={styles.chartBadge}>ABS</Text></View>
             <View style={styles.rangeHeader}><Text style={styles.rangeTitle}>Choose a time range</Text><Button label="Full returned range" secondary onPress={() => applyRange(first, last)} /></View>
-            <View style={styles.rangeRow}><View style={styles.rangeField}><Text style={styles.label}>From {definition.frequency === 'monthly' ? 'month' : 'quarter'}</Text><TextInput accessibilityLabel={`From ${definition.frequency === 'monthly' ? 'month' : 'quarter'}`} value={draftStart} onChangeText={setDraftStart} autoCapitalize="characters" style={styles.input} /></View><View style={styles.rangeField}><Text style={styles.label}>To {definition.frequency === 'monthly' ? 'month' : 'quarter'}</Text><TextInput accessibilityLabel={`To ${definition.frequency === 'monthly' ? 'month' : 'quarter'}`} value={draftEnd} onChangeText={setDraftEnd} autoCapitalize="characters" style={styles.input} /></View><Button label="Apply range" onPress={() => applyRange(draftStart.trim().toUpperCase(), draftEnd.trim().toUpperCase())} /></View>
+            <Text style={styles.rangeHelp}>Select a year and {definition.frequency === 'monthly' ? 'month' : 'quarter'} for each end of the range. Available: {first} to {last}.</Text>
+            <View style={styles.rangeRow}>
+              <PeriodPicker label="From" value={draftStart} first={first} last={last} frequency={definition.frequency} onChange={(value) => { setDraftStart(value); setRangeError(''); }} />
+              <PeriodPicker label="To" value={draftEnd} first={first} last={last} frequency={definition.frequency} onChange={(value) => { setDraftEnd(value); setRangeError(''); }} />
+              <Button label="Apply range" onPress={() => applyRange(draftStart, draftEnd)} />
+            </View>
+            {rangeError ? <Text accessibilityRole="alert" accessibilityLiveRegion="polite" style={styles.rangeError}>{rangeError} The chart has not changed.</Text> : null}
+            <Text accessibilityLiveRegion="polite" style={styles.rangeHelp}>Showing: {start} to {end}</Text>
             <Chart observations={filtered} frequency={definition.frequency} unit={definition.unit} />
             <Text style={styles.chartCaption}>Source: Australian Bureau of Statistics, dataflow {snapshot.dataflow}. Lines do not bridge missing or flagged observations. {filtered.length} observations shown. Displayed values are rounded to {definition.decimals} decimal places; CSV retains source precision.</Text>
             <View style={styles.actions}><Button label={showTable ? 'Hide data table' : 'Show data table'} secondary onPress={() => setShowTable(!showTable)} />{Platform.OS === 'web' && <><Button label="Download CSV" secondary onPress={download} /><Button label="Copy chart link" secondary onPress={() => { void copyLink(); }} /></>}</View>
@@ -224,6 +232,7 @@ const styles = StyleSheet.create({
   detailFacts: { flexDirection: 'row', flexWrap: 'wrap', gap: 28, marginBottom: 32 }, detailFact: { minWidth: 175 }, bigNumber: { color: c.ink, fontSize: 32, fontWeight: '700' }, metaValue: { color: c.ink, fontWeight: '700', fontSize: 17 },
   chartCard: { backgroundColor: c.surface, borderRadius: 16, borderColor: c.border, borderWidth: 1, padding: 24, maxWidth: 900 }, chartHeading: { flexDirection: 'row', justifyContent: 'space-between', flexWrap: 'wrap', gap: 10 }, chartBadge: { color: c.primary, backgroundColor: c.pale, padding: 8, borderRadius: 8, fontWeight: '700', fontSize: 11, alignSelf: 'flex-start', overflow: 'hidden' },
   rangeHeader: { flexDirection: 'row', flexWrap: 'wrap', justifyContent: 'space-between', alignItems: 'center', gap: 8, marginTop: 26 }, rangeTitle: { color: c.ink, fontWeight: '700', fontSize: 14 }, rangeRow: { flexDirection: 'row', flexWrap: 'wrap', gap: 12, alignItems: 'flex-end', marginTop: 12, marginBottom: 18 }, rangeField: { minWidth: 120, flexGrow: 1 }, label: { color: c.muted, fontWeight: '700', fontSize: 12, marginBottom: 6 }, input: { borderColor: '#a7bbb2', borderWidth: 1, borderRadius: 8, paddingHorizontal: 12, color: c.ink, height: 48, fontSize: 15 },
+  rangeHelp: { color: c.muted, fontSize: 13, lineHeight: 20, marginTop: 10 }, rangeError: { color: '#9d2424', fontSize: 14, lineHeight: 21, fontWeight: '700' },
   button: { minHeight: 48, backgroundColor: c.primary, paddingHorizontal: 18, paddingVertical: 12, borderRadius: 9, alignItems: 'center', justifyContent: 'center', alignSelf: 'flex-start' }, buttonSecondary: { backgroundColor: c.surface, borderWidth: 1, borderColor: '#a7bbb2' }, buttonText: { color: '#fff', fontWeight: '700', fontSize: 13 }, buttonSecondaryText: { color: c.primaryDark },
   chartCaption: { color: c.muted, fontSize: 12, lineHeight: 19, marginTop: 8 }, actions: { flexDirection: 'row', flexWrap: 'wrap', gap: 10, marginTop: 20 },
   table: { marginTop: 28 }, tableTitle: { color: c.ink, fontWeight: '700', fontSize: 18, marginBottom: 6 }, tableRow: { borderBottomColor: c.border, borderBottomWidth: 1, paddingVertical: 12, flexDirection: 'row', gap: 10 }, tablePeriod: { color: c.ink, width: 82, fontWeight: '600' }, tableValue: { color: c.ink, width: 90 }, tableFlag: { color: c.muted, flex: 1 },

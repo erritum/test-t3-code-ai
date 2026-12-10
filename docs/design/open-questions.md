@@ -29,6 +29,8 @@
 
 - **D12 — 2026-12-10 catalogue expansion:** add three monthly seasonally adjusted labour-force rates (LF 1.0.0) and quarterly seasonally adjusted chain-volume GDP (ANA_AGG 1.0.0) alongside CPI. The ABS API supplied and independently sampled their dimensions, units and values. Validate each pinned selection separately; support month/quarter ranges, source precision in CSV, and per-series snapshots. This is still a curated local catalogue, not general metadata discovery or a production refresh pipeline. User-refreshed CPI data is preserved during this expansion. Owner: Data/Engineering; provisional.
 
+- **D13 — period selection:** Replace free-text date entry with year and month/quarter selectors constrained to the returned coverage. Choices represent calendar periods, not a guarantee of an observation; gaps remain visible. Reversed ranges produce feedback next to the controls and leave the applied chart unchanged. Web uses accessible select controls, Android uses the native picker and iOS uses a picker sheet. Owner: Product/Engineering; native accessibility and device verification remain required.
+
 ## Open questions
 
 | ID | Question | Why it matters | Proposed default / next step | Owner | Blocking? |

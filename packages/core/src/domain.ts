@@ -31,6 +31,20 @@ export function periodIndex(period: string, frequency: Frequency): number | null
   return match ? Number(match[1]) * 12 + Number(match[2]) - 1 : null;
 }
 
+/** Enumerate calendar periods inside the returned bounds, including possible gaps. */
+export function periodChoices(first: string, last: string, frequency: Frequency): string[] {
+  const from = periodIndex(first, frequency);
+  const to = periodIndex(last, frequency);
+  if (from === null || to === null || from > to) return [];
+  const perYear = frequency === 'monthly' ? 12 : 4;
+  return Array.from({ length: to - from + 1 }, (_, offset) => {
+    const index = from + offset;
+    const year = Math.floor(index / perYear).toString().padStart(4, '0');
+    const part = index % perYear + 1;
+    return frequency === 'monthly' ? `${year}-${String(part).padStart(2, '0')}` : `${year}-Q${part}`;
+  });
+}
+
 export function chartSegments(observations: Observation[], frequency: Frequency = 'quarterly'): Observation[][] {
   const segments: Observation[][] = [];
   let current: Observation[] = [];
