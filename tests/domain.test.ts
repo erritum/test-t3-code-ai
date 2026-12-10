@@ -60,6 +60,7 @@ describe('bounded CPI ingestion', () => {
   it('rejects duplicate periods, unknown columns, nonnumeric values and wrong dimensions', () => {
     expect(() => parseCpi([header, row('2023-Q1'), row('2023-Q1')].join('\n'), provenance)).toThrow(/duplicate/);
     expect(() => parseCpi([header + ',NEW', row('2023-Q1') + ',x'].join('\n'), provenance)).toThrow(/columns/);
+    expect(() => parseCpi([header + ',__proto__,__proto__', row('2023-Q1') + ',a,b'].join('\n'), provenance)).toThrow(/columns/);
     expect(() => parseCpi([header, row('2023-Q1', 'NaN')].join('\n'), provenance)).toThrow(/value/);
     expect(() => parseCpi([header, row('2023-Q1').replace('50: Australia', '51: Other')].join('\n'), provenance)).toThrow(/dimension/);
   });

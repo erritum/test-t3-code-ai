@@ -37,6 +37,8 @@
 
 - **D16 — ingestion and inventory hardening:** require the official ABS HTTPS host, reject redirects, enforce the response cap while streaming and preserve previously ingested periods. Generate a source-lockfile CycloneDX SBOM with a pinned/checksummed Syft release; the unsigned commit/hash record is not release attestation. Build-artifact inventory, signed provenance and security assessments remain release blockers. Status: implementation proposed pending PR/hosted verification; owner: Data/Security/Engineering (unassigned).
 
+- **D17 — dependency maintenance:** use weekly range-constrained lockfile PRs, a daily audit and manual/on-demand operation. Do not auto-merge or run lifecycle scripts in the update job. GitHub Actions PR creation requires an administrator setting and may require workflow-run approval; the hosted automation remains unverified. Coordinate major Expo and action upgrades separately. See [dependency maintenance](../dependency-maintenance.md). Status: provisional; owners: Engineering/Security (unassigned).
+
 ## Open questions
 
 | ID | Question | Why it matters | Proposed default / next step | Owner | Blocking? |
