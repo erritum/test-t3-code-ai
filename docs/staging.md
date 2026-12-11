@@ -62,6 +62,12 @@ The requested Access token lifetime was 90 days (2160 hours); verify the actual 
 
 ## Operating and rollback
 
+### Supervised rollback drill
+
+1. Leave `STAGING_AUTO_DEPLOY` off. Record the currently deployed version and a different known-good **app** version with its successful smoke run, commit and archive digest. Do not use the original placeholder. If only one app version exists, first deploy and smoke-test a second verified staging build.
+2. In **Actions → Roll back private web staging → Run workflow**, select `main`, enter the known-good version UUID and confirm that it passed the staging smoke test. The workflow shares the deployment concurrency group, checks the Access redirect before and after the attempt, and directs Wrangler to the staging Worker only.
+3. Confirm the selected version in the Cloudflare deployment history, then run **Staging monitor** manually in its normal mode. Record the rollback and authenticated smoke run links, version, timing and outcome in [#31](https://github.com/erritum/test-t3-code-ai/issues/31). A signed-out redirect alone is not rollback success. Do not resume automatic deploys if a check fails.
+
 - Do not enable automatic deployment until the pilot and recovery steps pass. To enable it afterwards, set the **repository** Actions variable `STAGING_AUTO_DEPLOY` to `true`; only successful `main` pushes can deploy. Remove the variable to stop automatic deployment. Manual deployments still require explicit opt-in and a successful `verify`.
 - If a deployment or access check fails, stop automatic deploys and inspect the GitHub run and Cloudflare deployment. If content is public, disable its routes or restore Access immediately. Re-run the signed-out access checks before resuming.
 - Retain a known-good version and its archive/digest. Test a rollback in the Cloudflare Worker deployment history where supported, or redeploy the same known-good archive under supervision with the staging Access policy in place. Check signed-out and signed-in flows again. Do not rerun an obsolete `main` workflow to roll back; the deployment guard rejects stale commits. GitHub staging archives expire after 14 days.
