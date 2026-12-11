@@ -1,0 +1,7037 @@
+{
+  "dataflow": "ABS:LF(1.0.0)",
+  "seriesKey": "M14.3.1599.20.AUS.M",
+  "retrievedAt": "2026-12-11T07:50:36.982Z",
+  "requestUrl": "https://data.api.abs.gov.au/rest/data/ABS,LF,1.0.0/M14.3.1599.20.AUS.M?dimensionAtObservation=AllDimensions",
+  "checksum": "82d32d83b7ff83a6d3258fc0b1fd60d39ed85a7532d5a74a9ad15b60c6a17de1",
+  "dimensions": {
+    "MEASURE": "M14: Unemployment rate - looking for full-time work",
+    "SEX": "3: Persons",
+    "AGE": "1599: Total (age)",
+    "TSEST": "20: Seasonally Adjusted",
+    "REGION": "AUS: Australia",
+    "FREQ": "M: Monthly"
+  },
+  "observations": [
+    {
+      "period": "1978-02",
+      "value": 6.52865402,
+      "valueText": "6.52865402",
+      "status": "",
+      "comment": "",
+      "attributes": {
+        "UNIT_MEASURE": "PCT: Percent",
+        "UNIT_MULT": "0: Units",
+        "DECIMALS": "1: One"
+      }
+    },
+    {
+      "period": "1978-03",
+      "value": 6.23313291,
+      "valueText": "6.23313291",
+      "status": "",
+      "comment": "",
+      "attributes": {
+        "UNIT_MEASURE": "PCT: Percent",
+        "UNIT_MULT": "0: Units",
+        "DECIMALS": "1: One"
+      }
+    },
+    {
+      "period": "1978-04",
+      "value": 6.20469129,
+      "valueText": "6.20469129",
+      "status": "",
+      "comment": "",
+      "attributes": {
+        "UNIT_MEASURE": "PCT: Percent",
+        "UNIT_MULT": "0: Units",
+        "DECIMALS": "1: One"
+      }
+    },
+    {
+      "period": "1978-05",
+      "value": 6.18129389,
+      "valueText": "6.18129389",
+      "status": "",
+      "comment": "",
+      "attributes": {
+        "UNIT_MEASURE": "PCT: Percent",
+        "UNIT_MULT": "0: Units",
+        "DECIMALS": "1: One"
+      }
+    },
+    {
+      "period": "1978-06",
+      "value": 6.31742504,
+      "valueText": "6.31742504",
+      "status": "",
+      "comment": "",
+      "attributes": {
+        "UNIT_MEASURE": "PCT: Percent",
+        "UNIT_MULT": "0: Units",
+        "DECIMALS": "1: One"
+      }
+    },
+    {
+      "period": "1978-07",
+      "value": 6.316467,
+      "valueText": "6.316467",
+      "status": "",
+      "comment": "",
+      "attributes": {
+        "UNIT_MEASURE": "PCT: Percent",
+        "UNIT_MULT": "0: Units",
+        "DECIMALS": "1: One"
+      }
+    },
+    {
+      "period": "1978-08",
+      "value": 6.40556813,
+      "valueText": "6.40556813",
+      "status": "",
+      "comment": "",
+      "attributes": {
+        "UNIT_MEASURE": "PCT: Percent",
+        "UNIT_MULT": "0: Units",
+        "DECIMALS": "1: One"
+      }
+    },
+    {
+      "period": "1978-09",
+      "value": 6.24954973,
+      "valueText": "6.24954973",
+      "status": "",
+      "comment": "",
+      "attributes": {
+        "UNIT_MEASURE": "PCT: Percent",
+        "UNIT_MULT": "0: Units",
+        "DECIMALS": "1: One"
+      }
+    },
+    {
+      "period": "1978-10",
+      "value": 6.18398965,
+      "valueText": "6.18398965",
+      "status": "",
+      "comment": "",
+      "attributes": {
+        "UNIT_MEASURE": "PCT: Percent",
+        "UNIT_MULT": "0: Units",
+        "DECIMALS": "1: One"
+      }
+    },
+    {
+      "period": "1978-11",
+      "value": 6.23649432,
+      "valueText": "6.23649432",
+      "status": "",
+      "comment": "",
+      "attributes": {
+        "UNIT_MEASURE": "PCT: Percent",
+        "UNIT_MULT": "0: Units",
+        "DECIMALS": "1: One"
+      }
+    },
+    {
+      "period": "1978-12",
+      "value": 6.41487749,
+      "valueText": "6.41487749",
+      "status": "",
+      "comment": "",
+      "attributes": {
+        "UNIT_MEASURE": "PCT: Percent",
+        "UNIT_MULT": "0: Units",
+        "DECIMALS": "1: One"
+      }
+    },
+    {
+      "period": "1979-01",
+      "value": 6.35725129,
+      "valueText": "6.35725129",
+      "status": "",
+      "comment": "",
+      "attributes": {
+        "UNIT_MEASURE": "PCT: Percent",
+        "UNIT_MULT": "0: Units",
+        "DECIMALS": "1: One"
+      }
+    },
+    {
+      "period": "1979-02",
+      "value": 6.22855904,
+      "valueText": "6.22855904",
+      "status": "",
+      "comment": "",
+      "attributes": {
+        "UNIT_MEASURE": "PCT: Percent",
+        "UNIT_MULT": "0: Units",
+        "DECIMALS": "1: One"
+      }
+    },
+    {
+      "period": "1979-03",
+      "value": 6.30414566,
+      "valueText": "6.30414566",
+      "status": "",
+      "comment": "",
+      "attributes": {
+        "UNIT_MEASURE": "PCT: Percent",
+        "UNIT_MULT": "0: Units",
+        "DECIMALS": "1: One"
+      }
+    },
+    {
+      "period": "1979-04",
+      "value": 6.47834976,
+      "valueText": "6.47834976",
+      "status": "",
+      "comment": "",
+      "attributes": {
+        "UNIT_MEASURE": "PCT: Percent",
+        "UNIT_MULT": "0: Units",
+        "DECIMALS": "1: One"
+      }
+    },
+    {
+      "period": "1979-05",
+      "value": 6.25541977,
+      "valueText": "6.25541977",
+      "status": "",
+      "comment": "",
+      "attributes": {
+        "UNIT_MEASURE": "PCT: Percent",
+        "UNIT_MULT": "0: Units",
+        "DECIMALS": "1: One"
+      }
+    },
+    {
+      "period": "1979-06",
+      "value": 6.20425543,
+      "valueText": "6.20425543",
+      "status": "",
+      "comment": "",
+      "attributes": {
+        "UNIT_MEASURE": "PCT: Percent",
+        "UNIT_MULT": "0: Units",
+        "DECIMALS": "1: One"
+      }
+    },
+    {
+      "period": "1979-07",
+      "value": 6.20365233,
+      "valueText": "6.20365233",
+      "status": "",
+      "comment": "",
+      "attributes": {
+        "UNIT_MEASURE": "PCT: Percent",
+        "UNIT_MULT": "0: Units",
+        "DECIMALS": "1: One"
+      }
+    },
+    {
+      "period": "1979-08",
+      "value": 6.01600074,
+      "valueText": "6.01600074",
+      "status": "",
+      "comment": "",
+      "attributes": {
+        "UNIT_MEASURE": "PCT: Percent",
+        "UNIT_MULT": "0: Units",
+        "DECIMALS": "1: One"
+      }
+    },
+    {
+      "period": "1979-09",
+      "value": 6.13117334,
+      "valueText": "6.13117334",
+      "status": "",
+      "comment": "",
+      "attributes": {
+        "UNIT_MEASURE": "PCT: Percent",
+        "UNIT_MULT": "0: Units",
+        "DECIMALS": "1: One"
+      }
+    },
+    {
+      "period": "1979-10",
+      "value": 6.24279206,
+      "valueText": "6.24279206",
+      "status": "",
+      "comment": "",
+      "attributes": {
+        "UNIT_MEASURE": "PCT: Percent",
+        "UNIT_MULT": "0: Units",
+        "DECIMALS": "1: One"
+      }
+    },
+    {
+      "period": "1979-11",
+      "value": 5.89988272,
+      "valueText": "5.89988272",
+      "status": "",
+      "comment": "",
+      "attributes": {
+        "UNIT_MEASURE": "PCT: Percent",
+        "UNIT_MULT": "0: Units",
+        "DECIMALS": "1: One"
+      }
+    },
+    {
+      "period": "1979-12",
+      "value": 6.01295307,
+      "valueText": "6.01295307",
+      "status": "",
+      "comment": "",
+      "attributes": {
+        "UNIT_MEASURE": "PCT: Percent",
+        "UNIT_MULT": "0: Units",
+        "DECIMALS": "1: One"
+      }
+    },
+    {
+      "period": "1980-01",
+      "value": 6.12318166,
+      "valueText": "6.12318166",
+      "status": "",
+      "comment": "",
+      "attributes": {
+        "UNIT_MEASURE": "PCT: Percent",
+        "UNIT_MULT": "0: Units",
+        "DECIMALS": "1: One"
+      }
+    },
+    {
+      "period": "1980-02",
+      "value": 6.01352262,
+      "valueText": "6.01352262",
+      "status": "",
+      "comment": "",
+      "attributes": {
+        "UNIT_MEASURE": "PCT: Percent",
+        "UNIT_MULT": "0: Units",
+        "DECIMALS": "1: One"
+      }
+    },
+    {
+      "period": "1980-03",
+      "value": 5.90831785,
+      "valueText": "5.90831785",
+      "status": "",
+      "comment": "",
+      "attributes": {
+        "UNIT_MEASURE": "PCT: Percent",
+        "UNIT_MULT": "0: Units",
+        "DECIMALS": "1: One"
+      }
+    },
+    {
+      "period": "1980-04",
+      "value": 6.15531838,
+      "valueText": "6.15531838",
+      "status": "",
+      "comment": "",
+      "attributes": {
+        "UNIT_MEASURE": "PCT: Percent",
+        "UNIT_MULT": "0: Units",
+        "DECIMALS": "1: One"
+      }
+    },
+    {
+      "period": "1980-05",
+      "value": 6.16653667,
+      "valueText": "6.16653667",
+      "status": "",
+      "comment": "",
+      "attributes": {
+        "UNIT_MEASURE": "PCT: Percent",
+        "UNIT_MULT": "0: Units",
+        "DECIMALS": "1: One"
+      }
+    },
+    {
+      "period": "1980-06",
+      "value": 6.2934663,
+      "valueText": "6.2934663",
+      "status": "",
+      "comment": "",
+      "attributes": {
+        "UNIT_MEASURE": "PCT: Percent",
+        "UNIT_MULT": "0: Units",
+        "DECIMALS": "1: One"
+      }
+    },
+    {
+      "period": "1980-07",
+      "value": 6.08878109,
+      "valueText": "6.08878109",
+      "status": "",
+      "comment": "",
+      "attributes": {
+        "UNIT_MEASURE": "PCT: Percent",
+        "UNIT_MULT": "0: Units",
+        "DECIMALS": "1: One"
+      }
+    },
+    {
+      "period": "1980-08",
+      "value": 6.18349054,
+      "valueText": "6.18349054",
+      "status": "",
+      "comment": "",
+      "attributes": {
+        "UNIT_MEASURE": "PCT: Percent",
+        "UNIT_MULT": "0: Units",
+        "DECIMALS": "1: One"
+      }
+    },
+    {
+      "period": "1980-09",
+      "value": 6.16703305,
+      "valueText": "6.16703305",
+      "status": "",
+      "comment": "",
+      "attributes": {
+        "UNIT_MEASURE": "PCT: Percent",
+        "UNIT_MULT": "0: Units",
+        "DECIMALS": "1: One"
+      }
+    },
+    {
+      "period": "1980-10",
+      "value": 6.01848199,
+      "valueText": "6.01848199",
+      "status": "",
+      "comment": "",
+      "attributes": {
+        "UNIT_MEASURE": "PCT: Percent",
+        "UNIT_MULT": "0: Units",
+        "DECIMALS": "1: One"
+      }
+    },
+    {
+      "period": "1980-11",
+      "value": 5.90896569,
+      "valueText": "5.90896569",
+      "status": "",
+      "comment": "",
+      "attributes": {
+        "UNIT_MEASURE": "PCT: Percent",
+        "UNIT_MULT": "0: Units",
+        "DECIMALS": "1: One"
+      }
+    },
+    {
+      "period": "1980-12",
+      "value": 5.94710639,
+      "valueText": "5.94710639",
+      "status": "",
+      "comment": "",
+      "attributes": {
+        "UNIT_MEASURE": "PCT: Percent",
+        "UNIT_MULT": "0: Units",
+        "DECIMALS": "1: One"
+      }
+    },
+    {
+      "period": "1981-01",
+      "value": 5.95759789,
+      "valueText": "5.95759789",
+      "status": "",
+      "comment": "",
+      "attributes": {
+        "UNIT_MEASURE": "PCT: Percent",
+        "UNIT_MULT": "0: Units",
+        "DECIMALS": "1: One"
+      }
+    },
+    {
+      "period": "1981-02",
+      "value": 5.63971892,
+      "valueText": "5.63971892",
+      "status": "",
+      "comment": "",
+      "attributes": {
+        "UNIT_MEASURE": "PCT: Percent",
+        "UNIT_MULT": "0: Units",
+        "DECIMALS": "1: One"
+      }
+    },
+    {
+      "period": "1981-03",
+      "value": 5.66378114,
+      "valueText": "5.66378114",
+      "status": "",
+      "comment": "",
+      "attributes": {
+        "UNIT_MEASURE": "PCT: Percent",
+        "UNIT_MULT": "0: Units",
+        "DECIMALS": "1: One"
+      }
+    },
+    {
+      "period": "1981-04",
+      "value": 5.46703414,
+      "valueText": "5.46703414",
+      "status": "",
+      "comment": "",
+      "attributes": {
+        "UNIT_MEASURE": "PCT: Percent",
+        "UNIT_MULT": "0: Units",
+        "DECIMALS": "1: One"
+      }
+    },
+    {
+      "period": "1981-05",
+      "value": 5.51792605,
+      "valueText": "5.51792605",
+      "status": "",
+      "comment": "",
+      "attributes": {
+        "UNIT_MEASURE": "PCT: Percent",
+        "UNIT_MULT": "0: Units",
+        "DECIMALS": "1: One"
+      }
+    },
+    {
+      "period": "1981-06",
+      "value": 5.34286596,
+      "valueText": "5.34286596",
+      "status": "",
+      "comment": "",
+      "attributes": {
+        "UNIT_MEASURE": "PCT: Percent",
+        "UNIT_MULT": "0: Units",
+        "DECIMALS": "1: One"
+      }
+    },
+    {
+      "period": "1981-07",
+      "value": 5.82220858,
+      "valueText": "5.82220858",
+      "status": "",
+      "comment": "",
+      "attributes": {
+        "UNIT_MEASURE": "PCT: Percent",
+        "UNIT_MULT": "0: Units",
+        "DECIMALS": "1: One"
+      }
+    },
+    {
+      "period": "1981-08",
+      "value": 5.87563,
+      "valueText": "5.87563",
+      "status": "",
+      "comment": "",
+      "attributes": {
+        "UNIT_MEASURE": "PCT: Percent",
+        "UNIT_MULT": "0: Units",
+        "DECIMALS": "1: One"
+      }
+    },
+    {
+      "period": "1981-09",
+      "value": 5.90298072,
+      "valueText": "5.90298072",
+      "status": "",
+      "comment": "",
+      "attributes": {
+        "UNIT_MEASURE": "PCT: Percent",
+        "UNIT_MULT": "0: Units",
+        "DECIMALS": "1: One"
+      }
+    },
+    {
+      "period": "1981-10",
+      "value": 5.85377113,
+      "valueText": "5.85377113",
+      "status": "",
+      "comment": "",
+      "attributes": {
+        "UNIT_MEASURE": "PCT: Percent",
+        "UNIT_MULT": "0: Units",
+        "DECIMALS": "1: One"
+      }
+    },
+    {
+      "period": "1981-11",
+      "value": 5.9512093,
+      "valueText": "5.9512093",
+      "status": "",
+      "comment": "",
+      "attributes": {
+        "UNIT_MEASURE": "PCT: Percent",
+        "UNIT_MULT": "0: Units",
+        "DECIMALS": "1: One"
+      }
+    },
+    {
+      "period": "1981-12",
+      "value": 5.94069583,
+      "valueText": "5.94069583",
+      "status": "",
+      "comment": "",
+      "attributes": {
+        "UNIT_MEASURE": "PCT: Percent",
+        "UNIT_MULT": "0: Units",
+        "DECIMALS": "1: One"
+      }
+    },
+    {
+      "period": "1982-01",
+      "value": 5.87707575,
+      "valueText": "5.87707575",
+      "status": "",
+      "comment": "",
+      "attributes": {
+        "UNIT_MEASURE": "PCT: Percent",
+        "UNIT_MULT": "0: Units",
+        "DECIMALS": "1: One"
+      }
+    },
+    {
+      "period": "1982-02",
+      "value": 6.29210735,
+      "valueText": "6.29210735",
+      "status": "",
+      "comment": "",
+      "attributes": {
+        "UNIT_MEASURE": "PCT: Percent",
+        "UNIT_MULT": "0: Units",
+        "DECIMALS": "1: One"
+      }
+    },
+    {
+      "period": "1982-03",
+      "value": 6.28035556,
+      "valueText": "6.28035556",
+      "status": "",
+      "comment": "",
+      "attributes": {
+        "UNIT_MEASURE": "PCT: Percent",
+        "UNIT_MULT": "0: Units",
+        "DECIMALS": "1: One"
+      }
+    },
+    {
+      "period": "1982-04",
+      "value": 6.3810436,
+      "valueText": "6.3810436",
+      "status": "",
+      "comment": "",
+      "attributes": {
+        "UNIT_MEASURE": "PCT: Percent",
+        "UNIT_MULT": "0: Units",
+        "DECIMALS": "1: One"
+      }
+    },
+    {
+      "period": "1982-05",
+      "value": 6.57502996,
+      "valueText": "6.57502996",
+      "status": "",
+      "comment": "",
+      "attributes": {
+        "UNIT_MEASURE": "PCT: Percent",
+        "UNIT_MULT": "0: Units",
+        "DECIMALS": "1: One"
+      }
+    },
+    {
+      "period": "1982-06",
+      "value": 6.65685234,
+      "valueText": "6.65685234",
+      "status": "",
+      "comment": "",
+      "attributes": {
+        "UNIT_MEASURE": "PCT: Percent",
+        "UNIT_MULT": "0: Units",
+        "DECIMALS": "1: One"
+      }
+    },
+    {
+      "period": "1982-07",
+      "value": 6.86589038,
+      "valueText": "6.86589038",
+      "status": "",
+      "comment": "",
+      "attributes": {
+        "UNIT_MEASURE": "PCT: Percent",
+        "UNIT_MULT": "0: Units",
+        "DECIMALS": "1: One"
+      }
+    },
+    {
+      "period": "1982-08",
+      "value": 7.00711515,
+      "valueText": "7.00711515",
+      "status": "",
+      "comment": "",
+      "attributes": {
+        "UNIT_MEASURE": "PCT: Percent",
+        "UNIT_MULT": "0: Units",
+        "DECIMALS": "1: One"
+      }
+    },
+    {
+      "period": "1982-09",
+      "value": 7.52151414,
+      "valueText": "7.52151414",
+      "status": "",
+      "comment": "",
+      "attributes": {
+        "UNIT_MEASURE": "PCT: Percent",
+        "UNIT_MULT": "0: Units",
+        "DECIMALS": "1: One"
+      }
+    },
+    {
+      "period": "1982-10",
+      "value": 8.42004509,
+      "valueText": "8.42004509",
+      "status": "",
+      "comment": "",
+      "attributes": {
+        "UNIT_MEASURE": "PCT: Percent",
+        "UNIT_MULT": "0: Units",
+        "DECIMALS": "1: One"
+      }
+    },
+    {
+      "period": "1982-11",
+      "value": 9.09909892,
+      "valueText": "9.09909892",
+      "status": "",
+      "comment": "",
+      "attributes": {
+        "UNIT_MEASURE": "PCT: Percent",
+        "UNIT_MULT": "0: Units",
+        "DECIMALS": "1: One"
+      }
+    },
+    {
+      "period": "1982-12",
+      "value": 9.85266579,
+      "valueText": "9.85266579",
+      "status": "",
+      "comment": "",
+      "attributes": {
+        "UNIT_MEASURE": "PCT: Percent",
+        "UNIT_MULT": "0: Units",
+        "DECIMALS": "1: One"
+      }
+    },
+    {
+      "period": "1983-01",
+      "value": 9.89518424,
+      "valueText": "9.89518424",
+      "status": "",
+      "comment": "",
+      "attributes": {
+        "UNIT_MEASURE": "PCT: Percent",
+        "UNIT_MULT": "0: Units",
+        "DECIMALS": "1: One"
+      }
+    },
+    {
+      "period": "1983-02",
+      "value": 10.15713365,
+      "valueText": "10.15713365",
+      "status": "",
+      "comment": "",
+      "attributes": {
+        "UNIT_MEASURE": "PCT: Percent",
+        "UNIT_MULT": "0: Units",
+        "DECIMALS": "1: One"
+      }
+    },
+    {
+      "period": "1983-03",
+      "value": 10.59400781,
+      "valueText": "10.59400781",
+      "status": "",
+      "comment": "",
+      "attributes": {
+        "UNIT_MEASURE": "PCT: Percent",
+        "UNIT_MULT": "0: Units",
+        "DECIMALS": "1: One"
+      }
+    },
+    {
+      "period": "1983-04",
+      "value": 10.62760132,
+      "valueText": "10.62760132",
+      "status": "",
+      "comment": "",
+      "attributes": {
+        "UNIT_MEASURE": "PCT: Percent",
+        "UNIT_MULT": "0: Units",
+        "DECIMALS": "1: One"
+      }
+    },
+    {
+      "period": "1983-05",
+      "value": 10.85788928,
+      "valueText": "10.85788928",
+      "status": "",
+      "comment": "",
+      "attributes": {
+        "UNIT_MEASURE": "PCT: Percent",
+        "UNIT_MULT": "0: Units",
+        "DECIMALS": "1: One"
+      }
+    },
+    {
+      "period": "1983-06",
+      "value": 10.86259432,
+      "valueText": "10.86259432",
+      "status": "",
+      "comment": "",
+      "attributes": {
+        "UNIT_MEASURE": "PCT: Percent",
+        "UNIT_MULT": "0: Units",
+        "DECIMALS": "1: One"
+      }
+    },
+    {
+      "period": "1983-07",
+      "value": 10.99212139,
+      "valueText": "10.99212139",
+      "status": "",
+      "comment": "",
+      "attributes": {
+        "UNIT_MEASURE": "PCT: Percent",
+        "UNIT_MULT": "0: Units",
+        "DECIMALS": "1: One"
+      }
+    },
+    {
+      "period": "1983-08",
+      "value": 10.7600602,
+      "valueText": "10.7600602",
+      "status": "",
+      "comment": "",
+      "attributes": {
+        "UNIT_MEASURE": "PCT: Percent",
+        "UNIT_MULT": "0: Units",
+        "DECIMALS": "1: One"
+      }
+    },
+    {
+      "period": "1983-09",
+      "value": 10.74753298,
+      "valueText": "10.74753298",
+      "status": "",
+      "comment": "",
+      "attributes": {
+        "UNIT_MEASURE": "PCT: Percent",
+        "UNIT_MULT": "0: Units",
+        "DECIMALS": "1: One"
+      }
+    },
+    {
+      "period": "1983-10",
+      "value": 10.53257876,
+      "valueText": "10.53257876",
+      "status": "",
+      "comment": "",
+      "attributes": {
+        "UNIT_MEASURE": "PCT: Percent",
+        "UNIT_MULT": "0: Units",
+        "DECIMALS": "1: One"
+      }
+    },
+    {
+      "period": "1983-11",
+      "value": 10.03545259,
+      "valueText": "10.03545259",
+      "status": "",
+      "comment": "",
+      "attributes": {
+        "UNIT_MEASURE": "PCT: Percent",
+        "UNIT_MULT": "0: Units",
+        "DECIMALS": "1: One"
+      }
+    },
+    {
+      "period": "1983-12",
+      "value": 9.94030707,
+      "valueText": "9.94030707",
+      "status": "",
+      "comment": "",
+      "attributes": {
+        "UNIT_MEASURE": "PCT: Percent",
+        "UNIT_MULT": "0: Units",
+        "DECIMALS": "1: One"
+      }
+    },
+    {
+      "period": "1984-01",
+      "value": 9.87518846,
+      "valueText": "9.87518846",
+      "status": "",
+      "comment": "",
+      "attributes": {
+        "UNIT_MEASURE": "PCT: Percent",
+        "UNIT_MULT": "0: Units",
+        "DECIMALS": "1: One"
+      }
+    },
+    {
+      "period": "1984-02",
+      "value": 9.80967224,
+      "valueText": "9.80967224",
+      "status": "",
+      "comment": "",
+      "attributes": {
+        "UNIT_MEASURE": "PCT: Percent",
+        "UNIT_MULT": "0: Units",
+        "DECIMALS": "1: One"
+      }
+    },
+    {
+      "period": "1984-03",
+      "value": 9.58221103,
+      "valueText": "9.58221103",
+      "status": "",
+      "comment": "",
+      "attributes": {
+        "UNIT_MEASURE": "PCT: Percent",
+        "UNIT_MULT": "0: Units",
+        "DECIMALS": "1: One"
+      }
+    },
+    {
+      "period": "1984-04",
+      "value": 9.70706087,
+      "valueText": "9.70706087",
+      "status": "",
+      "comment": "",
+      "attributes": {
+        "UNIT_MEASURE": "PCT: Percent",
+        "UNIT_MULT": "0: Units",
+        "DECIMALS": "1: One"
+      }
+    },
+    {
+      "period": "1984-05",
+      "value": 9.36471466,
+      "valueText": "9.36471466",
+      "status": "",
+      "comment": "",
+      "attributes": {
+        "UNIT_MEASURE": "PCT: Percent",
+        "UNIT_MULT": "0: Units",
+        "DECIMALS": "1: One"
+      }
+    },
+    {
+      "period": "1984-06",
+      "value": 9.35979373,
+      "valueText": "9.35979373",
+      "status": "",
+      "comment": "",
+      "attributes": {
+        "UNIT_MEASURE": "PCT: Percent",
+        "UNIT_MULT": "0: Units",
+        "DECIMALS": "1: One"
+      }
+    },
+    {
+      "period": "1984-07",
+      "value": 9.31366598,
+      "valueText": "9.31366598",
+      "status": "",
+      "comment": "",
+      "attributes": {
+        "UNIT_MEASURE": "PCT: Percent",
+        "UNIT_MULT": "0: Units",
+        "DECIMALS": "1: One"
+      }
+    },
+    {
+      "period": "1984-08",
+      "value": 9.14695443,
+      "valueText": "9.14695443",
+      "status": "",
+      "comment": "",
+      "attributes": {
+        "UNIT_MEASURE": "PCT: Percent",
+        "UNIT_MULT": "0: Units",
+        "DECIMALS": "1: One"
+      }
+    },
+    {
+      "period": "1984-09",
+      "value": 8.98136154,
+      "valueText": "8.98136154",
+      "status": "",
+      "comment": "",
+      "attributes": {
+        "UNIT_MEASURE": "PCT: Percent",
+        "UNIT_MULT": "0: Units",
+        "DECIMALS": "1: One"
+      }
+    },
+    {
+      "period": "1984-10",
+      "value": 9.00508772,
+      "valueText": "9.00508772",
+      "status": "",
+      "comment": "",
+      "attributes": {
+        "UNIT_MEASURE": "PCT: Percent",
+        "UNIT_MULT": "0: Units",
+        "DECIMALS": "1: One"
+      }
+    },
+    {
+      "period": "1984-11",
+      "value": 8.93934069,
+      "valueText": "8.93934069",
+      "status": "",
+      "comment": "",
+      "attributes": {
+        "UNIT_MEASURE": "PCT: Percent",
+        "UNIT_MULT": "0: Units",
+        "DECIMALS": "1: One"
+      }
+    },
+    {
+      "period": "1984-12",
+      "value": 8.67959851,
+      "valueText": "8.67959851",
+      "status": "",
+      "comment": "",
+      "attributes": {
+        "UNIT_MEASURE": "PCT: Percent",
+        "UNIT_MULT": "0: Units",
+        "DECIMALS": "1: One"
+      }
+    },
+    {
+      "period": "1985-01",
+      "value": 8.77383446,
+      "valueText": "8.77383446",
+      "status": "",
+      "comment": "",
+      "attributes": {
+        "UNIT_MEASURE": "PCT: Percent",
+        "UNIT_MULT": "0: Units",
+        "DECIMALS": "1: One"
+      }
+    },
+    {
+      "period": "1985-02",
+      "value": 8.69778681,
+      "valueText": "8.69778681",
+      "status": "",
+      "comment": "",
+      "attributes": {
+        "UNIT_MEASURE": "PCT: Percent",
+        "UNIT_MULT": "0: Units",
+        "DECIMALS": "1: One"
+      }
+    },
+    {
+      "period": "1985-03",
+      "value": 8.91089805,
+      "valueText": "8.91089805",
+      "status": "",
+      "comment": "",
+      "attributes": {
+        "UNIT_MEASURE": "PCT: Percent",
+        "UNIT_MULT": "0: Units",
+        "DECIMALS": "1: One"
+      }
+    },
+    {
+      "period": "1985-04",
+      "value": 8.61166539,
+      "valueText": "8.61166539",
+      "status": "",
+      "comment": "",
+      "attributes": {
+        "UNIT_MEASURE": "PCT: Percent",
+        "UNIT_MULT": "0: Units",
+        "DECIMALS": "1: One"
+      }
+    },
+    {
+      "period": "1985-05",
+      "value": 8.51040143,
+      "valueText": "8.51040143",
+      "status": "",
+      "comment": "",
+      "attributes": {
+        "UNIT_MEASURE": "PCT: Percent",
+        "UNIT_MULT": "0: Units",
+        "DECIMALS": "1: One"
+      }
+    },
+    {
+      "period": "1985-06",
+      "value": 8.7868014,
+      "valueText": "8.7868014",
+      "status": "",
+      "comment": "",
+      "attributes": {
+        "UNIT_MEASURE": "PCT: Percent",
+        "UNIT_MULT": "0: Units",
+        "DECIMALS": "1: One"
+      }
+    },
+    {
+      "period": "1985-07",
+      "value": 8.49603151,
+      "valueText": "8.49603151",
+      "status": "",
+      "comment": "",
+      "attributes": {
+        "UNIT_MEASURE": "PCT: Percent",
+        "UNIT_MULT": "0: Units",
+        "DECIMALS": "1: One"
+      }
+    },
+    {
+      "period": "1985-08",
+      "value": 8.35343438,
+      "valueText": "8.35343438",
+      "status": "",
+      "comment": "",
+      "attributes": {
+        "UNIT_MEASURE": "PCT: Percent",
+        "UNIT_MULT": "0: Units",
+        "DECIMALS": "1: One"
+      }
+    },
+    {
+      "period": "1985-09",
+      "value": 8.1915709,
+      "valueText": "8.1915709",
+      "status": "",
+      "comment": "",
+      "attributes": {
+        "UNIT_MEASURE": "PCT: Percent",
+        "UNIT_MULT": "0: Units",
+        "DECIMALS": "1: One"
+      }
+    },
+    {
+      "period": "1985-10",
+      "value": 8.04940152,
+      "valueText": "8.04940152",
+      "status": "",
+      "comment": "",
+      "attributes": {
+        "UNIT_MEASURE": "PCT: Percent",
+        "UNIT_MULT": "0: Units",
+        "DECIMALS": "1: One"
+      }
+    },
+    {
+      "period": "1985-11",
+      "value": 7.91854319,
+      "valueText": "7.91854319",
+      "status": "",
+      "comment": "",
+      "attributes": {
+        "UNIT_MEASURE": "PCT: Percent",
+        "UNIT_MULT": "0: Units",
+        "DECIMALS": "1: One"
+      }
+    },
+    {
+      "period": "1985-12",
+      "value": 7.81902543,
+      "valueText": "7.81902543",
+      "status": "",
+      "comment": "",
+      "attributes": {
+        "UNIT_MEASURE": "PCT: Percent",
+        "UNIT_MULT": "0: Units",
+        "DECIMALS": "1: One"
+      }
+    },
+    {
+      "period": "1986-01",
+      "value": 7.86981518,
+      "valueText": "7.86981518",
+      "status": "",
+      "comment": "",
+      "attributes": {
+        "UNIT_MEASURE": "PCT: Percent",
+        "UNIT_MULT": "0: Units",
+        "DECIMALS": "1: One"
+      }
+    },
+    {
+      "period": "1986-02",
+      "value": 8.05072619,
+      "valueText": "8.05072619",
+      "status": "",
+      "comment": "",
+      "attributes": {
+        "UNIT_MEASURE": "PCT: Percent",
+        "UNIT_MULT": "0: Units",
+        "DECIMALS": "1: One"
+      }
+    },
+    {
+      "period": "1986-03",
+      "value": 7.93627472,
+      "valueText": "7.93627472",
+      "status": "",
+      "comment": "",
+      "attributes": {
+        "UNIT_MEASURE": "PCT: Percent",
+        "UNIT_MULT": "0: Units",
+        "DECIMALS": "1: One"
+      }
+    },
+    {
+      "period": "1986-04",
+      "value": 7.9272194,
+      "valueText": "7.9272194",
+      "status": "",
+      "comment": "",
+      "attributes": {
+        "UNIT_MEASURE": "PCT: Percent",
+        "UNIT_MULT": "0: Units",
+        "DECIMALS": "1: One"
+      }
+    },
+    {
+      "period": "1986-05",
+      "value": 7.93681859,
+      "valueText": "7.93681859",
+      "status": "",
+      "comment": "",
+      "attributes": {
+        "UNIT_MEASURE": "PCT: Percent",
+        "UNIT_MULT": "0: Units",
+        "DECIMALS": "1: One"
+      }
+    },
+    {
+      "period": "1986-06",
+      "value": 7.6445221,
+      "valueText": "7.6445221",
+      "status": "",
+      "comment": "",
+      "attributes": {
+        "UNIT_MEASURE": "PCT: Percent",
+        "UNIT_MULT": "0: Units",
+        "DECIMALS": "1: One"
+      }
+    },
+    {
+      "period": "1986-07",
+      "value": 8.21610345,
+      "valueText": "8.21610345",
+      "status": "",
+      "comment": "",
+      "attributes": {
+        "UNIT_MEASURE": "PCT: Percent",
+        "UNIT_MULT": "0: Units",
+        "DECIMALS": "1: One"
+      }
+    },
+    {
+      "period": "1986-08",
+      "value": 8.22210605,
+      "valueText": "8.22210605",
+      "status": "",
+      "comment": "",
+      "attributes": {
+        "UNIT_MEASURE": "PCT: Percent",
+        "UNIT_MULT": "0: Units",
+        "DECIMALS": "1: One"
+      }
+    },
+    {
+      "period": "1986-09",
+      "value": 8.54537084,
+      "valueText": "8.54537084",
+      "status": "",
+      "comment": "",
+      "attributes": {
+        "UNIT_MEASURE": "PCT: Percent",
+        "UNIT_MULT": "0: Units",
+        "DECIMALS": "1: One"
+      }
+    },
+    {
+      "period": "1986-10",
+      "value": 8.49441046,
+      "valueText": "8.49441046",
+      "status": "",
+      "comment": "",
+      "attributes": {
+        "UNIT_MEASURE": "PCT: Percent",
+        "UNIT_MULT": "0: Units",
+        "DECIMALS": "1: One"
+      }
+    },
+    {
+      "period": "1986-11",
+      "value": 8.53568541,
+      "valueText": "8.53568541",
+      "status": "",
+      "comment": "",
+      "attributes": {
+        "UNIT_MEASURE": "PCT: Percent",
+        "UNIT_MULT": "0: Units",
+        "DECIMALS": "1: One"
+      }
+    },
+    {
+      "period": "1986-12",
+      "value": 8.630583,
+      "valueText": "8.630583",
+      "status": "",
+      "comment": "",
+      "attributes": {
+        "UNIT_MEASURE": "PCT: Percent",
+        "UNIT_MULT": "0: Units",
+        "DECIMALS": "1: One"
+      }
+    },
+    {
+      "period": "1987-01",
+      "value": 8.44028185,
+      "valueText": "8.44028185",
+      "status": "",
+      "comment": "",
+      "attributes": {
+        "UNIT_MEASURE": "PCT: Percent",
+        "UNIT_MULT": "0: Units",
+        "DECIMALS": "1: One"
+      }
+    },
+    {
+      "period": "1987-02",
+      "value": 8.41837721,
+      "valueText": "8.41837721",
+      "status": "",
+      "comment": "",
+      "attributes": {
+        "UNIT_MEASURE": "PCT: Percent",
+        "UNIT_MULT": "0: Units",
+        "DECIMALS": "1: One"
+      }
+    },
+    {
+      "period": "1987-03",
+      "value": 8.66016491,
+      "valueText": "8.66016491",
+      "status": "",
+      "comment": "",
+      "attributes": {
+        "UNIT_MEASURE": "PCT: Percent",
+        "UNIT_MULT": "0: Units",
+        "DECIMALS": "1: One"
+      }
+    },
+    {
+      "period": "1987-04",
+      "value": 8.50818013,
+      "valueText": "8.50818013",
+      "status": "",
+      "comment": "",
+      "attributes": {
+        "UNIT_MEASURE": "PCT: Percent",
+        "UNIT_MULT": "0: Units",
+        "DECIMALS": "1: One"
+      }
+    },
+    {
+      "period": "1987-05",
+      "value": 8.52241732,
+      "valueText": "8.52241732",
+      "status": "",
+      "comment": "",
+      "attributes": {
+        "UNIT_MEASURE": "PCT: Percent",
+        "UNIT_MULT": "0: Units",
+        "DECIMALS": "1: One"
+      }
+    },
+    {
+      "period": "1987-06",
+      "value": 8.28853379,
+      "valueText": "8.28853379",
+      "status": "",
+      "comment": "",
+      "attributes": {
+        "UNIT_MEASURE": "PCT: Percent",
+        "UNIT_MULT": "0: Units",
+        "DECIMALS": "1: One"
+      }
+    },
+    {
+      "period": "1987-07",
+      "value": 8.29843468,
+      "valueText": "8.29843468",
+      "status": "",
+      "comment": "",
+      "attributes": {
+        "UNIT_MEASURE": "PCT: Percent",
+        "UNIT_MULT": "0: Units",
+        "DECIMALS": "1: One"
+      }
+    },
+    {
+      "period": "1987-08",
+      "value": 8.19236648,
+      "valueText": "8.19236648",
+      "status": "",
+      "comment": "",
+      "attributes": {
+        "UNIT_MEASURE": "PCT: Percent",
+        "UNIT_MULT": "0: Units",
+        "DECIMALS": "1: One"
+      }
+    },
+    {
+      "period": "1987-09",
+      "value": 8.01896228,
+      "valueText": "8.01896228",
+      "status": "",
+      "comment": "",
+      "attributes": {
+        "UNIT_MEASURE": "PCT: Percent",
+        "UNIT_MULT": "0: Units",
+        "DECIMALS": "1: One"
+      }
+    },
+    {
+      "period": "1987-10",
+      "value": 8.21259462,
+      "valueText": "8.21259462",
+      "status": "",
+      "comment": "",
+      "attributes": {
+        "UNIT_MEASURE": "PCT: Percent",
+        "UNIT_MULT": "0: Units",
+        "DECIMALS": "1: One"
+      }
+    },
+    {
+      "period": "1987-11",
+      "value": 8.13370004,
+      "valueText": "8.13370004",
+      "status": "",
+      "comment": "",
+      "attributes": {
+        "UNIT_MEASURE": "PCT: Percent",
+        "UNIT_MULT": "0: Units",
+        "DECIMALS": "1: One"
+      }
+    },
+    {
+      "period": "1987-12",
+      "value": 7.87985211,
+      "valueText": "7.87985211",
+      "status": "",
+      "comment": "",
+      "attributes": {
+        "UNIT_MEASURE": "PCT: Percent",
+        "UNIT_MULT": "0: Units",
+        "DECIMALS": "1: One"
+      }
+    },
+    {
+      "period": "1988-01",
+      "value": 7.77873392,
+      "valueText": "7.77873392",
+      "status": "",
+      "comment": "",
+      "attributes": {
+        "UNIT_MEASURE": "PCT: Percent",
+        "UNIT_MULT": "0: Units",
+        "DECIMALS": "1: One"
+      }
+    },
+    {
+      "period": "1988-02",
+      "value": 7.441412,
+      "valueText": "7.441412",
+      "status": "",
+      "comment": "",
+      "attributes": {
+        "UNIT_MEASURE": "PCT: Percent",
+        "UNIT_MULT": "0: Units",
+        "DECIMALS": "1: One"
+      }
+    },
+    {
+      "period": "1988-03",
+      "value": 7.50104546,
+      "valueText": "7.50104546",
+      "status": "",
+      "comment": "",
+      "attributes": {
+        "UNIT_MEASURE": "PCT: Percent",
+        "UNIT_MULT": "0: Units",
+        "DECIMALS": "1: One"
+      }
+    },
+    {
+      "period": "1988-04",
+      "value": 7.71048631,
+      "valueText": "7.71048631",
+      "status": "",
+      "comment": "",
+      "attributes": {
+        "UNIT_MEASURE": "PCT: Percent",
+        "UNIT_MULT": "0: Units",
+        "DECIMALS": "1: One"
+      }
+    },
+    {
+      "period": "1988-05",
+      "value": 7.38829739,
+      "valueText": "7.38829739",
+      "status": "",
+      "comment": "",
+      "attributes": {
+        "UNIT_MEASURE": "PCT: Percent",
+        "UNIT_MULT": "0: Units",
+        "DECIMALS": "1: One"
+      }
+    },
+    {
+      "period": "1988-06",
+      "value": 7.60578358,
+      "valueText": "7.60578358",
+      "status": "",
+      "comment": "",
+      "attributes": {
+        "UNIT_MEASURE": "PCT: Percent",
+        "UNIT_MULT": "0: Units",
+        "DECIMALS": "1: One"
+      }
+    },
+    {
+      "period": "1988-07",
+      "value": 6.92719199,
+      "valueText": "6.92719199",
+      "status": "",
+      "comment": "",
+      "attributes": {
+        "UNIT_MEASURE": "PCT: Percent",
+        "UNIT_MULT": "0: Units",
+        "DECIMALS": "1: One"
+      }
+    },
+    {
+      "period": "1988-08",
+      "value": 7.18608713,
+      "valueText": "7.18608713",
+      "status": "",
+      "comment": "",
+      "attributes": {
+        "UNIT_MEASURE": "PCT: Percent",
+        "UNIT_MULT": "0: Units",
+        "DECIMALS": "1: One"
+      }
+    },
+    {
+      "period": "1988-09",
+      "value": 6.98604694,
+      "valueText": "6.98604694",
+      "status": "",
+      "comment": "",
+      "attributes": {
+        "UNIT_MEASURE": "PCT: Percent",
+        "UNIT_MULT": "0: Units",
+        "DECIMALS": "1: One"
+      }
+    },
+    {
+      "period": "1988-10",
+      "value": 6.81824394,
+      "valueText": "6.81824394",
+      "status": "",
+      "comment": "",
+      "attributes": {
+        "UNIT_MEASURE": "PCT: Percent",
+        "UNIT_MULT": "0: Units",
+        "DECIMALS": "1: One"
+      }
+    },
+    {
+      "period": "1988-11",
+      "value": 6.56211949,
+      "valueText": "6.56211949",
+      "status": "",
+      "comment": "",
+      "attributes": {
+        "UNIT_MEASURE": "PCT: Percent",
+        "UNIT_MULT": "0: Units",
+        "DECIMALS": "1: One"
+      }
+    },
+    {
+      "period": "1988-12",
+      "value": 6.7428718,
+      "valueText": "6.7428718",
+      "status": "",
+      "comment": "",
+      "attributes": {
+        "UNIT_MEASURE": "PCT: Percent",
+        "UNIT_MULT": "0: Units",
+        "DECIMALS": "1: One"
+      }
+    },
+    {
+      "period": "1989-01",
+      "value": 6.66609782,
+      "valueText": "6.66609782",
+      "status": "",
+      "comment": "",
+      "attributes": {
+        "UNIT_MEASURE": "PCT: Percent",
+        "UNIT_MULT": "0: Units",
+        "DECIMALS": "1: One"
+      }
+    },
+    {
+      "period": "1989-02",
+      "value": 6.57140291,
+      "valueText": "6.57140291",
+      "status": "",
+      "comment": "",
+      "attributes": {
+        "UNIT_MEASURE": "PCT: Percent",
+        "UNIT_MULT": "0: Units",
+        "DECIMALS": "1: One"
+      }
+    },
+    {
+      "period": "1989-03",
+      "value": 6.26533144,
+      "valueText": "6.26533144",
+      "status": "",
+      "comment": "",
+      "attributes": {
+        "UNIT_MEASURE": "PCT: Percent",
+        "UNIT_MULT": "0: Units",
+        "DECIMALS": "1: One"
+      }
+    },
+    {
+      "period": "1989-04",
+      "value": 5.99593639,
+      "valueText": "5.99593639",
+      "status": "",
+      "comment": "",
+      "attributes": {
+        "UNIT_MEASURE": "PCT: Percent",
+        "UNIT_MULT": "0: Units",
+        "DECIMALS": "1: One"
+      }
+    },
+    {
+      "period": "1989-05",
+      "value": 6.16215156,
+      "valueText": "6.16215156",
+      "status": "",
+      "comment": "",
+      "attributes": {
+        "UNIT_MEASURE": "PCT: Percent",
+        "UNIT_MULT": "0: Units",
+        "DECIMALS": "1: One"
+      }
+    },
+    {
+      "period": "1989-06",
+      "value": 5.93962396,
+      "valueText": "5.93962396",
+      "status": "",
+      "comment": "",
+      "attributes": {
+        "UNIT_MEASURE": "PCT: Percent",
+        "UNIT_MULT": "0: Units",
+        "DECIMALS": "1: One"
+      }
+    },
+    {
+      "period": "1989-07",
+      "value": 5.91850528,
+      "valueText": "5.91850528",
+      "status": "",
+      "comment": "",
+      "attributes": {
+        "UNIT_MEASURE": "PCT: Percent",
+        "UNIT_MULT": "0: Units",
+        "DECIMALS": "1: One"
+      }
+    },
+    {
+      "period": "1989-08",
+      "value": 5.82520685,
+      "valueText": "5.82520685",
+      "status": "",
+      "comment": "",
+      "attributes": {
+        "UNIT_MEASURE": "PCT: Percent",
+        "UNIT_MULT": "0: Units",
+        "DECIMALS": "1: One"
+      }
+    },
+    {
+      "period": "1989-09",
+      "value": 5.9494895,
+      "valueText": "5.9494895",
+      "status": "",
+      "comment": "",
+      "attributes": {
+        "UNIT_MEASURE": "PCT: Percent",
+        "UNIT_MULT": "0: Units",
+        "DECIMALS": "1: One"
+      }
+    },
+    {
+      "period": "1989-10",
+      "value": 5.74092682,
+      "valueText": "5.74092682",
+      "status": "",
+      "comment": "",
+      "attributes": {
+        "UNIT_MEASURE": "PCT: Percent",
+        "UNIT_MULT": "0: Units",
+        "DECIMALS": "1: One"
+      }
+    },
+    {
+      "period": "1989-11",
+      "value": 5.67888807,
+      "valueText": "5.67888807",
+      "status": "",
+      "comment": "",
+      "attributes": {
+        "UNIT_MEASURE": "PCT: Percent",
+        "UNIT_MULT": "0: Units",
+        "DECIMALS": "1: One"
+      }
+    },
+    {
+      "period": "1989-12",
+      "value": 5.87361249,
+      "valueText": "5.87361249",
+      "status": "",
+      "comment": "",
+      "attributes": {
+        "UNIT_MEASURE": "PCT: Percent",
+        "UNIT_MULT": "0: Units",
+        "DECIMALS": "1: One"
+      }
+    },
+    {
+      "period": "1990-01",
+      "value": 6.09646252,
+      "valueText": "6.09646252",
+      "status": "",
+      "comment": "",
+      "attributes": {
+        "UNIT_MEASURE": "PCT: Percent",
+        "UNIT_MULT": "0: Units",
+        "DECIMALS": "1: One"
+      }
+    },
+    {
+      "period": "1990-02",
+      "value": 6.29223579,
+      "valueText": "6.29223579",
+      "status": "",
+      "comment": "",
+      "attributes": {
+        "UNIT_MEASURE": "PCT: Percent",
+        "UNIT_MULT": "0: Units",
+        "DECIMALS": "1: One"
+      }
+    },
+    {
+      "period": "1990-03",
+      "value": 6.11231951,
+      "valueText": "6.11231951",
+      "status": "",
+      "comment": "",
+      "attributes": {
+        "UNIT_MEASURE": "PCT: Percent",
+        "UNIT_MULT": "0: Units",
+        "DECIMALS": "1: One"
+      }
+    },
+    {
+      "period": "1990-04",
+      "value": 6.30211098,
+      "valueText": "6.30211098",
+      "status": "",
+      "comment": "",
+      "attributes": {
+        "UNIT_MEASURE": "PCT: Percent",
+        "UNIT_MULT": "0: Units",
+        "DECIMALS": "1: One"
+      }
+    },
+    {
+      "period": "1990-05",
+      "value": 6.46822585,
+      "valueText": "6.46822585",
+      "status": "",
+      "comment": "",
+      "attributes": {
+        "UNIT_MEASURE": "PCT: Percent",
+        "UNIT_MULT": "0: Units",
+        "DECIMALS": "1: One"
+      }
+    },
+    {
+      "period": "1990-06",
+      "value": 6.69758754,
+      "valueText": "6.69758754",
+      "status": "",
+      "comment": "",
+      "attributes": {
+        "UNIT_MEASURE": "PCT: Percent",
+        "UNIT_MULT": "0: Units",
+        "DECIMALS": "1: One"
+      }
+    },
+    {
+      "period": "1990-07",
+      "value": 7.1839014,
+      "valueText": "7.1839014",
+      "status": "",
+      "comment": "",
+      "attributes": {
+        "UNIT_MEASURE": "PCT: Percent",
+        "UNIT_MULT": "0: Units",
+        "DECIMALS": "1: One"
+      }
+    },
+    {
+      "period": "1990-08",
+      "value": 7.32863169,
+      "valueText": "7.32863169",
+      "status": "",
+      "comment": "",
+      "attributes": {
+        "UNIT_MEASURE": "PCT: Percent",
+        "UNIT_MULT": "0: Units",
+        "DECIMALS": "1: One"
+      }
+    },
+    {
+      "period": "1990-09",
+      "value": 7.46782504,
+      "valueText": "7.46782504",
+      "status": "",
+      "comment": "",
+      "attributes": {
+        "UNIT_MEASURE": "PCT: Percent",
+        "UNIT_MULT": "0: Units",
+        "DECIMALS": "1: One"
+      }
+    },
+    {
+      "period": "1990-10",
+      "value": 7.79396984,
+      "valueText": "7.79396984",
+      "status": "",
+      "comment": "",
+      "attributes": {
+        "UNIT_MEASURE": "PCT: Percent",
+        "UNIT_MULT": "0: Units",
+        "DECIMALS": "1: One"
+      }
+    },
+    {
+      "period": "1990-11",
+      "value": 8.18768524,
+      "valueText": "8.18768524",
+      "status": "",
+      "comment": "",
+      "attributes": {
+        "UNIT_MEASURE": "PCT: Percent",
+        "UNIT_MULT": "0: Units",
+        "DECIMALS": "1: One"
+      }
+    },
+    {
+      "period": "1990-12",
+      "value": 8.26925369,
+      "valueText": "8.26925369",
+      "status": "",
+      "comment": "",
+      "attributes": {
+        "UNIT_MEASURE": "PCT: Percent",
+        "UNIT_MULT": "0: Units",
+        "DECIMALS": "1: One"
+      }
+    },
+    {
+      "period": "1991-01",
+      "value": 8.62528885,
+      "valueText": "8.62528885",
+      "status": "",
+      "comment": "",
+      "attributes": {
+        "UNIT_MEASURE": "PCT: Percent",
+        "UNIT_MULT": "0: Units",
+        "DECIMALS": "1: One"
+      }
+    },
+    {
+      "period": "1991-02",
+      "value": 8.9128349,
+      "valueText": "8.9128349",
+      "status": "",
+      "comment": "",
+      "attributes": {
+        "UNIT_MEASURE": "PCT: Percent",
+        "UNIT_MULT": "0: Units",
+        "DECIMALS": "1: One"
+      }
+    },
+    {
+      "period": "1991-03",
+      "value": 9.5313515,
+      "valueText": "9.5313515",
+      "status": "",
+      "comment": "",
+      "attributes": {
+        "UNIT_MEASURE": "PCT: Percent",
+        "UNIT_MULT": "0: Units",
+        "DECIMALS": "1: One"
+      }
+    },
+    {
+      "period": "1991-04",
+      "value": 10.22664988,
+      "valueText": "10.22664988",
+      "status": "",
+      "comment": "",
+      "attributes": {
+        "UNIT_MEASURE": "PCT: Percent",
+        "UNIT_MULT": "0: Units",
+        "DECIMALS": "1: One"
+      }
+    },
+    {
+      "period": "1991-05",
+      "value": 10.08298547,
+      "valueText": "10.08298547",
+      "status": "",
+      "comment": "",
+      "attributes": {
+        "UNIT_MEASURE": "PCT: Percent",
+        "UNIT_MULT": "0: Units",
+        "DECIMALS": "1: One"
+      }
+    },
+    {
+      "period": "1991-06",
+      "value": 10.22770511,
+      "valueText": "10.22770511",
+      "status": "",
+      "comment": "",
+      "attributes": {
+        "UNIT_MEASURE": "PCT: Percent",
+        "UNIT_MULT": "0: Units",
+        "DECIMALS": "1: One"
+      }
+    },
+    {
+      "period": "1991-07",
+      "value": 10.38855891,
+      "valueText": "10.38855891",
+      "status": "",
+      "comment": "",
+      "attributes": {
+        "UNIT_MEASURE": "PCT: Percent",
+        "UNIT_MULT": "0: Units",
+        "DECIMALS": "1: One"
+      }
+    },
+    {
+      "period": "1991-08",
+      "value": 10.51514122,
+      "valueText": "10.51514122",
+      "status": "",
+      "comment": "",
+      "attributes": {
+        "UNIT_MEASURE": "PCT: Percent",
+        "UNIT_MULT": "0: Units",
+        "DECIMALS": "1: One"
+      }
+    },
+    {
+      "period": "1991-09",
+      "value": 10.7253132,
+      "valueText": "10.7253132",
+      "status": "",
+      "comment": "",
+      "attributes": {
+        "UNIT_MEASURE": "PCT: Percent",
+        "UNIT_MULT": "0: Units",
+        "DECIMALS": "1: One"
+      }
+    },
+    {
+      "period": "1991-10",
+      "value": 10.75910403,
+      "valueText": "10.75910403",
+      "status": "",
+      "comment": "",
+      "attributes": {
+        "UNIT_MEASURE": "PCT: Percent",
+        "UNIT_MULT": "0: Units",
+        "DECIMALS": "1: One"
+      }
+    },
+    {
+      "period": "1991-11",
+      "value": 11.1094324,
+      "valueText": "11.1094324",
+      "status": "",
+      "comment": "",
+      "attributes": {
+        "UNIT_MEASURE": "PCT: Percent",
+        "UNIT_MULT": "0: Units",
+        "DECIMALS": "1: One"
+      }
+    },
+    {
+      "period": "1991-12",
+      "value": 11.17264964,
+      "valueText": "11.17264964",
+      "status": "",
+      "comment": "",
+      "attributes": {
+        "UNIT_MEASURE": "PCT: Percent",
+        "UNIT_MULT": "0: Units",
+        "DECIMALS": "1: One"
+      }
+    },
+    {
+      "period": "1992-01",
+      "value": 11.15680767,
+      "valueText": "11.15680767",
+      "status": "",
+      "comment": "",
+      "attributes": {
+        "UNIT_MEASURE": "PCT: Percent",
+        "UNIT_MULT": "0: Units",
+        "DECIMALS": "1: One"
+      }
+    },
+    {
+      "period": "1992-02",
+      "value": 11.30534564,
+      "valueText": "11.30534564",
+      "status": "",
+      "comment": "",
+      "attributes": {
+        "UNIT_MEASURE": "PCT: Percent",
+        "UNIT_MULT": "0: Units",
+        "DECIMALS": "1: One"
+      }
+    },
+    {
+      "period": "1992-03",
+      "value": 11.43340008,
+      "valueText": "11.43340008",
+      "status": "",
+      "comment": "",
+      "attributes": {
+        "UNIT_MEASURE": "PCT: Percent",
+        "UNIT_MULT": "0: Units",
+        "DECIMALS": "1: One"
+      }
+    },
+    {
+      "period": "1992-04",
+      "value": 11.53309401,
+      "valueText": "11.53309401",
+      "status": "",
+      "comment": "",
+      "attributes": {
+        "UNIT_MEASURE": "PCT: Percent",
+        "UNIT_MULT": "0: Units",
+        "DECIMALS": "1: One"
+      }
+    },
+    {
+      "period": "1992-05",
+      "value": 11.71418483,
+      "valueText": "11.71418483",
+      "status": "",
+      "comment": "",
+      "attributes": {
+        "UNIT_MEASURE": "PCT: Percent",
+        "UNIT_MULT": "0: Units",
+        "DECIMALS": "1: One"
+      }
+    },
+    {
+      "period": "1992-06",
+      "value": 11.80796233,
+      "valueText": "11.80796233",
+      "status": "",
+      "comment": "",
+      "attributes": {
+        "UNIT_MEASURE": "PCT: Percent",
+        "UNIT_MULT": "0: Units",
+        "DECIMALS": "1: One"
+      }
+    },
+    {
+      "period": "1992-07",
+      "value": 12.24353202,
+      "valueText": "12.24353202",
+      "status": "",
+      "comment": "",
+      "attributes": {
+        "UNIT_MEASURE": "PCT: Percent",
+        "UNIT_MULT": "0: Units",
+        "DECIMALS": "1: One"
+      }
+    },
+    {
+      "period": "1992-08",
+      "value": 11.67110168,
+      "valueText": "11.67110168",
+      "status": "",
+      "comment": "",
+      "attributes": {
+        "UNIT_MEASURE": "PCT: Percent",
+        "UNIT_MULT": "0: Units",
+        "DECIMALS": "1: One"
+      }
+    },
+    {
+      "period": "1992-09",
+      "value": 11.56985365,
+      "valueText": "11.56985365",
+      "status": "",
+      "comment": "",
+      "attributes": {
+        "UNIT_MEASURE": "PCT: Percent",
+        "UNIT_MULT": "0: Units",
+        "DECIMALS": "1: One"
+      }
+    },
+    {
+      "period": "1992-10",
+      "value": 12.01663311,
+      "valueText": "12.01663311",
+      "status": "",
+      "comment": "",
+      "attributes": {
+        "UNIT_MEASURE": "PCT: Percent",
+        "UNIT_MULT": "0: Units",
+        "DECIMALS": "1: One"
+      }
+    },
+    {
+      "period": "1992-11",
+      "value": 12.12595145,
+      "valueText": "12.12595145",
+      "status": "",
+      "comment": "",
+      "attributes": {
+        "UNIT_MEASURE": "PCT: Percent",
+        "UNIT_MULT": "0: Units",
+        "DECIMALS": "1: One"
+      }
+    },
+    {
+      "period": "1992-12",
+      "value": 12.14412756,
+      "valueText": "12.14412756",
+      "status": "",
+      "comment": "",
+      "attributes": {
+        "UNIT_MEASURE": "PCT: Percent",
+        "UNIT_MULT": "0: Units",
+        "DECIMALS": "1: One"
+      }
+    },
+    {
+      "period": "1993-01",
+      "value": 11.97477762,
+      "valueText": "11.97477762",
+      "status": "",
+      "comment": "",
+      "attributes": {
+        "UNIT_MEASURE": "PCT: Percent",
+        "UNIT_MULT": "0: Units",
+        "DECIMALS": "1: One"
+      }
+    },
+    {
+      "period": "1993-02",
+      "value": 11.99784044,
+      "valueText": "11.99784044",
+      "status": "",
+      "comment": "",
+      "attributes": {
+        "UNIT_MEASURE": "PCT: Percent",
+        "UNIT_MULT": "0: Units",
+        "DECIMALS": "1: One"
+      }
+    },
+    {
+      "period": "1993-03",
+      "value": 11.80148995,
+      "valueText": "11.80148995",
+      "status": "",
+      "comment": "",
+      "attributes": {
+        "UNIT_MEASURE": "PCT: Percent",
+        "UNIT_MULT": "0: Units",
+        "DECIMALS": "1: One"
+      }
+    },
+    {
+      "period": "1993-04",
+      "value": 11.68429714,
+      "valueText": "11.68429714",
+      "status": "",
+      "comment": "",
+      "attributes": {
+        "UNIT_MEASURE": "PCT: Percent",
+        "UNIT_MULT": "0: Units",
+        "DECIMALS": "1: One"
+      }
+    },
+    {
+      "period": "1993-05",
+      "value": 11.68988012,
+      "valueText": "11.68988012",
+      "status": "",
+      "comment": "",
+      "attributes": {
+        "UNIT_MEASURE": "PCT: Percent",
+        "UNIT_MULT": "0: Units",
+        "DECIMALS": "1: One"
+      }
+    },
+    {
+      "period": "1993-06",
+      "value": 11.88959737,
+      "valueText": "11.88959737",
+      "status": "",
+      "comment": "",
+      "attributes": {
+        "UNIT_MEASURE": "PCT: Percent",
+        "UNIT_MULT": "0: Units",
+        "DECIMALS": "1: One"
+      }
+    },
+    {
+      "period": "1993-07",
+      "value": 11.92563134,
+      "valueText": "11.92563134",
+      "status": "",
+      "comment": "",
+      "attributes": {
+        "UNIT_MEASURE": "PCT: Percent",
+        "UNIT_MULT": "0: Units",
+        "DECIMALS": "1: One"
+      }
+    },
+    {
+      "period": "1993-08",
+      "value": 11.88326752,
+      "valueText": "11.88326752",
+      "status": "",
+      "comment": "",
+      "attributes": {
+        "UNIT_MEASURE": "PCT: Percent",
+        "UNIT_MULT": "0: Units",
+        "DECIMALS": "1: One"
+      }
+    },
+    {
+      "period": "1993-09",
+      "value": 11.74802753,
+      "valueText": "11.74802753",
+      "status": "",
+      "comment": "",
+      "attributes": {
+        "UNIT_MEASURE": "PCT: Percent",
+        "UNIT_MULT": "0: Units",
+        "DECIMALS": "1: One"
+      }
+    },
+    {
+      "period": "1993-10",
+      "value": 11.8831092,
+      "valueText": "11.8831092",
+      "status": "",
+      "comment": "",
+      "attributes": {
+        "UNIT_MEASURE": "PCT: Percent",
+        "UNIT_MULT": "0: Units",
+        "DECIMALS": "1: One"
+      }
+    },
+    {
+      "period": "1993-11",
+      "value": 11.81481594,
+      "valueText": "11.81481594",
+      "status": "",
+      "comment": "",
+      "attributes": {
+        "UNIT_MEASURE": "PCT: Percent",
+        "UNIT_MULT": "0: Units",
+        "DECIMALS": "1: One"
+      }
+    },
+    {
+      "period": "1993-12",
+      "value": 11.64175217,
+      "valueText": "11.64175217",
+      "status": "",
+      "comment": "",
+      "attributes": {
+        "UNIT_MEASURE": "PCT: Percent",
+        "UNIT_MULT": "0: Units",
+        "DECIMALS": "1: One"
+      }
+    },
+    {
+      "period": "1994-01",
+      "value": 11.38932146,
+      "valueText": "11.38932146",
+      "status": "",
+      "comment": "",
+      "attributes": {
+        "UNIT_MEASURE": "PCT: Percent",
+        "UNIT_MULT": "0: Units",
+        "DECIMALS": "1: One"
+      }
+    },
+    {
+      "period": "1994-02",
+      "value": 11.25873295,
+      "valueText": "11.25873295",
+      "status": "",
+      "comment": "",
+      "attributes": {
+        "UNIT_MEASURE": "PCT: Percent",
+        "UNIT_MULT": "0: Units",
+        "DECIMALS": "1: One"
+      }
+    },
+    {
+      "period": "1994-03",
+      "value": 11.16569691,
+      "valueText": "11.16569691",
+      "status": "",
+      "comment": "",
+      "attributes": {
+        "UNIT_MEASURE": "PCT: Percent",
+        "UNIT_MULT": "0: Units",
+        "DECIMALS": "1: One"
+      }
+    },
+    {
+      "period": "1994-04",
+      "value": 10.90832682,
+      "valueText": "10.90832682",
+      "status": "",
+      "comment": "",
+      "attributes": {
+        "UNIT_MEASURE": "PCT: Percent",
+        "UNIT_MULT": "0: Units",
+        "DECIMALS": "1: One"
+      }
+    },
+    {
+      "period": "1994-05",
+      "value": 10.51367825,
+      "valueText": "10.51367825",
+      "status": "",
+      "comment": "",
+      "attributes": {
+        "UNIT_MEASURE": "PCT: Percent",
+        "UNIT_MULT": "0: Units",
+        "DECIMALS": "1: One"
+      }
+    },
+    {
+      "period": "1994-06",
+      "value": 10.41930877,
+      "valueText": "10.41930877",
+      "status": "",
+      "comment": "",
+      "attributes": {
+        "UNIT_MEASURE": "PCT: Percent",
+        "UNIT_MULT": "0: Units",
+        "DECIMALS": "1: One"
+      }
+    },
+    {
+      "period": "1994-07",
+      "value": 10.20379749,
+      "valueText": "10.20379749",
+      "status": "",
+      "comment": "",
+      "attributes": {
+        "UNIT_MEASURE": "PCT: Percent",
+        "UNIT_MULT": "0: Units",
+        "DECIMALS": "1: One"
+      }
+    },
+    {
+      "period": "1994-08",
+      "value": 10.06405308,
+      "valueText": "10.06405308",
+      "status": "",
+      "comment": "",
+      "attributes": {
+        "UNIT_MEASURE": "PCT: Percent",
+        "UNIT_MULT": "0: Units",
+        "DECIMALS": "1: One"
+      }
+    },
+    {
+      "period": "1994-09",
+      "value": 9.74196714,
+      "valueText": "9.74196714",
+      "status": "",
+      "comment": "",
+      "attributes": {
+        "UNIT_MEASURE": "PCT: Percent",
+        "UNIT_MULT": "0: Units",
+        "DECIMALS": "1: One"
+      }
+    },
+    {
+      "period": "1994-10",
+      "value": 9.67737242,
+      "valueText": "9.67737242",
+      "status": "",
+      "comment": "",
+      "attributes": {
+        "UNIT_MEASURE": "PCT: Percent",
+        "UNIT_MULT": "0: Units",
+        "DECIMALS": "1: One"
+      }
+    },
+    {
+      "period": "1994-11",
+      "value": 9.55421492,
+      "valueText": "9.55421492",
+      "status": "",
+      "comment": "",
+      "attributes": {
+        "UNIT_MEASURE": "PCT: Percent",
+        "UNIT_MULT": "0: Units",
+        "DECIMALS": "1: One"
+      }
+    },
+    {
+      "period": "1994-12",
+      "value": 9.48719146,
+      "valueText": "9.48719146",
+      "status": "",
+      "comment": "",
+      "attributes": {
+        "UNIT_MEASURE": "PCT: Percent",
+        "UNIT_MULT": "0: Units",
+        "DECIMALS": "1: One"
+      }
+    },
+    {
+      "period": "1995-01",
+      "value": 9.39225233,
+      "valueText": "9.39225233",
+      "status": "",
+      "comment": "",
+      "attributes": {
+        "UNIT_MEASURE": "PCT: Percent",
+        "UNIT_MULT": "0: Units",
+        "DECIMALS": "1: One"
+      }
+    },
+    {
+      "period": "1995-02",
+      "value": 9.23190662,
+      "valueText": "9.23190662",
+      "status": "",
+      "comment": "",
+      "attributes": {
+        "UNIT_MEASURE": "PCT: Percent",
+        "UNIT_MULT": "0: Units",
+        "DECIMALS": "1: One"
+      }
+    },
+    {
+      "period": "1995-03",
+      "value": 9.09380104,
+      "valueText": "9.09380104",
+      "status": "",
+      "comment": "",
+      "attributes": {
+        "UNIT_MEASURE": "PCT: Percent",
+        "UNIT_MULT": "0: Units",
+        "DECIMALS": "1: One"
+      }
+    },
+    {
+      "period": "1995-04",
+      "value": 8.80173313,
+      "valueText": "8.80173313",
+      "status": "",
+      "comment": "",
+      "attributes": {
+        "UNIT_MEASURE": "PCT: Percent",
+        "UNIT_MULT": "0: Units",
+        "DECIMALS": "1: One"
+      }
+    },
+    {
+      "period": "1995-05",
+      "value": 9.01892693,
+      "valueText": "9.01892693",
+      "status": "",
+      "comment": "",
+      "attributes": {
+        "UNIT_MEASURE": "PCT: Percent",
+        "UNIT_MULT": "0: Units",
+        "DECIMALS": "1: One"
+      }
+    },
+    {
+      "period": "1995-06",
+      "value": 8.93692814,
+      "valueText": "8.93692814",
+      "status": "",
+      "comment": "",
+      "attributes": {
+        "UNIT_MEASURE": "PCT: Percent",
+        "UNIT_MULT": "0: Units",
+        "DECIMALS": "1: One"
+      }
+    },
+    {
+      "period": "1995-07",
+      "value": 8.9827188,
+      "valueText": "8.9827188",
+      "status": "",
+      "comment": "",
+      "attributes": {
+        "UNIT_MEASURE": "PCT: Percent",
+        "UNIT_MULT": "0: Units",
+        "DECIMALS": "1: One"
+      }
+    },
+    {
+      "period": "1995-08",
+      "value": 8.76316678,
+      "valueText": "8.76316678",
+      "status": "",
+      "comment": "",
+      "attributes": {
+        "UNIT_MEASURE": "PCT: Percent",
+        "UNIT_MULT": "0: Units",
+        "DECIMALS": "1: One"
+      }
+    },
+    {
+      "period": "1995-09",
+      "value": 8.79842691,
+      "valueText": "8.79842691",
+      "status": "",
+      "comment": "",
+      "attributes": {
+        "UNIT_MEASURE": "PCT: Percent",
+        "UNIT_MULT": "0: Units",
+        "DECIMALS": "1: One"
+      }
+    },
+    {
+      "period": "1995-10",
+      "value": 9.13373174,
+      "valueText": "9.13373174",
+      "status": "",
+      "comment": "",
+      "attributes": {
+        "UNIT_MEASURE": "PCT: Percent",
+        "UNIT_MULT": "0: Units",
+        "DECIMALS": "1: One"
+      }
+    },
+    {
+      "period": "1995-11",
+      "value": 8.98329737,
+      "valueText": "8.98329737",
+      "status": "",
+      "comment": "",
+      "attributes": {
+        "UNIT_MEASURE": "PCT: Percent",
+        "UNIT_MULT": "0: Units",
+        "DECIMALS": "1: One"
+      }
+    },
+    {
+      "period": "1995-12",
+      "value": 8.73230214,
+      "valueText": "8.73230214",
+      "status": "",
+      "comment": "",
+      "attributes": {
+        "UNIT_MEASURE": "PCT: Percent",
+        "UNIT_MULT": "0: Units",
+        "DECIMALS": "1: One"
+      }
+    },
+    {
+      "period": "1996-01",
+      "value": 8.86756476,
+      "valueText": "8.86756476",
+      "status": "",
+      "comment": "",
+      "attributes": {
+        "UNIT_MEASURE": "PCT: Percent",
+        "UNIT_MULT": "0: Units",
+        "DECIMALS": "1: One"
+      }
+    },
+    {
+      "period": "1996-02",
+      "value": 8.83859599,
+      "valueText": "8.83859599",
+      "status": "",
+      "comment": "",
+      "attributes": {
+        "UNIT_MEASURE": "PCT: Percent",
+        "UNIT_MULT": "0: Units",
+        "DECIMALS": "1: One"
+      }
+    },
+    {
+      "period": "1996-03",
+      "value": 8.86134611,
+      "valueText": "8.86134611",
+      "status": "",
+      "comment": "",
+      "attributes": {
+        "UNIT_MEASURE": "PCT: Percent",
+        "UNIT_MULT": "0: Units",
+        "DECIMALS": "1: One"
+      }
+    },
+    {
+      "period": "1996-04",
+      "value": 8.94603386,
+      "valueText": "8.94603386",
+      "status": "",
+      "comment": "",
+      "attributes": {
+        "UNIT_MEASURE": "PCT: Percent",
+        "UNIT_MULT": "0: Units",
+        "DECIMALS": "1: One"
+      }
+    },
+    {
+      "period": "1996-05",
+      "value": 8.72497987,
+      "valueText": "8.72497987",
+      "status": "",
+      "comment": "",
+      "attributes": {
+        "UNIT_MEASURE": "PCT: Percent",
+        "UNIT_MULT": "0: Units",
+        "DECIMALS": "1: One"
+      }
+    },
+    {
+      "period": "1996-06",
+      "value": 8.52098636,
+      "valueText": "8.52098636",
+      "status": "",
+      "comment": "",
+      "attributes": {
+        "UNIT_MEASURE": "PCT: Percent",
+        "UNIT_MULT": "0: Units",
+        "DECIMALS": "1: One"
+      }
+    },
+    {
+      "period": "1996-07",
+      "value": 8.85544793,
+      "valueText": "8.85544793",
+      "status": "",
+      "comment": "",
+      "attributes": {
+        "UNIT_MEASURE": "PCT: Percent",
+        "UNIT_MULT": "0: Units",
+        "DECIMALS": "1: One"
+      }
+    },
+    {
+      "period": "1996-08",
+      "value": 9.12352335,
+      "valueText": "9.12352335",
+      "status": "",
+      "comment": "",
+      "attributes": {
+        "UNIT_MEASURE": "PCT: Percent",
+        "UNIT_MULT": "0: Units",
+        "DECIMALS": "1: One"
+      }
+    },
+    {
+      "period": "1996-09",
+      "value": 9.00918875,
+      "valueText": "9.00918875",
+      "status": "",
+      "comment": "",
+      "attributes": {
+        "UNIT_MEASURE": "PCT: Percent",
+        "UNIT_MULT": "0: Units",
+        "DECIMALS": "1: One"
+      }
+    },
+    {
+      "period": "1996-10",
+      "value": 9.08715948,
+      "valueText": "9.08715948",
+      "status": "",
+      "comment": "",
+      "attributes": {
+        "UNIT_MEASURE": "PCT: Percent",
+        "UNIT_MULT": "0: Units",
+        "DECIMALS": "1: One"
+      }
+    },
+    {
+      "period": "1996-11",
+      "value": 8.86332466,
+      "valueText": "8.86332466",
+      "status": "",
+      "comment": "",
+      "attributes": {
+        "UNIT_MEASURE": "PCT: Percent",
+        "UNIT_MULT": "0: Units",
+        "DECIMALS": "1: One"
+      }
+    },
+    {
+      "period": "1996-12",
+      "value": 8.87485885,
+      "valueText": "8.87485885",
+      "status": "",
+      "comment": "",
+      "attributes": {
+        "UNIT_MEASURE": "PCT: Percent",
+        "UNIT_MULT": "0: Units",
+        "DECIMALS": "1: One"
+      }
+    },
+    {
+      "period": "1997-01",
+      "value": 8.97679717,
+      "valueText": "8.97679717",
+      "status": "",
+      "comment": "",
+      "attributes": {
+        "UNIT_MEASURE": "PCT: Percent",
+        "UNIT_MULT": "0: Units",
+        "DECIMALS": "1: One"
+      }
+    },
+    {
+      "period": "1997-02",
+      "value": 9.17643819,
+      "valueText": "9.17643819",
+      "status": "",
+      "comment": "",
+      "attributes": {
+        "UNIT_MEASURE": "PCT: Percent",
+        "UNIT_MULT": "0: Units",
+        "DECIMALS": "1: One"
+      }
+    },
+    {
+      "period": "1997-03",
+      "value": 9.06606174,
+      "valueText": "9.06606174",
+      "status": "",
+      "comment": "",
+      "attributes": {
+        "UNIT_MEASURE": "PCT: Percent",
+        "UNIT_MULT": "0: Units",
+        "DECIMALS": "1: One"
+      }
+    },
+    {
+      "period": "1997-04",
+      "value": 9.02604839,
+      "valueText": "9.02604839",
+      "status": "",
+      "comment": "",
+      "attributes": {
+        "UNIT_MEASURE": "PCT: Percent",
+        "UNIT_MULT": "0: Units",
+        "DECIMALS": "1: One"
+      }
+    },
+    {
+      "period": "1997-05",
+      "value": 8.94852403,
+      "valueText": "8.94852403",
+      "status": "",
+      "comment": "",
+      "attributes": {
+        "UNIT_MEASURE": "PCT: Percent",
+        "UNIT_MULT": "0: Units",
+        "DECIMALS": "1: One"
+      }
+    },
+    {
+      "period": "1997-06",
+      "value": 8.81122207,
+      "valueText": "8.81122207",
+      "status": "",
+      "comment": "",
+      "attributes": {
+        "UNIT_MEASURE": "PCT: Percent",
+        "UNIT_MULT": "0: Units",
+        "DECIMALS": "1: One"
+      }
+    },
+    {
+      "period": "1997-07",
+      "value": 9.10928805,
+      "valueText": "9.10928805",
+      "status": "",
+      "comment": "",
+      "attributes": {
+        "UNIT_MEASURE": "PCT: Percent",
+        "UNIT_MULT": "0: Units",
+        "DECIMALS": "1: One"
+      }
+    },
+    {
+      "period": "1997-08",
+      "value": 8.95422897,
+      "valueText": "8.95422897",
+      "status": "",
+      "comment": "",
+      "attributes": {
+        "UNIT_MEASURE": "PCT: Percent",
+        "UNIT_MULT": "0: Units",
+        "DECIMALS": "1: One"
+      }
+    },
+    {
+      "period": "1997-09",
+      "value": 8.61201618,
+      "valueText": "8.61201618",
+      "status": "",
+      "comment": "",
+      "attributes": {
+        "UNIT_MEASURE": "PCT: Percent",
+        "UNIT_MULT": "0: Units",
+        "DECIMALS": "1: One"
+      }
+    },
+    {
+      "period": "1997-10",
+      "value": 8.6075941,
+      "valueText": "8.6075941",
+      "status": "",
+      "comment": "",
+      "attributes": {
+        "UNIT_MEASURE": "PCT: Percent",
+        "UNIT_MULT": "0: Units",
+        "DECIMALS": "1: One"
+      }
+    },
+    {
+      "period": "1997-11",
+      "value": 8.51129598,
+      "valueText": "8.51129598",
+      "status": "",
+      "comment": "",
+      "attributes": {
+        "UNIT_MEASURE": "PCT: Percent",
+        "UNIT_MULT": "0: Units",
+        "DECIMALS": "1: One"
+      }
+    },
+    {
+      "period": "1997-12",
+      "value": 8.44239498,
+      "valueText": "8.44239498",
+      "status": "",
+      "comment": "",
+      "attributes": {
+        "UNIT_MEASURE": "PCT: Percent",
+        "UNIT_MULT": "0: Units",
+        "DECIMALS": "1: One"
+      }
+    },
+    {
+      "period": "1998-01",
+      "value": 8.43645341,
+      "valueText": "8.43645341",
+      "status": "",
+      "comment": "",
+      "attributes": {
+        "UNIT_MEASURE": "PCT: Percent",
+        "UNIT_MULT": "0: Units",
+        "DECIMALS": "1: One"
+      }
+    },
+    {
+      "period": "1998-02",
+      "value": 8.3417355,
+      "valueText": "8.3417355",
+      "status": "",
+      "comment": "",
+      "attributes": {
+        "UNIT_MEASURE": "PCT: Percent",
+        "UNIT_MULT": "0: Units",
+        "DECIMALS": "1: One"
+      }
+    },
+    {
+      "period": "1998-03",
+      "value": 8.57332909,
+      "valueText": "8.57332909",
+      "status": "",
+      "comment": "",
+      "attributes": {
+        "UNIT_MEASURE": "PCT: Percent",
+        "UNIT_MULT": "0: Units",
+        "DECIMALS": "1: One"
+      }
+    },
+    {
+      "period": "1998-04",
+      "value": 8.12033967,
+      "valueText": "8.12033967",
+      "status": "",
+      "comment": "",
+      "attributes": {
+        "UNIT_MEASURE": "PCT: Percent",
+        "UNIT_MULT": "0: Units",
+        "DECIMALS": "1: One"
+      }
+    },
+    {
+      "period": "1998-05",
+      "value": 8.50899156,
+      "valueText": "8.50899156",
+      "status": "",
+      "comment": "",
+      "attributes": {
+        "UNIT_MEASURE": "PCT: Percent",
+        "UNIT_MULT": "0: Units",
+        "DECIMALS": "1: One"
+      }
+    },
+    {
+      "period": "1998-06",
+      "value": 8.47634158,
+      "valueText": "8.47634158",
+      "status": "",
+      "comment": "",
+      "attributes": {
+        "UNIT_MEASURE": "PCT: Percent",
+        "UNIT_MULT": "0: Units",
+        "DECIMALS": "1: One"
+      }
+    },
+    {
+      "period": "1998-07",
+      "value": 8.69408912,
+      "valueText": "8.69408912",
+      "status": "",
+      "comment": "",
+      "attributes": {
+        "UNIT_MEASURE": "PCT: Percent",
+        "UNIT_MULT": "0: Units",
+        "DECIMALS": "1: One"
+      }
+    },
+    {
+      "period": "1998-08",
+      "value": 8.31082972,
+      "valueText": "8.31082972",
+      "status": "",
+      "comment": "",
+      "attributes": {
+        "UNIT_MEASURE": "PCT: Percent",
+        "UNIT_MULT": "0: Units",
+        "DECIMALS": "1: One"
+      }
+    },
+    {
+      "period": "1998-09",
+      "value": 8.23631945,
+      "valueText": "8.23631945",
+      "status": "",
+      "comment": "",
+      "attributes": {
+        "UNIT_MEASURE": "PCT: Percent",
+        "UNIT_MULT": "0: Units",
+        "DECIMALS": "1: One"
+      }
+    },
+    {
+      "period": "1998-10",
+      "value": 7.78066871,
+      "valueText": "7.78066871",
+      "status": "",
+      "comment": "",
+      "attributes": {
+        "UNIT_MEASURE": "PCT: Percent",
+        "UNIT_MULT": "0: Units",
+        "DECIMALS": "1: One"
+      }
+    },
+    {
+      "period": "1998-11",
+      "value": 8.02854441,
+      "valueText": "8.02854441",
+      "status": "",
+      "comment": "",
+      "attributes": {
+        "UNIT_MEASURE": "PCT: Percent",
+        "UNIT_MULT": "0: Units",
+        "DECIMALS": "1: One"
+      }
+    },
+    {
+      "period": "1998-12",
+      "value": 7.69602888,
+      "valueText": "7.69602888",
+      "status": "",
+      "comment": "",
+      "attributes": {
+        "UNIT_MEASURE": "PCT: Percent",
+        "UNIT_MULT": "0: Units",
+        "DECIMALS": "1: One"
+      }
+    },
+    {
+      "period": "1999-01",
+      "value": 7.62201269,
+      "valueText": "7.62201269",
+      "status": "",
+      "comment": "",
+      "attributes": {
+        "UNIT_MEASURE": "PCT: Percent",
+        "UNIT_MULT": "0: Units",
+        "DECIMALS": "1: One"
+      }
+    },
+    {
+      "period": "1999-02",
+      "value": 7.45803914,
+      "valueText": "7.45803914",
+      "status": "",
+      "comment": "",
+      "attributes": {
+        "UNIT_MEASURE": "PCT: Percent",
+        "UNIT_MULT": "0: Units",
+        "DECIMALS": "1: One"
+      }
+    },
+    {
+      "period": "1999-03",
+      "value": 7.26982946,
+      "valueText": "7.26982946",
+      "status": "",
+      "comment": "",
+      "attributes": {
+        "UNIT_MEASURE": "PCT: Percent",
+        "UNIT_MULT": "0: Units",
+        "DECIMALS": "1: One"
+      }
+    },
+    {
+      "period": "1999-04",
+      "value": 7.32878702,
+      "valueText": "7.32878702",
+      "status": "",
+      "comment": "",
+      "attributes": {
+        "UNIT_MEASURE": "PCT: Percent",
+        "UNIT_MULT": "0: Units",
+        "DECIMALS": "1: One"
+      }
+    },
+    {
+      "period": "1999-05",
+      "value": 7.24555666,
+      "valueText": "7.24555666",
+      "status": "",
+      "comment": "",
+      "attributes": {
+        "UNIT_MEASURE": "PCT: Percent",
+        "UNIT_MULT": "0: Units",
+        "DECIMALS": "1: One"
+      }
+    },
+    {
+      "period": "1999-06",
+      "value": 7.07933124,
+      "valueText": "7.07933124",
+      "status": "",
+      "comment": "",
+      "attributes": {
+        "UNIT_MEASURE": "PCT: Percent",
+        "UNIT_MULT": "0: Units",
+        "DECIMALS": "1: One"
+      }
+    },
+    {
+      "period": "1999-07",
+      "value": 6.90207354,
+      "valueText": "6.90207354",
+      "status": "",
+      "comment": "",
+      "attributes": {
+        "UNIT_MEASURE": "PCT: Percent",
+        "UNIT_MULT": "0: Units",
+        "DECIMALS": "1: One"
+      }
+    },
+    {
+      "period": "1999-08",
+      "value": 7.00480302,
+      "valueText": "7.00480302",
+      "status": "",
+      "comment": "",
+      "attributes": {
+        "UNIT_MEASURE": "PCT: Percent",
+        "UNIT_MULT": "0: Units",
+        "DECIMALS": "1: One"
+      }
+    },
+    {
+      "period": "1999-09",
+      "value": 7.23141064,
+      "valueText": "7.23141064",
+      "status": "",
+      "comment": "",
+      "attributes": {
+        "UNIT_MEASURE": "PCT: Percent",
+        "UNIT_MULT": "0: Units",
+        "DECIMALS": "1: One"
+      }
+    },
+    {
+      "period": "1999-10",
+      "value": 7.05118558,
+      "valueText": "7.05118558",
+      "status": "",
+      "comment": "",
+      "attributes": {
+        "UNIT_MEASURE": "PCT: Percent",
+        "UNIT_MULT": "0: Units",
+        "DECIMALS": "1: One"
+      }
+    },
+    {
+      "period": "1999-11",
+      "value": 6.7526942,
+      "valueText": "6.7526942",
+      "status": "",
+      "comment": "",
+      "attributes": {
+        "UNIT_MEASURE": "PCT: Percent",
+        "UNIT_MULT": "0: Units",
+        "DECIMALS": "1: One"
+      }
+    },
+    {
+      "period": "1999-12",
+      "value": 6.98739395,
+      "valueText": "6.98739395",
+      "status": "",
+      "comment": "",
+      "attributes": {
+        "UNIT_MEASURE": "PCT: Percent",
+        "UNIT_MULT": "0: Units",
+        "DECIMALS": "1: One"
+      }
+    },
+    {
+      "period": "2000-01",
+      "value": 6.82971694,
+      "valueText": "6.82971694",
+      "status": "",
+      "comment": "",
+      "attributes": {
+        "UNIT_MEASURE": "PCT: Percent",
+        "UNIT_MULT": "0: Units",
+        "DECIMALS": "1: One"
+      }
+    },
+    {
+      "period": "2000-02",
+      "value": 6.63588903,
+      "valueText": "6.63588903",
+      "status": "",
+      "comment": "",
+      "attributes": {
+        "UNIT_MEASURE": "PCT: Percent",
+        "UNIT_MULT": "0: Units",
+        "DECIMALS": "1: One"
+      }
+    },
+    {
+      "period": "2000-03",
+      "value": 6.79603498,
+      "valueText": "6.79603498",
+      "status": "",
+      "comment": "",
+      "attributes": {
+        "UNIT_MEASURE": "PCT: Percent",
+        "UNIT_MULT": "0: Units",
+        "DECIMALS": "1: One"
+      }
+    },
+    {
+      "period": "2000-04",
+      "value": 6.52582793,
+      "valueText": "6.52582793",
+      "status": "",
+      "comment": "",
+      "attributes": {
+        "UNIT_MEASURE": "PCT: Percent",
+        "UNIT_MULT": "0: Units",
+        "DECIMALS": "1: One"
+      }
+    },
+    {
+      "period": "2000-05",
+      "value": 6.71528966,
+      "valueText": "6.71528966",
+      "status": "",
+      "comment": "",
+      "attributes": {
+        "UNIT_MEASURE": "PCT: Percent",
+        "UNIT_MULT": "0: Units",
+        "DECIMALS": "1: One"
+      }
+    },
+    {
+      "period": "2000-06",
+      "value": 6.17905908,
+      "valueText": "6.17905908",
+      "status": "",
+      "comment": "",
+      "attributes": {
+        "UNIT_MEASURE": "PCT: Percent",
+        "UNIT_MULT": "0: Units",
+        "DECIMALS": "1: One"
+      }
+    },
+    {
+      "period": "2000-07",
+      "value": 6.12564752,
+      "valueText": "6.12564752",
+      "status": "",
+      "comment": "",
+      "attributes": {
+        "UNIT_MEASURE": "PCT: Percent",
+        "UNIT_MULT": "0: Units",
+        "DECIMALS": "1: One"
+      }
+    },
+    {
+      "period": "2000-08",
+      "value": 6.28667481,
+      "valueText": "6.28667481",
+      "status": "",
+      "comment": "",
+      "attributes": {
+        "UNIT_MEASURE": "PCT: Percent",
+        "UNIT_MULT": "0: Units",
+        "DECIMALS": "1: One"
+      }
+    },
+    {
+      "period": "2000-09",
+      "value": 6.15495904,
+      "valueText": "6.15495904",
+      "status": "",
+      "comment": "",
+      "attributes": {
+        "UNIT_MEASURE": "PCT: Percent",
+        "UNIT_MULT": "0: Units",
+        "DECIMALS": "1: One"
+      }
+    },
+    {
+      "period": "2000-10",
+      "value": 6.24934938,
+      "valueText": "6.24934938",
+      "status": "",
+      "comment": "",
+      "attributes": {
+        "UNIT_MEASURE": "PCT: Percent",
+        "UNIT_MULT": "0: Units",
+        "DECIMALS": "1: One"
+      }
+    },
+    {
+      "period": "2000-11",
+      "value": 6.48685887,
+      "valueText": "6.48685887",
+      "status": "",
+      "comment": "",
+      "attributes": {
+        "UNIT_MEASURE": "PCT: Percent",
+        "UNIT_MULT": "0: Units",
+        "DECIMALS": "1: One"
+      }
+    },
+    {
+      "period": "2000-12",
+      "value": 6.51342284,
+      "valueText": "6.51342284",
+      "status": "",
+      "comment": "",
+      "attributes": {
+        "UNIT_MEASURE": "PCT: Percent",
+        "UNIT_MULT": "0: Units",
+        "DECIMALS": "1: One"
+      }
+    },
+    {
+      "period": "2001-01",
+      "value": 6.34704189,
+      "valueText": "6.34704189",
+      "status": "",
+      "comment": "",
+      "attributes": {
+        "UNIT_MEASURE": "PCT: Percent",
+        "UNIT_MULT": "0: Units",
+        "DECIMALS": "1: One"
+      }
+    },
+    {
+      "period": "2001-02",
+      "value": 6.67928635,
+      "valueText": "6.67928635",
+      "status": "",
+      "comment": "",
+      "attributes": {
+        "UNIT_MEASURE": "PCT: Percent",
+        "UNIT_MULT": "0: Units",
+        "DECIMALS": "1: One"
+      }
+    },
+    {
+      "period": "2001-03",
+      "value": 6.52697918,
+      "valueText": "6.52697918",
+      "status": "",
+      "comment": "",
+      "attributes": {
+        "UNIT_MEASURE": "PCT: Percent",
+        "UNIT_MULT": "0: Units",
+        "DECIMALS": "1: One"
+      }
+    },
+    {
+      "period": "2001-04",
+      "value": 6.85989749,
+      "valueText": "6.85989749",
+      "status": "",
+      "comment": "",
+      "attributes": {
+        "UNIT_MEASURE": "PCT: Percent",
+        "UNIT_MULT": "0: Units",
+        "DECIMALS": "1: One"
+      }
+    },
+    {
+      "period": "2001-05",
+      "value": 7.00990036,
+      "valueText": "7.00990036",
+      "status": "",
+      "comment": "",
+      "attributes": {
+        "UNIT_MEASURE": "PCT: Percent",
+        "UNIT_MULT": "0: Units",
+        "DECIMALS": "1: One"
+      }
+    },
+    {
+      "period": "2001-06",
+      "value": 7.09848519,
+      "valueText": "7.09848519",
+      "status": "",
+      "comment": "",
+      "attributes": {
+        "UNIT_MEASURE": "PCT: Percent",
+        "UNIT_MULT": "0: Units",
+        "DECIMALS": "1: One"
+      }
+    },
+    {
+      "period": "2001-07",
+      "value": 7.17110721,
+      "valueText": "7.17110721",
+      "status": "",
+      "comment": "",
+      "attributes": {
+        "UNIT_MEASURE": "PCT: Percent",
+        "UNIT_MULT": "0: Units",
+        "DECIMALS": "1: One"
+      }
+    },
+    {
+      "period": "2001-08",
+      "value": 7.2517977,
+      "valueText": "7.2517977",
+      "status": "",
+      "comment": "",
+      "attributes": {
+        "UNIT_MEASURE": "PCT: Percent",
+        "UNIT_MULT": "0: Units",
+        "DECIMALS": "1: One"
+      }
+    },
+    {
+      "period": "2001-09",
+      "value": 7.19487797,
+      "valueText": "7.19487797",
+      "status": "",
+      "comment": "",
+      "attributes": {
+        "UNIT_MEASURE": "PCT: Percent",
+        "UNIT_MULT": "0: Units",
+        "DECIMALS": "1: One"
+      }
+    },
+    {
+      "period": "2001-10",
+      "value": 7.53517518,
+      "valueText": "7.53517518",
+      "status": "",
+      "comment": "",
+      "attributes": {
+        "UNIT_MEASURE": "PCT: Percent",
+        "UNIT_MULT": "0: Units",
+        "DECIMALS": "1: One"
+      }
+    },
+    {
+      "period": "2001-11",
+      "value": 7.21137135,
+      "valueText": "7.21137135",
+      "status": "",
+      "comment": "",
+      "attributes": {
+        "UNIT_MEASURE": "PCT: Percent",
+        "UNIT_MULT": "0: Units",
+        "DECIMALS": "1: One"
+      }
+    },
+    {
+      "period": "2001-12",
+      "value": 7.10523904,
+      "valueText": "7.10523904",
+      "status": "",
+      "comment": "",
+      "attributes": {
+        "UNIT_MEASURE": "PCT: Percent",
+        "UNIT_MULT": "0: Units",
+        "DECIMALS": "1: One"
+      }
+    },
+    {
+      "period": "2002-01",
+      "value": 7.18506953,
+      "valueText": "7.18506953",
+      "status": "",
+      "comment": "",
+      "attributes": {
+        "UNIT_MEASURE": "PCT: Percent",
+        "UNIT_MULT": "0: Units",
+        "DECIMALS": "1: One"
+      }
+    },
+    {
+      "period": "2002-02",
+      "value": 6.91041771,
+      "valueText": "6.91041771",
+      "status": "",
+      "comment": "",
+      "attributes": {
+        "UNIT_MEASURE": "PCT: Percent",
+        "UNIT_MULT": "0: Units",
+        "DECIMALS": "1: One"
+      }
+    },
+    {
+      "period": "2002-03",
+      "value": 6.7182511,
+      "valueText": "6.7182511",
+      "status": "",
+      "comment": "",
+      "attributes": {
+        "UNIT_MEASURE": "PCT: Percent",
+        "UNIT_MULT": "0: Units",
+        "DECIMALS": "1: One"
+      }
+    },
+    {
+      "period": "2002-04",
+      "value": 6.64988368,
+      "valueText": "6.64988368",
+      "status": "",
+      "comment": "",
+      "attributes": {
+        "UNIT_MEASURE": "PCT: Percent",
+        "UNIT_MULT": "0: Units",
+        "DECIMALS": "1: One"
+      }
+    },
+    {
+      "period": "2002-05",
+      "value": 6.51685515,
+      "valueText": "6.51685515",
+      "status": "",
+      "comment": "",
+      "attributes": {
+        "UNIT_MEASURE": "PCT: Percent",
+        "UNIT_MULT": "0: Units",
+        "DECIMALS": "1: One"
+      }
+    },
+    {
+      "period": "2002-06",
+      "value": 6.85068695,
+      "valueText": "6.85068695",
+      "status": "",
+      "comment": "",
+      "attributes": {
+        "UNIT_MEASURE": "PCT: Percent",
+        "UNIT_MULT": "0: Units",
+        "DECIMALS": "1: One"
+      }
+    },
+    {
+      "period": "2002-07",
+      "value": 6.40900408,
+      "valueText": "6.40900408",
+      "status": "",
+      "comment": "",
+      "attributes": {
+        "UNIT_MEASURE": "PCT: Percent",
+        "UNIT_MULT": "0: Units",
+        "DECIMALS": "1: One"
+      }
+    },
+    {
+      "period": "2002-08",
+      "value": 6.48266814,
+      "valueText": "6.48266814",
+      "status": "",
+      "comment": "",
+      "attributes": {
+        "UNIT_MEASURE": "PCT: Percent",
+        "UNIT_MULT": "0: Units",
+        "DECIMALS": "1: One"
+      }
+    },
+    {
+      "period": "2002-09",
+      "value": 6.42956403,
+      "valueText": "6.42956403",
+      "status": "",
+      "comment": "",
+      "attributes": {
+        "UNIT_MEASURE": "PCT: Percent",
+        "UNIT_MULT": "0: Units",
+        "DECIMALS": "1: One"
+      }
+    },
+    {
+      "period": "2002-10",
+      "value": 6.23389791,
+      "valueText": "6.23389791",
+      "status": "",
+      "comment": "",
+      "attributes": {
+        "UNIT_MEASURE": "PCT: Percent",
+        "UNIT_MULT": "0: Units",
+        "DECIMALS": "1: One"
+      }
+    },
+    {
+      "period": "2002-11",
+      "value": 6.3501492,
+      "valueText": "6.3501492",
+      "status": "",
+      "comment": "",
+      "attributes": {
+        "UNIT_MEASURE": "PCT: Percent",
+        "UNIT_MULT": "0: Units",
+        "DECIMALS": "1: One"
+      }
+    },
+    {
+      "period": "2002-12",
+      "value": 6.33879194,
+      "valueText": "6.33879194",
+      "status": "",
+      "comment": "",
+      "attributes": {
+        "UNIT_MEASURE": "PCT: Percent",
+        "UNIT_MULT": "0: Units",
+        "DECIMALS": "1: One"
+      }
+    },
+    {
+      "period": "2003-01",
+      "value": 6.33777115,
+      "valueText": "6.33777115",
+      "status": "",
+      "comment": "",
+      "attributes": {
+        "UNIT_MEASURE": "PCT: Percent",
+        "UNIT_MULT": "0: Units",
+        "DECIMALS": "1: One"
+      }
+    },
+    {
+      "period": "2003-02",
+      "value": 6.20686027,
+      "valueText": "6.20686027",
+      "status": "",
+      "comment": "",
+      "attributes": {
+        "UNIT_MEASURE": "PCT: Percent",
+        "UNIT_MULT": "0: Units",
+        "DECIMALS": "1: One"
+      }
+    },
+    {
+      "period": "2003-03",
+      "value": 6.5099467,
+      "valueText": "6.5099467",
+      "status": "",
+      "comment": "",
+      "attributes": {
+        "UNIT_MEASURE": "PCT: Percent",
+        "UNIT_MULT": "0: Units",
+        "DECIMALS": "1: One"
+      }
+    },
+    {
+      "period": "2003-04",
+      "value": 6.28085828,
+      "valueText": "6.28085828",
+      "status": "",
+      "comment": "",
+      "attributes": {
+        "UNIT_MEASURE": "PCT: Percent",
+        "UNIT_MULT": "0: Units",
+        "DECIMALS": "1: One"
+      }
+    },
+    {
+      "period": "2003-05",
+      "value": 6.34809092,
+      "valueText": "6.34809092",
+      "status": "",
+      "comment": "",
+      "attributes": {
+        "UNIT_MEASURE": "PCT: Percent",
+        "UNIT_MULT": "0: Units",
+        "DECIMALS": "1: One"
+      }
+    },
+    {
+      "period": "2003-06",
+      "value": 6.37994576,
+      "valueText": "6.37994576",
+      "status": "",
+      "comment": "",
+      "attributes": {
+        "UNIT_MEASURE": "PCT: Percent",
+        "UNIT_MULT": "0: Units",
+        "DECIMALS": "1: One"
+      }
+    },
+    {
+      "period": "2003-07",
+      "value": 6.35646643,
+      "valueText": "6.35646643",
+      "status": "",
+      "comment": "",
+      "attributes": {
+        "UNIT_MEASURE": "PCT: Percent",
+        "UNIT_MULT": "0: Units",
+        "DECIMALS": "1: One"
+      }
+    },
+    {
+      "period": "2003-08",
+      "value": 6.04754056,
+      "valueText": "6.04754056",
+      "status": "",
+      "comment": "",
+      "attributes": {
+        "UNIT_MEASURE": "PCT: Percent",
+        "UNIT_MULT": "0: Units",
+        "DECIMALS": "1: One"
+      }
+    },
+    {
+      "period": "2003-09",
+      "value": 6.07120081,
+      "valueText": "6.07120081",
+      "status": "",
+      "comment": "",
+      "attributes": {
+        "UNIT_MEASURE": "PCT: Percent",
+        "UNIT_MULT": "0: Units",
+        "DECIMALS": "1: One"
+      }
+    },
+    {
+      "period": "2003-10",
+      "value": 5.97783761,
+      "valueText": "5.97783761",
+      "status": "",
+      "comment": "",
+      "attributes": {
+        "UNIT_MEASURE": "PCT: Percent",
+        "UNIT_MULT": "0: Units",
+        "DECIMALS": "1: One"
+      }
+    },
+    {
+      "period": "2003-11",
+      "value": 5.76581709,
+      "valueText": "5.76581709",
+      "status": "",
+      "comment": "",
+      "attributes": {
+        "UNIT_MEASURE": "PCT: Percent",
+        "UNIT_MULT": "0: Units",
+        "DECIMALS": "1: One"
+      }
+    },
+    {
+      "period": "2003-12",
+      "value": 5.76283932,
+      "valueText": "5.76283932",
+      "status": "",
+      "comment": "",
+      "attributes": {
+        "UNIT_MEASURE": "PCT: Percent",
+        "UNIT_MULT": "0: Units",
+        "DECIMALS": "1: One"
+      }
+    },
+    {
+      "period": "2004-01",
+      "value": 5.55165948,
+      "valueText": "5.55165948",
+      "status": "",
+      "comment": "",
+      "attributes": {
+        "UNIT_MEASURE": "PCT: Percent",
+        "UNIT_MULT": "0: Units",
+        "DECIMALS": "1: One"
+      }
+    },
+    {
+      "period": "2004-02",
+      "value": 5.68974079,
+      "valueText": "5.68974079",
+      "status": "",
+      "comment": "",
+      "attributes": {
+        "UNIT_MEASURE": "PCT: Percent",
+        "UNIT_MULT": "0: Units",
+        "DECIMALS": "1: One"
+      }
+    },
+    {
+      "period": "2004-03",
+      "value": 5.53910119,
+      "valueText": "5.53910119",
+      "status": "",
+      "comment": "",
+      "attributes": {
+        "UNIT_MEASURE": "PCT: Percent",
+        "UNIT_MULT": "0: Units",
+        "DECIMALS": "1: One"
+      }
+    },
+    {
+      "period": "2004-04",
+      "value": 5.61114908,
+      "valueText": "5.61114908",
+      "status": "",
+      "comment": "",
+      "attributes": {
+        "UNIT_MEASURE": "PCT: Percent",
+        "UNIT_MULT": "0: Units",
+        "DECIMALS": "1: One"
+      }
+    },
+    {
+      "period": "2004-05",
+      "value": 5.47995196,
+      "valueText": "5.47995196",
+      "status": "",
+      "comment": "",
+      "attributes": {
+        "UNIT_MEASURE": "PCT: Percent",
+        "UNIT_MULT": "0: Units",
+        "DECIMALS": "1: One"
+      }
+    },
+    {
+      "period": "2004-06",
+      "value": 5.49556306,
+      "valueText": "5.49556306",
+      "status": "",
+      "comment": "",
+      "attributes": {
+        "UNIT_MEASURE": "PCT: Percent",
+        "UNIT_MULT": "0: Units",
+        "DECIMALS": "1: One"
+      }
+    },
+    {
+      "period": "2004-07",
+      "value": 5.70880162,
+      "valueText": "5.70880162",
+      "status": "",
+      "comment": "",
+      "attributes": {
+        "UNIT_MEASURE": "PCT: Percent",
+        "UNIT_MULT": "0: Units",
+        "DECIMALS": "1: One"
+      }
+    },
+    {
+      "period": "2004-08",
+      "value": 5.40677245,
+      "valueText": "5.40677245",
+      "status": "",
+      "comment": "",
+      "attributes": {
+        "UNIT_MEASURE": "PCT: Percent",
+        "UNIT_MULT": "0: Units",
+        "DECIMALS": "1: One"
+      }
+    },
+    {
+      "period": "2004-09",
+      "value": 5.36023259,
+      "valueText": "5.36023259",
+      "status": "",
+      "comment": "",
+      "attributes": {
+        "UNIT_MEASURE": "PCT: Percent",
+        "UNIT_MULT": "0: Units",
+        "DECIMALS": "1: One"
+      }
+    },
+    {
+      "period": "2004-10",
+      "value": 5.06530014,
+      "valueText": "5.06530014",
+      "status": "",
+      "comment": "",
+      "attributes": {
+        "UNIT_MEASURE": "PCT: Percent",
+        "UNIT_MULT": "0: Units",
+        "DECIMALS": "1: One"
+      }
+    },
+    {
+      "period": "2004-11",
+      "value": 5.12240236,
+      "valueText": "5.12240236",
+      "status": "",
+      "comment": "",
+      "attributes": {
+        "UNIT_MEASURE": "PCT: Percent",
+        "UNIT_MULT": "0: Units",
+        "DECIMALS": "1: One"
+      }
+    },
+    {
+      "period": "2004-12",
+      "value": 5.09134256,
+      "valueText": "5.09134256",
+      "status": "",
+      "comment": "",
+      "attributes": {
+        "UNIT_MEASURE": "PCT: Percent",
+        "UNIT_MULT": "0: Units",
+        "DECIMALS": "1: One"
+      }
+    },
+    {
+      "period": "2005-01",
+      "value": 5.13740049,
+      "valueText": "5.13740049",
+      "status": "",
+      "comment": "",
+      "attributes": {
+        "UNIT_MEASURE": "PCT: Percent",
+        "UNIT_MULT": "0: Units",
+        "DECIMALS": "1: One"
+      }
+    },
+    {
+      "period": "2005-02",
+      "value": 5.07855292,
+      "valueText": "5.07855292",
+      "status": "",
+      "comment": "",
+      "attributes": {
+        "UNIT_MEASURE": "PCT: Percent",
+        "UNIT_MULT": "0: Units",
+        "DECIMALS": "1: One"
+      }
+    },
+    {
+      "period": "2005-03",
+      "value": 5.1001651,
+      "valueText": "5.1001651",
+      "status": "",
+      "comment": "",
+      "attributes": {
+        "UNIT_MEASURE": "PCT: Percent",
+        "UNIT_MULT": "0: Units",
+        "DECIMALS": "1: One"
+      }
+    },
+    {
+      "period": "2005-04",
+      "value": 5.16527112,
+      "valueText": "5.16527112",
+      "status": "",
+      "comment": "",
+      "attributes": {
+        "UNIT_MEASURE": "PCT: Percent",
+        "UNIT_MULT": "0: Units",
+        "DECIMALS": "1: One"
+      }
+    },
+    {
+      "period": "2005-05",
+      "value": 5.01218322,
+      "valueText": "5.01218322",
+      "status": "",
+      "comment": "",
+      "attributes": {
+        "UNIT_MEASURE": "PCT: Percent",
+        "UNIT_MULT": "0: Units",
+        "DECIMALS": "1: One"
+      }
+    },
+    {
+      "period": "2005-06",
+      "value": 4.89682635,
+      "valueText": "4.89682635",
+      "status": "",
+      "comment": "",
+      "attributes": {
+        "UNIT_MEASURE": "PCT: Percent",
+        "UNIT_MULT": "0: Units",
+        "DECIMALS": "1: One"
+      }
+    },
+    {
+      "period": "2005-07",
+      "value": 4.87082121,
+      "valueText": "4.87082121",
+      "status": "",
+      "comment": "",
+      "attributes": {
+        "UNIT_MEASURE": "PCT: Percent",
+        "UNIT_MULT": "0: Units",
+        "DECIMALS": "1: One"
+      }
+    },
+    {
+      "period": "2005-08",
+      "value": 4.87859091,
+      "valueText": "4.87859091",
+      "status": "",
+      "comment": "",
+      "attributes": {
+        "UNIT_MEASURE": "PCT: Percent",
+        "UNIT_MULT": "0: Units",
+        "DECIMALS": "1: One"
+      }
+    },
+    {
+      "period": "2005-09",
+      "value": 5.0219964,
+      "valueText": "5.0219964",
+      "status": "",
+      "comment": "",
+      "attributes": {
+        "UNIT_MEASURE": "PCT: Percent",
+        "UNIT_MULT": "0: Units",
+        "DECIMALS": "1: One"
+      }
+    },
+    {
+      "period": "2005-10",
+      "value": 5.02146857,
+      "valueText": "5.02146857",
+      "status": "",
+      "comment": "",
+      "attributes": {
+        "UNIT_MEASURE": "PCT: Percent",
+        "UNIT_MULT": "0: Units",
+        "DECIMALS": "1: One"
+      }
+    },
+    {
+      "period": "2005-11",
+      "value": 4.97002669,
+      "valueText": "4.97002669",
+      "status": "",
+      "comment": "",
+      "attributes": {
+        "UNIT_MEASURE": "PCT: Percent",
+        "UNIT_MULT": "0: Units",
+        "DECIMALS": "1: One"
+      }
+    },
+    {
+      "period": "2005-12",
+      "value": 5.01387621,
+      "valueText": "5.01387621",
+      "status": "",
+      "comment": "",
+      "attributes": {
+        "UNIT_MEASURE": "PCT: Percent",
+        "UNIT_MULT": "0: Units",
+        "DECIMALS": "1: One"
+      }
+    },
+    {
+      "period": "2006-01",
+      "value": 5.10787022,
+      "valueText": "5.10787022",
+      "status": "",
+      "comment": "",
+      "attributes": {
+        "UNIT_MEASURE": "PCT: Percent",
+        "UNIT_MULT": "0: Units",
+        "DECIMALS": "1: One"
+      }
+    },
+    {
+      "period": "2006-02",
+      "value": 5.10033382,
+      "valueText": "5.10033382",
+      "status": "",
+      "comment": "",
+      "attributes": {
+        "UNIT_MEASURE": "PCT: Percent",
+        "UNIT_MULT": "0: Units",
+        "DECIMALS": "1: One"
+      }
+    },
+    {
+      "period": "2006-03",
+      "value": 4.84149166,
+      "valueText": "4.84149166",
+      "status": "",
+      "comment": "",
+      "attributes": {
+        "UNIT_MEASURE": "PCT: Percent",
+        "UNIT_MULT": "0: Units",
+        "DECIMALS": "1: One"
+      }
+    },
+    {
+      "period": "2006-04",
+      "value": 4.74031777,
+      "valueText": "4.74031777",
+      "status": "",
+      "comment": "",
+      "attributes": {
+        "UNIT_MEASURE": "PCT: Percent",
+        "UNIT_MULT": "0: Units",
+        "DECIMALS": "1: One"
+      }
+    },
+    {
+      "period": "2006-05",
+      "value": 4.76859312,
+      "valueText": "4.76859312",
+      "status": "",
+      "comment": "",
+      "attributes": {
+        "UNIT_MEASURE": "PCT: Percent",
+        "UNIT_MULT": "0: Units",
+        "DECIMALS": "1: One"
+      }
+    },
+    {
+      "period": "2006-06",
+      "value": 4.7323085,
+      "valueText": "4.7323085",
+      "status": "",
+      "comment": "",
+      "attributes": {
+        "UNIT_MEASURE": "PCT: Percent",
+        "UNIT_MULT": "0: Units",
+        "DECIMALS": "1: One"
+      }
+    },
+    {
+      "period": "2006-07",
+      "value": 4.63344769,
+      "valueText": "4.63344769",
+      "status": "",
+      "comment": "",
+      "attributes": {
+        "UNIT_MEASURE": "PCT: Percent",
+        "UNIT_MULT": "0: Units",
+        "DECIMALS": "1: One"
+      }
+    },
+    {
+      "period": "2006-08",
+      "value": 4.68186092,
+      "valueText": "4.68186092",
+      "status": "",
+      "comment": "",
+      "attributes": {
+        "UNIT_MEASURE": "PCT: Percent",
+        "UNIT_MULT": "0: Units",
+        "DECIMALS": "1: One"
+      }
+    },
+    {
+      "period": "2006-09",
+      "value": 4.60444788,
+      "valueText": "4.60444788",
+      "status": "",
+      "comment": "",
+      "attributes": {
+        "UNIT_MEASURE": "PCT: Percent",
+        "UNIT_MULT": "0: Units",
+        "DECIMALS": "1: One"
+      }
+    },
+    {
+      "period": "2006-10",
+      "value": 4.47623466,
+      "valueText": "4.47623466",
+      "status": "",
+      "comment": "",
+      "attributes": {
+        "UNIT_MEASURE": "PCT: Percent",
+        "UNIT_MULT": "0: Units",
+        "DECIMALS": "1: One"
+      }
+    },
+    {
+      "period": "2006-11",
+      "value": 4.53280427,
+      "valueText": "4.53280427",
+      "status": "",
+      "comment": "",
+      "attributes": {
+        "UNIT_MEASURE": "PCT: Percent",
+        "UNIT_MULT": "0: Units",
+        "DECIMALS": "1: One"
+      }
+    },
+    {
+      "period": "2006-12",
+      "value": 4.56194402,
+      "valueText": "4.56194402",
+      "status": "",
+      "comment": "",
+      "attributes": {
+        "UNIT_MEASURE": "PCT: Percent",
+        "UNIT_MULT": "0: Units",
+        "DECIMALS": "1: One"
+      }
+    },
+    {
+      "period": "2007-01",
+      "value": 4.60862488,
+      "valueText": "4.60862488",
+      "status": "",
+      "comment": "",
+      "attributes": {
+        "UNIT_MEASURE": "PCT: Percent",
+        "UNIT_MULT": "0: Units",
+        "DECIMALS": "1: One"
+      }
+    },
+    {
+      "period": "2007-02",
+      "value": 4.48512326,
+      "valueText": "4.48512326",
+      "status": "",
+      "comment": "",
+      "attributes": {
+        "UNIT_MEASURE": "PCT: Percent",
+        "UNIT_MULT": "0: Units",
+        "DECIMALS": "1: One"
+      }
+    },
+    {
+      "period": "2007-03",
+      "value": 4.3285654,
+      "valueText": "4.3285654",
+      "status": "",
+      "comment": "",
+      "attributes": {
+        "UNIT_MEASURE": "PCT: Percent",
+        "UNIT_MULT": "0: Units",
+        "DECIMALS": "1: One"
+      }
+    },
+    {
+      "period": "2007-04",
+      "value": 4.25587259,
+      "valueText": "4.25587259",
+      "status": "",
+      "comment": "",
+      "attributes": {
+        "UNIT_MEASURE": "PCT: Percent",
+        "UNIT_MULT": "0: Units",
+        "DECIMALS": "1: One"
+      }
+    },
+    {
+      "period": "2007-05",
+      "value": 4.14248993,
+      "valueText": "4.14248993",
+      "status": "",
+      "comment": "",
+      "attributes": {
+        "UNIT_MEASURE": "PCT: Percent",
+        "UNIT_MULT": "0: Units",
+        "DECIMALS": "1: One"
+      }
+    },
+    {
+      "period": "2007-06",
+      "value": 4.22130144,
+      "valueText": "4.22130144",
+      "status": "",
+      "comment": "",
+      "attributes": {
+        "UNIT_MEASURE": "PCT: Percent",
+        "UNIT_MULT": "0: Units",
+        "DECIMALS": "1: One"
+      }
+    },
+    {
+      "period": "2007-07",
+      "value": 4.10523833,
+      "valueText": "4.10523833",
+      "status": "",
+      "comment": "",
+      "attributes": {
+        "UNIT_MEASURE": "PCT: Percent",
+        "UNIT_MULT": "0: Units",
+        "DECIMALS": "1: One"
+      }
+    },
+    {
+      "period": "2007-08",
+      "value": 4.03970338,
+      "valueText": "4.03970338",
+      "status": "",
+      "comment": "",
+      "attributes": {
+        "UNIT_MEASURE": "PCT: Percent",
+        "UNIT_MULT": "0: Units",
+        "DECIMALS": "1: One"
+      }
+    },
+    {
+      "period": "2007-09",
+      "value": 3.98273581,
+      "valueText": "3.98273581",
+      "status": "",
+      "comment": "",
+      "attributes": {
+        "UNIT_MEASURE": "PCT: Percent",
+        "UNIT_MULT": "0: Units",
+        "DECIMALS": "1: One"
+      }
+    },
+    {
+      "period": "2007-10",
+      "value": 3.98336213,
+      "valueText": "3.98336213",
+      "status": "",
+      "comment": "",
+      "attributes": {
+        "UNIT_MEASURE": "PCT: Percent",
+        "UNIT_MULT": "0: Units",
+        "DECIMALS": "1: One"
+      }
+    },
+    {
+      "period": "2007-11",
+      "value": 4.13895627,
+      "valueText": "4.13895627",
+      "status": "",
+      "comment": "",
+      "attributes": {
+        "UNIT_MEASURE": "PCT: Percent",
+        "UNIT_MULT": "0: Units",
+        "DECIMALS": "1: One"
+      }
+    },
+    {
+      "period": "2007-12",
+      "value": 4.13321574,
+      "valueText": "4.13321574",
+      "status": "",
+      "comment": "",
+      "attributes": {
+        "UNIT_MEASURE": "PCT: Percent",
+        "UNIT_MULT": "0: Units",
+        "DECIMALS": "1: One"
+      }
+    },
+    {
+      "period": "2008-01",
+      "value": 3.8762735,
+      "valueText": "3.8762735",
+      "status": "",
+      "comment": "",
+      "attributes": {
+        "UNIT_MEASURE": "PCT: Percent",
+        "UNIT_MULT": "0: Units",
+        "DECIMALS": "1: One"
+      }
+    },
+    {
+      "period": "2008-02",
+      "value": 3.7403434,
+      "valueText": "3.7403434",
+      "status": "",
+      "comment": "",
+      "attributes": {
+        "UNIT_MEASURE": "PCT: Percent",
+        "UNIT_MULT": "0: Units",
+        "DECIMALS": "1: One"
+      }
+    },
+    {
+      "period": "2008-03",
+      "value": 3.93794879,
+      "valueText": "3.93794879",
+      "status": "",
+      "comment": "",
+      "attributes": {
+        "UNIT_MEASURE": "PCT: Percent",
+        "UNIT_MULT": "0: Units",
+        "DECIMALS": "1: One"
+      }
+    },
+    {
+      "period": "2008-04",
+      "value": 4.23487354,
+      "valueText": "4.23487354",
+      "status": "",
+      "comment": "",
+      "attributes": {
+        "UNIT_MEASURE": "PCT: Percent",
+        "UNIT_MULT": "0: Units",
+        "DECIMALS": "1: One"
+      }
+    },
+    {
+      "period": "2008-05",
+      "value": 3.97209931,
+      "valueText": "3.97209931",
+      "status": "",
+      "comment": "",
+      "attributes": {
+        "UNIT_MEASURE": "PCT: Percent",
+        "UNIT_MULT": "0: Units",
+        "DECIMALS": "1: One"
+      }
+    },
+    {
+      "period": "2008-06",
+      "value": 3.98922666,
+      "valueText": "3.98922666",
+      "status": "",
+      "comment": "",
+      "attributes": {
+        "UNIT_MEASURE": "PCT: Percent",
+        "UNIT_MULT": "0: Units",
+        "DECIMALS": "1: One"
+      }
+    },
+    {
+      "period": "2008-07",
+      "value": 4.0202055,
+      "valueText": "4.0202055",
+      "status": "",
+      "comment": "",
+      "attributes": {
+        "UNIT_MEASURE": "PCT: Percent",
+        "UNIT_MULT": "0: Units",
+        "DECIMALS": "1: One"
+      }
+    },
+    {
+      "period": "2008-08",
+      "value": 3.96051651,
+      "valueText": "3.96051651",
+      "status": "",
+      "comment": "",
+      "attributes": {
+        "UNIT_MEASURE": "PCT: Percent",
+        "UNIT_MULT": "0: Units",
+        "DECIMALS": "1: One"
+      }
+    },
+    {
+      "period": "2008-09",
+      "value": 4.09873878,
+      "valueText": "4.09873878",
+      "status": "",
+      "comment": "",
+      "attributes": {
+        "UNIT_MEASURE": "PCT: Percent",
+        "UNIT_MULT": "0: Units",
+        "DECIMALS": "1: One"
+      }
+    },
+    {
+      "period": "2008-10",
+      "value": 4.16216908,
+      "valueText": "4.16216908",
+      "status": "",
+      "comment": "",
+      "attributes": {
+        "UNIT_MEASURE": "PCT: Percent",
+        "UNIT_MULT": "0: Units",
+        "DECIMALS": "1: One"
+      }
+    },
+    {
+      "period": "2008-11",
+      "value": 4.35529515,
+      "valueText": "4.35529515",
+      "status": "",
+      "comment": "",
+      "attributes": {
+        "UNIT_MEASURE": "PCT: Percent",
+        "UNIT_MULT": "0: Units",
+        "DECIMALS": "1: One"
+      }
+    },
+    {
+      "period": "2008-12",
+      "value": 4.52552142,
+      "valueText": "4.52552142",
+      "status": "",
+      "comment": "",
+      "attributes": {
+        "UNIT_MEASURE": "PCT: Percent",
+        "UNIT_MULT": "0: Units",
+        "DECIMALS": "1: One"
+      }
+    },
+    {
+      "period": "2009-01",
+      "value": 4.84630495,
+      "valueText": "4.84630495",
+      "status": "",
+      "comment": "",
+      "attributes": {
+        "UNIT_MEASURE": "PCT: Percent",
+        "UNIT_MULT": "0: Units",
+        "DECIMALS": "1: One"
+      }
+    },
+    {
+      "period": "2009-02",
+      "value": 5.4586159,
+      "valueText": "5.4586159",
+      "status": "",
+      "comment": "",
+      "attributes": {
+        "UNIT_MEASURE": "PCT: Percent",
+        "UNIT_MULT": "0: Units",
+        "DECIMALS": "1: One"
+      }
+    },
+    {
+      "period": "2009-03",
+      "value": 5.74979338,
+      "valueText": "5.74979338",
+      "status": "",
+      "comment": "",
+      "attributes": {
+        "UNIT_MEASURE": "PCT: Percent",
+        "UNIT_MULT": "0: Units",
+        "DECIMALS": "1: One"
+      }
+    },
+    {
+      "period": "2009-04",
+      "value": 5.62980359,
+      "valueText": "5.62980359",
+      "status": "",
+      "comment": "",
+      "attributes": {
+        "UNIT_MEASURE": "PCT: Percent",
+        "UNIT_MULT": "0: Units",
+        "DECIMALS": "1: One"
+      }
+    },
+    {
+      "period": "2009-05",
+      "value": 6.1103787,
+      "valueText": "6.1103787",
+      "status": "",
+      "comment": "",
+      "attributes": {
+        "UNIT_MEASURE": "PCT: Percent",
+        "UNIT_MULT": "0: Units",
+        "DECIMALS": "1: One"
+      }
+    },
+    {
+      "period": "2009-06",
+      "value": 6.27100016,
+      "valueText": "6.27100016",
+      "status": "",
+      "comment": "",
+      "attributes": {
+        "UNIT_MEASURE": "PCT: Percent",
+        "UNIT_MULT": "0: Units",
+        "DECIMALS": "1: One"
+      }
+    },
+    {
+      "period": "2009-07",
+      "value": 5.99275997,
+      "valueText": "5.99275997",
+      "status": "",
+      "comment": "",
+      "attributes": {
+        "UNIT_MEASURE": "PCT: Percent",
+        "UNIT_MULT": "0: Units",
+        "DECIMALS": "1: One"
+      }
+    },
+    {
+      "period": "2009-08",
+      "value": 5.97347231,
+      "valueText": "5.97347231",
+      "status": "",
+      "comment": "",
+      "attributes": {
+        "UNIT_MEASURE": "PCT: Percent",
+        "UNIT_MULT": "0: Units",
+        "DECIMALS": "1: One"
+      }
+    },
+    {
+      "period": "2009-09",
+      "value": 6.08559729,
+      "valueText": "6.08559729",
+      "status": "",
+      "comment": "",
+      "attributes": {
+        "UNIT_MEASURE": "PCT: Percent",
+        "UNIT_MULT": "0: Units",
+        "DECIMALS": "1: One"
+      }
+    },
+    {
+      "period": "2009-10",
+      "value": 5.93988073,
+      "valueText": "5.93988073",
+      "status": "",
+      "comment": "",
+      "attributes": {
+        "UNIT_MEASURE": "PCT: Percent",
+        "UNIT_MULT": "0: Units",
+        "DECIMALS": "1: One"
+      }
+    },
+    {
+      "period": "2009-11",
+      "value": 5.85286688,
+      "valueText": "5.85286688",
+      "status": "",
+      "comment": "",
+      "attributes": {
+        "UNIT_MEASURE": "PCT: Percent",
+        "UNIT_MULT": "0: Units",
+        "DECIMALS": "1: One"
+      }
+    },
+    {
+      "period": "2009-12",
+      "value": 5.70258691,
+      "valueText": "5.70258691",
+      "status": "",
+      "comment": "",
+      "attributes": {
+        "UNIT_MEASURE": "PCT: Percent",
+        "UNIT_MULT": "0: Units",
+        "DECIMALS": "1: One"
+      }
+    },
+    {
+      "period": "2010-01",
+      "value": 5.47323109,
+      "valueText": "5.47323109",
+      "status": "",
+      "comment": "",
+      "attributes": {
+        "UNIT_MEASURE": "PCT: Percent",
+        "UNIT_MULT": "0: Units",
+        "DECIMALS": "1: One"
+      }
+    },
+    {
+      "period": "2010-02",
+      "value": 5.52317325,
+      "valueText": "5.52317325",
+      "status": "",
+      "comment": "",
+      "attributes": {
+        "UNIT_MEASURE": "PCT: Percent",
+        "UNIT_MULT": "0: Units",
+        "DECIMALS": "1: One"
+      }
+    },
+    {
+      "period": "2010-03",
+      "value": 5.54840953,
+      "valueText": "5.54840953",
+      "status": "",
+      "comment": "",
+      "attributes": {
+        "UNIT_MEASURE": "PCT: Percent",
+        "UNIT_MULT": "0: Units",
+        "DECIMALS": "1: One"
+      }
+    },
+    {
+      "period": "2010-04",
+      "value": 5.65561378,
+      "valueText": "5.65561378",
+      "status": "",
+      "comment": "",
+      "attributes": {
+        "UNIT_MEASURE": "PCT: Percent",
+        "UNIT_MULT": "0: Units",
+        "DECIMALS": "1: One"
+      }
+    },
+    {
+      "period": "2010-05",
+      "value": 5.43406105,
+      "valueText": "5.43406105",
+      "status": "",
+      "comment": "",
+      "attributes": {
+        "UNIT_MEASURE": "PCT: Percent",
+        "UNIT_MULT": "0: Units",
+        "DECIMALS": "1: One"
+      }
+    },
+    {
+      "period": "2010-06",
+      "value": 5.22501415,
+      "valueText": "5.22501415",
+      "status": "",
+      "comment": "",
+      "attributes": {
+        "UNIT_MEASURE": "PCT: Percent",
+        "UNIT_MULT": "0: Units",
+        "DECIMALS": "1: One"
+      }
+    },
+    {
+      "period": "2010-07",
+      "value": 5.37325407,
+      "valueText": "5.37325407",
+      "status": "",
+      "comment": "",
+      "attributes": {
+        "UNIT_MEASURE": "PCT: Percent",
+        "UNIT_MULT": "0: Units",
+        "DECIMALS": "1: One"
+      }
+    },
+    {
+      "period": "2010-08",
+      "value": 5.01954805,
+      "valueText": "5.01954805",
+      "status": "",
+      "comment": "",
+      "attributes": {
+        "UNIT_MEASURE": "PCT: Percent",
+        "UNIT_MULT": "0: Units",
+        "DECIMALS": "1: One"
+      }
+    },
+    {
+      "period": "2010-09",
+      "value": 4.96685033,
+      "valueText": "4.96685033",
+      "status": "",
+      "comment": "",
+      "attributes": {
+        "UNIT_MEASURE": "PCT: Percent",
+        "UNIT_MULT": "0: Units",
+        "DECIMALS": "1: One"
+      }
+    },
+    {
+      "period": "2010-10",
+      "value": 5.26486398,
+      "valueText": "5.26486398",
+      "status": "",
+      "comment": "",
+      "attributes": {
+        "UNIT_MEASURE": "PCT: Percent",
+        "UNIT_MULT": "0: Units",
+        "DECIMALS": "1: One"
+      }
+    },
+    {
+      "period": "2010-11",
+      "value": 5.07922042,
+      "valueText": "5.07922042",
+      "status": "",
+      "comment": "",
+      "attributes": {
+        "UNIT_MEASURE": "PCT: Percent",
+        "UNIT_MULT": "0: Units",
+        "DECIMALS": "1: One"
+      }
+    },
+    {
+      "period": "2010-12",
+      "value": 4.9182892,
+      "valueText": "4.9182892",
+      "status": "",
+      "comment": "",
+      "attributes": {
+        "UNIT_MEASURE": "PCT: Percent",
+        "UNIT_MULT": "0: Units",
+        "DECIMALS": "1: One"
+      }
+    },
+    {
+      "period": "2011-01",
+      "value": 5.01749647,
+      "valueText": "5.01749647",
+      "status": "",
+      "comment": "",
+      "attributes": {
+        "UNIT_MEASURE": "PCT: Percent",
+        "UNIT_MULT": "0: Units",
+        "DECIMALS": "1: One"
+      }
+    },
+    {
+      "period": "2011-02",
+      "value": 4.88934924,
+      "valueText": "4.88934924",
+      "status": "",
+      "comment": "",
+      "attributes": {
+        "UNIT_MEASURE": "PCT: Percent",
+        "UNIT_MULT": "0: Units",
+        "DECIMALS": "1: One"
+      }
+    },
+    {
+      "period": "2011-03",
+      "value": 4.87728084,
+      "valueText": "4.87728084",
+      "status": "",
+      "comment": "",
+      "attributes": {
+        "UNIT_MEASURE": "PCT: Percent",
+        "UNIT_MULT": "0: Units",
+        "DECIMALS": "1: One"
+      }
+    },
+    {
+      "period": "2011-04",
+      "value": 5.02083907,
+      "valueText": "5.02083907",
+      "status": "",
+      "comment": "",
+      "attributes": {
+        "UNIT_MEASURE": "PCT: Percent",
+        "UNIT_MULT": "0: Units",
+        "DECIMALS": "1: One"
+      }
+    },
+    {
+      "period": "2011-05",
+      "value": 5.12380493,
+      "valueText": "5.12380493",
+      "status": "",
+      "comment": "",
+      "attributes": {
+        "UNIT_MEASURE": "PCT: Percent",
+        "UNIT_MULT": "0: Units",
+        "DECIMALS": "1: One"
+      }
+    },
+    {
+      "period": "2011-06",
+      "value": 4.94850758,
+      "valueText": "4.94850758",
+      "status": "",
+      "comment": "",
+      "attributes": {
+        "UNIT_MEASURE": "PCT: Percent",
+        "UNIT_MULT": "0: Units",
+        "DECIMALS": "1: One"
+      }
+    },
+    {
+      "period": "2011-07",
+      "value": 5.08244292,
+      "valueText": "5.08244292",
+      "status": "",
+      "comment": "",
+      "attributes": {
+        "UNIT_MEASURE": "PCT: Percent",
+        "UNIT_MULT": "0: Units",
+        "DECIMALS": "1: One"
+      }
+    },
+    {
+      "period": "2011-08",
+      "value": 5.35387587,
+      "valueText": "5.35387587",
+      "status": "",
+      "comment": "",
+      "attributes": {
+        "UNIT_MEASURE": "PCT: Percent",
+        "UNIT_MULT": "0: Units",
+        "DECIMALS": "1: One"
+      }
+    },
+    {
+      "period": "2011-09",
+      "value": 5.31386951,
+      "valueText": "5.31386951",
+      "status": "",
+      "comment": "",
+      "attributes": {
+        "UNIT_MEASURE": "PCT: Percent",
+        "UNIT_MULT": "0: Units",
+        "DECIMALS": "1: One"
+      }
+    },
+    {
+      "period": "2011-10",
+      "value": 5.4216284,
+      "valueText": "5.4216284",
+      "status": "",
+      "comment": "",
+      "attributes": {
+        "UNIT_MEASURE": "PCT: Percent",
+        "UNIT_MULT": "0: Units",
+        "DECIMALS": "1: One"
+      }
+    },
+    {
+      "period": "2011-11",
+      "value": 5.32754657,
+      "valueText": "5.32754657",
+      "status": "",
+      "comment": "",
+      "attributes": {
+        "UNIT_MEASURE": "PCT: Percent",
+        "UNIT_MULT": "0: Units",
+        "DECIMALS": "1: One"
+      }
+    },
+    {
+      "period": "2011-12",
+      "value": 5.22759422,
+      "valueText": "5.22759422",
+      "status": "",
+      "comment": "",
+      "attributes": {
+        "UNIT_MEASURE": "PCT: Percent",
+        "UNIT_MULT": "0: Units",
+        "DECIMALS": "1: One"
+      }
+    },
+    {
+      "period": "2012-01",
+      "value": 5.13237349,
+      "valueText": "5.13237349",
+      "status": "",
+      "comment": "",
+      "attributes": {
+        "UNIT_MEASURE": "PCT: Percent",
+        "UNIT_MULT": "0: Units",
+        "DECIMALS": "1: One"
+      }
+    },
+    {
+      "period": "2012-02",
+      "value": 5.2373799,
+      "valueText": "5.2373799",
+      "status": "",
+      "comment": "",
+      "attributes": {
+        "UNIT_MEASURE": "PCT: Percent",
+        "UNIT_MULT": "0: Units",
+        "DECIMALS": "1: One"
+      }
+    },
+    {
+      "period": "2012-03",
+      "value": 5.22715623,
+      "valueText": "5.22715623",
+      "status": "",
+      "comment": "",
+      "attributes": {
+        "UNIT_MEASURE": "PCT: Percent",
+        "UNIT_MULT": "0: Units",
+        "DECIMALS": "1: One"
+      }
+    },
+    {
+      "period": "2012-04",
+      "value": 5.05236651,
+      "valueText": "5.05236651",
+      "status": "",
+      "comment": "",
+      "attributes": {
+        "UNIT_MEASURE": "PCT: Percent",
+        "UNIT_MULT": "0: Units",
+        "DECIMALS": "1: One"
+      }
+    },
+    {
+      "period": "2012-05",
+      "value": 5.1256859,
+      "valueText": "5.1256859",
+      "status": "",
+      "comment": "",
+      "attributes": {
+        "UNIT_MEASURE": "PCT: Percent",
+        "UNIT_MULT": "0: Units",
+        "DECIMALS": "1: One"
+      }
+    },
+    {
+      "period": "2012-06",
+      "value": 5.11790299,
+      "valueText": "5.11790299",
+      "status": "",
+      "comment": "",
+      "attributes": {
+        "UNIT_MEASURE": "PCT: Percent",
+        "UNIT_MULT": "0: Units",
+        "DECIMALS": "1: One"
+      }
+    },
+    {
+      "period": "2012-07",
+      "value": 5.32816869,
+      "valueText": "5.32816869",
+      "status": "",
+      "comment": "",
+      "attributes": {
+        "UNIT_MEASURE": "PCT: Percent",
+        "UNIT_MULT": "0: Units",
+        "DECIMALS": "1: One"
+      }
+    },
+    {
+      "period": "2012-08",
+      "value": 5.52593915,
+      "valueText": "5.52593915",
+      "status": "",
+      "comment": "",
+      "attributes": {
+        "UNIT_MEASURE": "PCT: Percent",
+        "UNIT_MULT": "0: Units",
+        "DECIMALS": "1: One"
+      }
+    },
+    {
+      "period": "2012-09",
+      "value": 5.70638707,
+      "valueText": "5.70638707",
+      "status": "",
+      "comment": "",
+      "attributes": {
+        "UNIT_MEASURE": "PCT: Percent",
+        "UNIT_MULT": "0: Units",
+        "DECIMALS": "1: One"
+      }
+    },
+    {
+      "period": "2012-10",
+      "value": 5.55861181,
+      "valueText": "5.55861181",
+      "status": "",
+      "comment": "",
+      "attributes": {
+        "UNIT_MEASURE": "PCT: Percent",
+        "UNIT_MULT": "0: Units",
+        "DECIMALS": "1: One"
+      }
+    },
+    {
+      "period": "2012-11",
+      "value": 5.43173342,
+      "valueText": "5.43173342",
+      "status": "",
+      "comment": "",
+      "attributes": {
+        "UNIT_MEASURE": "PCT: Percent",
+        "UNIT_MULT": "0: Units",
+        "DECIMALS": "1: One"
+      }
+    },
+    {
+      "period": "2012-12",
+      "value": 5.58002985,
+      "valueText": "5.58002985",
+      "status": "",
+      "comment": "",
+      "attributes": {
+        "UNIT_MEASURE": "PCT: Percent",
+        "UNIT_MULT": "0: Units",
+        "DECIMALS": "1: One"
+      }
+    },
+    {
+      "period": "2013-01",
+      "value": 5.45782117,
+      "valueText": "5.45782117",
+      "status": "",
+      "comment": "",
+      "attributes": {
+        "UNIT_MEASURE": "PCT: Percent",
+        "UNIT_MULT": "0: Units",
+        "DECIMALS": "1: One"
+      }
+    },
+    {
+      "period": "2013-02",
+      "value": 5.48494994,
+      "valueText": "5.48494994",
+      "status": "",
+      "comment": "",
+      "attributes": {
+        "UNIT_MEASURE": "PCT: Percent",
+        "UNIT_MULT": "0: Units",
+        "DECIMALS": "1: One"
+      }
+    },
+    {
+      "period": "2013-03",
+      "value": 5.85749185,
+      "valueText": "5.85749185",
+      "status": "",
+      "comment": "",
+      "attributes": {
+        "UNIT_MEASURE": "PCT: Percent",
+        "UNIT_MULT": "0: Units",
+        "DECIMALS": "1: One"
+      }
+    },
+    {
+      "period": "2013-04",
+      "value": 5.83875197,
+      "valueText": "5.83875197",
+      "status": "",
+      "comment": "",
+      "attributes": {
+        "UNIT_MEASURE": "PCT: Percent",
+        "UNIT_MULT": "0: Units",
+        "DECIMALS": "1: One"
+      }
+    },
+    {
+      "period": "2013-05",
+      "value": 5.9519245,
+      "valueText": "5.9519245",
+      "status": "",
+      "comment": "",
+      "attributes": {
+        "UNIT_MEASURE": "PCT: Percent",
+        "UNIT_MULT": "0: Units",
+        "DECIMALS": "1: One"
+      }
+    },
+    {
+      "period": "2013-06",
+      "value": 6.04619655,
+      "valueText": "6.04619655",
+      "status": "",
+      "comment": "",
+      "attributes": {
+        "UNIT_MEASURE": "PCT: Percent",
+        "UNIT_MULT": "0: Units",
+        "DECIMALS": "1: One"
+      }
+    },
+    {
+      "period": "2013-07",
+      "value": 5.96714699,
+      "valueText": "5.96714699",
+      "status": "",
+      "comment": "",
+      "attributes": {
+        "UNIT_MEASURE": "PCT: Percent",
+        "UNIT_MULT": "0: Units",
+        "DECIMALS": "1: One"
+      }
+    },
+    {
+      "period": "2013-08",
+      "value": 6.04140357,
+      "valueText": "6.04140357",
+      "status": "",
+      "comment": "",
+      "attributes": {
+        "UNIT_MEASURE": "PCT: Percent",
+        "UNIT_MULT": "0: Units",
+        "DECIMALS": "1: One"
+      }
+    },
+    {
+      "period": "2013-09",
+      "value": 6.00331248,
+      "valueText": "6.00331248",
+      "status": "",
+      "comment": "",
+      "attributes": {
+        "UNIT_MEASURE": "PCT: Percent",
+        "UNIT_MULT": "0: Units",
+        "DECIMALS": "1: One"
+      }
+    },
+    {
+      "period": "2013-10",
+      "value": 6.21434622,
+      "valueText": "6.21434622",
+      "status": "",
+      "comment": "",
+      "attributes": {
+        "UNIT_MEASURE": "PCT: Percent",
+        "UNIT_MULT": "0: Units",
+        "DECIMALS": "1: One"
+      }
+    },
+    {
+      "period": "2013-11",
+      "value": 6.09062679,
+      "valueText": "6.09062679",
+      "status": "",
+      "comment": "",
+      "attributes": {
+        "UNIT_MEASURE": "PCT: Percent",
+        "UNIT_MULT": "0: Units",
+        "DECIMALS": "1: One"
+      }
+    },
+    {
+      "period": "2013-12",
+      "value": 6.25808616,
+      "valueText": "6.25808616",
+      "status": "",
+      "comment": "",
+      "attributes": {
+        "UNIT_MEASURE": "PCT: Percent",
+        "UNIT_MULT": "0: Units",
+        "DECIMALS": "1: One"
+      }
+    },
+    {
+      "period": "2014-01",
+      "value": 6.41340276,
+      "valueText": "6.41340276",
+      "status": "",
+      "comment": "",
+      "attributes": {
+        "UNIT_MEASURE": "PCT: Percent",
+        "UNIT_MULT": "0: Units",
+        "DECIMALS": "1: One"
+      }
+    },
+    {
+      "period": "2014-02",
+      "value": 6.17196193,
+      "valueText": "6.17196193",
+      "status": "",
+      "comment": "",
+      "attributes": {
+        "UNIT_MEASURE": "PCT: Percent",
+        "UNIT_MULT": "0: Units",
+        "DECIMALS": "1: One"
+      }
+    },
+    {
+      "period": "2014-03",
+      "value": 5.99066084,
+      "valueText": "5.99066084",
+      "status": "",
+      "comment": "",
+      "attributes": {
+        "UNIT_MEASURE": "PCT: Percent",
+        "UNIT_MULT": "0: Units",
+        "DECIMALS": "1: One"
+      }
+    },
+    {
+      "period": "2014-04",
+      "value": 6.06451838,
+      "valueText": "6.06451838",
+      "status": "",
+      "comment": "",
+      "attributes": {
+        "UNIT_MEASURE": "PCT: Percent",
+        "UNIT_MULT": "0: Units",
+        "DECIMALS": "1: One"
+      }
+    },
+    {
+      "period": "2014-05",
+      "value": 6.27850671,
+      "valueText": "6.27850671",
+      "status": "",
+      "comment": "",
+      "attributes": {
+        "UNIT_MEASURE": "PCT: Percent",
+        "UNIT_MULT": "0: Units",
+        "DECIMALS": "1: One"
+      }
+    },
+    {
+      "period": "2014-06",
+      "value": 6.33899846,
+      "valueText": "6.33899846",
+      "status": "",
+      "comment": "",
+      "attributes": {
+        "UNIT_MEASURE": "PCT: Percent",
+        "UNIT_MULT": "0: Units",
+        "DECIMALS": "1: One"
+      }
+    },
+    {
+      "period": "2014-07",
+      "value": 6.38481372,
+      "valueText": "6.38481372",
+      "status": "",
+      "comment": "",
+      "attributes": {
+        "UNIT_MEASURE": "PCT: Percent",
+        "UNIT_MULT": "0: Units",
+        "DECIMALS": "1: One"
+      }
+    },
+    {
+      "period": "2014-08",
+      "value": 6.33057791,
+      "valueText": "6.33057791",
+      "status": "",
+      "comment": "",
+      "attributes": {
+        "UNIT_MEASURE": "PCT: Percent",
+        "UNIT_MULT": "0: Units",
+        "DECIMALS": "1: One"
+      }
+    },
+    {
+      "period": "2014-09",
+      "value": 6.36656868,
+      "valueText": "6.36656868",
+      "status": "",
+      "comment": "",
+      "attributes": {
+        "UNIT_MEASURE": "PCT: Percent",
+        "UNIT_MULT": "0: Units",
+        "DECIMALS": "1: One"
+      }
+    },
+    {
+      "period": "2014-10",
+      "value": 6.31996466,
+      "valueText": "6.31996466",
+      "status": "",
+      "comment": "",
+      "attributes": {
+        "UNIT_MEASURE": "PCT: Percent",
+        "UNIT_MULT": "0: Units",
+        "DECIMALS": "1: One"
+      }
+    },
+    {
+      "period": "2014-11",
+      "value": 6.43101737,
+      "valueText": "6.43101737",
+      "status": "",
+      "comment": "",
+      "attributes": {
+        "UNIT_MEASURE": "PCT: Percent",
+        "UNIT_MULT": "0: Units",
+        "DECIMALS": "1: One"
+      }
+    },
+    {
+      "period": "2014-12",
+      "value": 6.35607986,
+      "valueText": "6.35607986",
+      "status": "",
+      "comment": "",
+      "attributes": {
+        "UNIT_MEASURE": "PCT: Percent",
+        "UNIT_MULT": "0: Units",
+        "DECIMALS": "1: One"
+      }
+    },
+    {
+      "period": "2015-01",
+      "value": 6.35724496,
+      "valueText": "6.35724496",
+      "status": "",
+      "comment": "",
+      "attributes": {
+        "UNIT_MEASURE": "PCT: Percent",
+        "UNIT_MULT": "0: Units",
+        "DECIMALS": "1: One"
+      }
+    },
+    {
+      "period": "2015-02",
+      "value": 6.25462414,
+      "valueText": "6.25462414",
+      "status": "",
+      "comment": "",
+      "attributes": {
+        "UNIT_MEASURE": "PCT: Percent",
+        "UNIT_MULT": "0: Units",
+        "DECIMALS": "1: One"
+      }
+    },
+    {
+      "period": "2015-03",
+      "value": 6.19626683,
+      "valueText": "6.19626683",
+      "status": "",
+      "comment": "",
+      "attributes": {
+        "UNIT_MEASURE": "PCT: Percent",
+        "UNIT_MULT": "0: Units",
+        "DECIMALS": "1: One"
+      }
+    },
+    {
+      "period": "2015-04",
+      "value": 6.18822421,
+      "valueText": "6.18822421",
+      "status": "",
+      "comment": "",
+      "attributes": {
+        "UNIT_MEASURE": "PCT: Percent",
+        "UNIT_MULT": "0: Units",
+        "DECIMALS": "1: One"
+      }
+    },
+    {
+      "period": "2015-05",
+      "value": 5.92825035,
+      "valueText": "5.92825035",
+      "status": "",
+      "comment": "",
+      "attributes": {
+        "UNIT_MEASURE": "PCT: Percent",
+        "UNIT_MULT": "0: Units",
+        "DECIMALS": "1: One"
+      }
+    },
+    {
+      "period": "2015-06",
+      "value": 6.25568621,
+      "valueText": "6.25568621",
+      "status": "",
+      "comment": "",
+      "attributes": {
+        "UNIT_MEASURE": "PCT: Percent",
+        "UNIT_MULT": "0: Units",
+        "DECIMALS": "1: One"
+      }
+    },
+    {
+      "period": "2015-07",
+      "value": 6.46975909,
+      "valueText": "6.46975909",
+      "status": "",
+      "comment": "",
+      "attributes": {
+        "UNIT_MEASURE": "PCT: Percent",
+        "UNIT_MULT": "0: Units",
+        "DECIMALS": "1: One"
+      }
+    },
+    {
+      "period": "2015-08",
+      "value": 6.29452387,
+      "valueText": "6.29452387",
+      "status": "",
+      "comment": "",
+      "attributes": {
+        "UNIT_MEASURE": "PCT: Percent",
+        "UNIT_MULT": "0: Units",
+        "DECIMALS": "1: One"
+      }
+    },
+    {
+      "period": "2015-09",
+      "value": 6.4029524,
+      "valueText": "6.4029524",
+      "status": "",
+      "comment": "",
+      "attributes": {
+        "UNIT_MEASURE": "PCT: Percent",
+        "UNIT_MULT": "0: Units",
+        "DECIMALS": "1: One"
+      }
+    },
+    {
+      "period": "2015-10",
+      "value": 6.08591826,
+      "valueText": "6.08591826",
+      "status": "",
+      "comment": "",
+      "attributes": {
+        "UNIT_MEASURE": "PCT: Percent",
+        "UNIT_MULT": "0: Units",
+        "DECIMALS": "1: One"
+      }
+    },
+    {
+      "period": "2015-11",
+      "value": 5.92241865,
+      "valueText": "5.92241865",
+      "status": "",
+      "comment": "",
+      "attributes": {
+        "UNIT_MEASURE": "PCT: Percent",
+        "UNIT_MULT": "0: Units",
+        "DECIMALS": "1: One"
+      }
+    },
+    {
+      "period": "2015-12",
+      "value": 5.87098796,
+      "valueText": "5.87098796",
+      "status": "",
+      "comment": "",
+      "attributes": {
+        "UNIT_MEASURE": "PCT: Percent",
+        "UNIT_MULT": "0: Units",
+        "DECIMALS": "1: One"
+      }
+    },
+    {
+      "period": "2016-01",
+      "value": 6.25812678,
+      "valueText": "6.25812678",
+      "status": "",
+      "comment": "",
+      "attributes": {
+        "UNIT_MEASURE": "PCT: Percent",
+        "UNIT_MULT": "0: Units",
+        "DECIMALS": "1: One"
+      }
+    },
+    {
+      "period": "2016-02",
+      "value": 5.89244369,
+      "valueText": "5.89244369",
+      "status": "",
+      "comment": "",
+      "attributes": {
+        "UNIT_MEASURE": "PCT: Percent",
+        "UNIT_MULT": "0: Units",
+        "DECIMALS": "1: One"
+      }
+    },
+    {
+      "period": "2016-03",
+      "value": 5.79208206,
+      "valueText": "5.79208206",
+      "status": "",
+      "comment": "",
+      "attributes": {
+        "UNIT_MEASURE": "PCT: Percent",
+        "UNIT_MULT": "0: Units",
+        "DECIMALS": "1: One"
+      }
+    },
+    {
+      "period": "2016-04",
+      "value": 5.83588555,
+      "valueText": "5.83588555",
+      "status": "",
+      "comment": "",
+      "attributes": {
+        "UNIT_MEASURE": "PCT: Percent",
+        "UNIT_MULT": "0: Units",
+        "DECIMALS": "1: One"
+      }
+    },
+    {
+      "period": "2016-05",
+      "value": 5.83360649,
+      "valueText": "5.83360649",
+      "status": "",
+      "comment": "",
+      "attributes": {
+        "UNIT_MEASURE": "PCT: Percent",
+        "UNIT_MULT": "0: Units",
+        "DECIMALS": "1: One"
+      }
+    },
+    {
+      "period": "2016-06",
+      "value": 5.66043862,
+      "valueText": "5.66043862",
+      "status": "",
+      "comment": "",
+      "attributes": {
+        "UNIT_MEASURE": "PCT: Percent",
+        "UNIT_MULT": "0: Units",
+        "DECIMALS": "1: One"
+      }
+    },
+    {
+      "period": "2016-07",
+      "value": 5.52990349,
+      "valueText": "5.52990349",
+      "status": "",
+      "comment": "",
+      "attributes": {
+        "UNIT_MEASURE": "PCT: Percent",
+        "UNIT_MULT": "0: Units",
+        "DECIMALS": "1: One"
+      }
+    },
+    {
+      "period": "2016-08",
+      "value": 5.74824103,
+      "valueText": "5.74824103",
+      "status": "",
+      "comment": "",
+      "attributes": {
+        "UNIT_MEASURE": "PCT: Percent",
+        "UNIT_MULT": "0: Units",
+        "DECIMALS": "1: One"
+      }
+    },
+    {
+      "period": "2016-09",
+      "value": 5.83965039,
+      "valueText": "5.83965039",
+      "status": "",
+      "comment": "",
+      "attributes": {
+        "UNIT_MEASURE": "PCT: Percent",
+        "UNIT_MULT": "0: Units",
+        "DECIMALS": "1: One"
+      }
+    },
+    {
+      "period": "2016-10",
+      "value": 5.7711161,
+      "valueText": "5.7711161",
+      "status": "",
+      "comment": "",
+      "attributes": {
+        "UNIT_MEASURE": "PCT: Percent",
+        "UNIT_MULT": "0: Units",
+        "DECIMALS": "1: One"
+      }
+    },
+    {
+      "period": "2016-11",
+      "value": 5.92459051,
+      "valueText": "5.92459051",
+      "status": "",
+      "comment": "",
+      "attributes": {
+        "UNIT_MEASURE": "PCT: Percent",
+        "UNIT_MULT": "0: Units",
+        "DECIMALS": "1: One"
+      }
+    },
+    {
+      "period": "2016-12",
+      "value": 6.06449548,
+      "valueText": "6.06449548",
+      "status": "",
+      "comment": "",
+      "attributes": {
+        "UNIT_MEASURE": "PCT: Percent",
+        "UNIT_MULT": "0: Units",
+        "DECIMALS": "1: One"
+      }
+    },
+    {
+      "period": "2017-01",
+      "value": 5.89513459,
+      "valueText": "5.89513459",
+      "status": "",
+      "comment": "",
+      "attributes": {
+        "UNIT_MEASURE": "PCT: Percent",
+        "UNIT_MULT": "0: Units",
+        "DECIMALS": "1: One"
+      }
+    },
+    {
+      "period": "2017-02",
+      "value": 6.01167286,
+      "valueText": "6.01167286",
+      "status": "",
+      "comment": "",
+      "attributes": {
+        "UNIT_MEASURE": "PCT: Percent",
+        "UNIT_MULT": "0: Units",
+        "DECIMALS": "1: One"
+      }
+    },
+    {
+      "period": "2017-03",
+      "value": 5.88237943,
+      "valueText": "5.88237943",
+      "status": "",
+      "comment": "",
+      "attributes": {
+        "UNIT_MEASURE": "PCT: Percent",
+        "UNIT_MULT": "0: Units",
+        "DECIMALS": "1: One"
+      }
+    },
+    {
+      "period": "2017-04",
+      "value": 5.73986798,
+      "valueText": "5.73986798",
+      "status": "",
+      "comment": "",
+      "attributes": {
+        "UNIT_MEASURE": "PCT: Percent",
+        "UNIT_MULT": "0: Units",
+        "DECIMALS": "1: One"
+      }
+    },
+    {
+      "period": "2017-05",
+      "value": 5.53150612,
+      "valueText": "5.53150612",
+      "status": "",
+      "comment": "",
+      "attributes": {
+        "UNIT_MEASURE": "PCT: Percent",
+        "UNIT_MULT": "0: Units",
+        "DECIMALS": "1: One"
+      }
+    },
+    {
+      "period": "2017-06",
+      "value": 5.58244046,
+      "valueText": "5.58244046",
+      "status": "",
+      "comment": "",
+      "attributes": {
+        "UNIT_MEASURE": "PCT: Percent",
+        "UNIT_MULT": "0: Units",
+        "DECIMALS": "1: One"
+      }
+    },
+    {
+      "period": "2017-07",
+      "value": 5.45978328,
+      "valueText": "5.45978328",
+      "status": "",
+      "comment": "",
+      "attributes": {
+        "UNIT_MEASURE": "PCT: Percent",
+        "UNIT_MULT": "0: Units",
+        "DECIMALS": "1: One"
+      }
+    },
+    {
+      "period": "2017-08",
+      "value": 5.54699051,
+      "valueText": "5.54699051",
+      "status": "",
+      "comment": "",
+      "attributes": {
+        "UNIT_MEASURE": "PCT: Percent",
+        "UNIT_MULT": "0: Units",
+        "DECIMALS": "1: One"
+      }
+    },
+    {
+      "period": "2017-09",
+      "value": 5.44642916,
+      "valueText": "5.44642916",
+      "status": "",
+      "comment": "",
+      "attributes": {
+        "UNIT_MEASURE": "PCT: Percent",
+        "UNIT_MULT": "0: Units",
+        "DECIMALS": "1: One"
+      }
+    },
+    {
+      "period": "2017-10",
+      "value": 5.47536429,
+      "valueText": "5.47536429",
+      "status": "",
+      "comment": "",
+      "attributes": {
+        "UNIT_MEASURE": "PCT: Percent",
+        "UNIT_MULT": "0: Units",
+        "DECIMALS": "1: One"
+      }
+    },
+    {
+      "period": "2017-11",
+      "value": 5.48704511,
+      "valueText": "5.48704511",
+      "status": "",
+      "comment": "",
+      "attributes": {
+        "UNIT_MEASURE": "PCT: Percent",
+        "UNIT_MULT": "0: Units",
+        "DECIMALS": "1: One"
+      }
+    },
+    {
+      "period": "2017-12",
+      "value": 5.58323224,
+      "valueText": "5.58323224",
+      "status": "",
+      "comment": "",
+      "attributes": {
+        "UNIT_MEASURE": "PCT: Percent",
+        "UNIT_MULT": "0: Units",
+        "DECIMALS": "1: One"
+      }
+    },
+    {
+      "period": "2018-01",
+      "value": 5.54088562,
+      "valueText": "5.54088562",
+      "status": "",
+      "comment": "",
+      "attributes": {
+        "UNIT_MEASURE": "PCT: Percent",
+        "UNIT_MULT": "0: Units",
+        "DECIMALS": "1: One"
+      }
+    },
+    {
+      "period": "2018-02",
+      "value": 5.69456443,
+      "valueText": "5.69456443",
+      "status": "",
+      "comment": "",
+      "attributes": {
+        "UNIT_MEASURE": "PCT: Percent",
+        "UNIT_MULT": "0: Units",
+        "DECIMALS": "1: One"
+      }
+    },
+    {
+      "period": "2018-03",
+      "value": 5.75058921,
+      "valueText": "5.75058921",
+      "status": "",
+      "comment": "",
+      "attributes": {
+        "UNIT_MEASURE": "PCT: Percent",
+        "UNIT_MULT": "0: Units",
+        "DECIMALS": "1: One"
+      }
+    },
+    {
+      "period": "2018-04",
+      "value": 5.51969856,
+      "valueText": "5.51969856",
+      "status": "",
+      "comment": "",
+      "attributes": {
+        "UNIT_MEASURE": "PCT: Percent",
+        "UNIT_MULT": "0: Units",
+        "DECIMALS": "1: One"
+      }
+    },
+    {
+      "period": "2018-05",
+      "value": 5.48668203,
+      "valueText": "5.48668203",
+      "status": "",
+      "comment": "",
+      "attributes": {
+        "UNIT_MEASURE": "PCT: Percent",
+        "UNIT_MULT": "0: Units",
+        "DECIMALS": "1: One"
+      }
+    },
+    {
+      "period": "2018-06",
+      "value": 5.49831651,
+      "valueText": "5.49831651",
+      "status": "",
+      "comment": "",
+      "attributes": {
+        "UNIT_MEASURE": "PCT: Percent",
+        "UNIT_MULT": "0: Units",
+        "DECIMALS": "1: One"
+      }
+    },
+    {
+      "period": "2018-07",
+      "value": 5.46327721,
+      "valueText": "5.46327721",
+      "status": "",
+      "comment": "",
+      "attributes": {
+        "UNIT_MEASURE": "PCT: Percent",
+        "UNIT_MULT": "0: Units",
+        "DECIMALS": "1: One"
+      }
+    },
+    {
+      "period": "2018-08",
+      "value": 5.29760882,
+      "valueText": "5.29760882",
+      "status": "",
+      "comment": "",
+      "attributes": {
+        "UNIT_MEASURE": "PCT: Percent",
+        "UNIT_MULT": "0: Units",
+        "DECIMALS": "1: One"
+      }
+    },
+    {
+      "period": "2018-09",
+      "value": 4.91963636,
+      "valueText": "4.91963636",
+      "status": "",
+      "comment": "",
+      "attributes": {
+        "UNIT_MEASURE": "PCT: Percent",
+        "UNIT_MULT": "0: Units",
+        "DECIMALS": "1: One"
+      }
+    },
+    {
+      "period": "2018-10",
+      "value": 4.82468435,
+      "valueText": "4.82468435",
+      "status": "",
+      "comment": "",
+      "attributes": {
+        "UNIT_MEASURE": "PCT: Percent",
+        "UNIT_MULT": "0: Units",
+        "DECIMALS": "1: One"
+      }
+    },
+    {
+      "period": "2018-11",
+      "value": 5.1090467,
+      "valueText": "5.1090467",
+      "status": "",
+      "comment": "",
+      "attributes": {
+        "UNIT_MEASURE": "PCT: Percent",
+        "UNIT_MULT": "0: Units",
+        "DECIMALS": "1: One"
+      }
+    },
+    {
+      "period": "2018-12",
+      "value": 5.03326414,
+      "valueText": "5.03326414",
+      "status": "",
+      "comment": "",
+      "attributes": {
+        "UNIT_MEASURE": "PCT: Percent",
+        "UNIT_MULT": "0: Units",
+        "DECIMALS": "1: One"
+      }
+    },
+    {
+      "period": "2019-01",
+      "value": 5.00455619,
+      "valueText": "5.00455619",
+      "status": "",
+      "comment": "",
+      "attributes": {
+        "UNIT_MEASURE": "PCT: Percent",
+        "UNIT_MULT": "0: Units",
+        "DECIMALS": "1: One"
+      }
+    },
+    {
+      "period": "2019-02",
+      "value": 5.01597577,
+      "valueText": "5.01597577",
+      "status": "",
+      "comment": "",
+      "attributes": {
+        "UNIT_MEASURE": "PCT: Percent",
+        "UNIT_MULT": "0: Units",
+        "DECIMALS": "1: One"
+      }
+    },
+    {
+      "period": "2019-03",
+      "value": 5.0653816,
+      "valueText": "5.0653816",
+      "status": "",
+      "comment": "",
+      "attributes": {
+        "UNIT_MEASURE": "PCT: Percent",
+        "UNIT_MULT": "0: Units",
+        "DECIMALS": "1: One"
+      }
+    },
+    {
+      "period": "2019-04",
+      "value": 5.25731132,
+      "valueText": "5.25731132",
+      "status": "",
+      "comment": "",
+      "attributes": {
+        "UNIT_MEASURE": "PCT: Percent",
+        "UNIT_MULT": "0: Units",
+        "DECIMALS": "1: One"
+      }
+    },
+    {
+      "period": "2019-05",
+      "value": 5.26452749,
+      "valueText": "5.26452749",
+      "status": "",
+      "comment": "",
+      "attributes": {
+        "UNIT_MEASURE": "PCT: Percent",
+        "UNIT_MULT": "0: Units",
+        "DECIMALS": "1: One"
+      }
+    },
+    {
+      "period": "2019-06",
+      "value": 5.22868146,
+      "valueText": "5.22868146",
+      "status": "",
+      "comment": "",
+      "attributes": {
+        "UNIT_MEASURE": "PCT: Percent",
+        "UNIT_MULT": "0: Units",
+        "DECIMALS": "1: One"
+      }
+    },
+    {
+      "period": "2019-07",
+      "value": 5.51895665,
+      "valueText": "5.51895665",
+      "status": "",
+      "comment": "",
+      "attributes": {
+        "UNIT_MEASURE": "PCT: Percent",
+        "UNIT_MULT": "0: Units",
+        "DECIMALS": "1: One"
+      }
+    },
+    {
+      "period": "2019-08",
+      "value": 5.24515656,
+      "valueText": "5.24515656",
+      "status": "",
+      "comment": "",
+      "attributes": {
+        "UNIT_MEASURE": "PCT: Percent",
+        "UNIT_MULT": "0: Units",
+        "DECIMALS": "1: One"
+      }
+    },
+    {
+      "period": "2019-09",
+      "value": 5.18255498,
+      "valueText": "5.18255498",
+      "status": "",
+      "comment": "",
+      "attributes": {
+        "UNIT_MEASURE": "PCT: Percent",
+        "UNIT_MULT": "0: Units",
+        "DECIMALS": "1: One"
+      }
+    },
+    {
+      "period": "2019-10",
+      "value": 5.27980182,
+      "valueText": "5.27980182",
+      "status": "",
+      "comment": "",
+      "attributes": {
+        "UNIT_MEASURE": "PCT: Percent",
+        "UNIT_MULT": "0: Units",
+        "DECIMALS": "1: One"
+      }
+    },
+    {
+      "period": "2019-11",
+      "value": 5.2440085,
+      "valueText": "5.2440085",
+      "status": "",
+      "comment": "",
+      "attributes": {
+        "UNIT_MEASURE": "PCT: Percent",
+        "UNIT_MULT": "0: Units",
+        "DECIMALS": "1: One"
+      }
+    },
+    {
+      "period": "2019-12",
+      "value": 5.15623645,
+      "valueText": "5.15623645",
+      "status": "",
+      "comment": "",
+      "attributes": {
+        "UNIT_MEASURE": "PCT: Percent",
+        "UNIT_MULT": "0: Units",
+        "DECIMALS": "1: One"
+      }
+    },
+    {
+      "period": "2020-01",
+      "value": 5.33030386,
+      "valueText": "5.33030386",
+      "status": "",
+      "comment": "",
+      "attributes": {
+        "UNIT_MEASURE": "PCT: Percent",
+        "UNIT_MULT": "0: Units",
+        "DECIMALS": "1: One"
+      }
+    },
+    {
+      "period": "2020-02",
+      "value": 5.05599592,
+      "valueText": "5.05599592",
+      "status": "",
+      "comment": "",
+      "attributes": {
+        "UNIT_MEASURE": "PCT: Percent",
+        "UNIT_MULT": "0: Units",
+        "DECIMALS": "1: One"
+      }
+    },
+    {
+      "period": "2020-03",
+      "value": 5.27464146,
+      "valueText": "5.27464146",
+      "status": "",
+      "comment": "",
+      "attributes": {
+        "UNIT_MEASURE": "PCT: Percent",
+        "UNIT_MULT": "0: Units",
+        "DECIMALS": "1: One"
+      }
+    },
+    {
+      "period": "2020-04",
+      "value": 6.73547768,
+      "valueText": "6.73547768",
+      "status": "",
+      "comment": "",
+      "attributes": {
+        "UNIT_MEASURE": "PCT: Percent",
+        "UNIT_MULT": "0: Units",
+        "DECIMALS": "1: One"
+      }
+    },
+    {
+      "period": "2020-05",
+      "value": 7.36707589,
+      "valueText": "7.36707589",
+      "status": "",
+      "comment": "",
+      "attributes": {
+        "UNIT_MEASURE": "PCT: Percent",
+        "UNIT_MULT": "0: Units",
+        "DECIMALS": "1: One"
+      }
+    },
+    {
+      "period": "2020-06",
+      "value": 7.91024163,
+      "valueText": "7.91024163",
+      "status": "",
+      "comment": "",
+      "attributes": {
+        "UNIT_MEASURE": "PCT: Percent",
+        "UNIT_MULT": "0: Units",
+        "DECIMALS": "1: One"
+      }
+    },
+    {
+      "period": "2020-07",
+      "value": 7.84535656,
+      "valueText": "7.84535656",
+      "status": "",
+      "comment": "",
+      "attributes": {
+        "UNIT_MEASURE": "PCT: Percent",
+        "UNIT_MULT": "0: Units",
+        "DECIMALS": "1: One"
+      }
+    },
+    {
+      "period": "2020-08",
+      "value": 7.35518591,
+      "valueText": "7.35518591",
+      "status": "",
+      "comment": "",
+      "attributes": {
+        "UNIT_MEASURE": "PCT: Percent",
+        "UNIT_MULT": "0: Units",
+        "DECIMALS": "1: One"
+      }
+    },
+    {
+      "period": "2020-09",
+      "value": 7.56522617,
+      "valueText": "7.56522617",
+      "status": "",
+      "comment": "",
+      "attributes": {
+        "UNIT_MEASURE": "PCT: Percent",
+        "UNIT_MULT": "0: Units",
+        "DECIMALS": "1: One"
+      }
+    },
+    {
+      "period": "2020-10",
+      "value": 7.22534712,
+      "valueText": "7.22534712",
+      "status": "",
+      "comment": "",
+      "attributes": {
+        "UNIT_MEASURE": "PCT: Percent",
+        "UNIT_MULT": "0: Units",
+        "DECIMALS": "1: One"
+      }
+    },
+    {
+      "period": "2020-11",
+      "value": 7.11289857,
+      "valueText": "7.11289857",
+      "status": "",
+      "comment": "",
+      "attributes": {
+        "UNIT_MEASURE": "PCT: Percent",
+        "UNIT_MULT": "0: Units",
+        "DECIMALS": "1: One"
+      }
+    },
+    {
+      "period": "2020-12",
+      "value": 6.90839822,
+      "valueText": "6.90839822",
+      "status": "",
+      "comment": "",
+      "attributes": {
+        "UNIT_MEASURE": "PCT: Percent",
+        "UNIT_MULT": "0: Units",
+        "DECIMALS": "1: One"
+      }
+    },
+    {
+      "period": "2021-01",
+      "value": 6.42554422,
+      "valueText": "6.42554422",
+      "status": "",
+      "comment": "",
+      "attributes": {
+        "UNIT_MEASURE": "PCT: Percent",
+        "UNIT_MULT": "0: Units",
+        "DECIMALS": "1: One"
+      }
+    },
+    {
+      "period": "2021-02",
+      "value": 6.06540352,
+      "valueText": "6.06540352",
+      "status": "",
+      "comment": "",
+      "attributes": {
+        "UNIT_MEASURE": "PCT: Percent",
+        "UNIT_MULT": "0: Units",
+        "DECIMALS": "1: One"
+      }
+    },
+    {
+      "period": "2021-03",
+      "value": 5.78325631,
+      "valueText": "5.78325631",
+      "status": "",
+      "comment": "",
+      "attributes": {
+        "UNIT_MEASURE": "PCT: Percent",
+        "UNIT_MULT": "0: Units",
+        "DECIMALS": "1: One"
+      }
+    },
+    {
+      "period": "2021-04",
+      "value": 5.50682723,
+      "valueText": "5.50682723",
+      "status": "",
+      "comment": "",
+      "attributes": {
+        "UNIT_MEASURE": "PCT: Percent",
+        "UNIT_MULT": "0: Units",
+        "DECIMALS": "1: One"
+      }
+    },
+    {
+      "period": "2021-05",
+      "value": 5.20912814,
+      "valueText": "5.20912814",
+      "status": "",
+      "comment": "",
+      "attributes": {
+        "UNIT_MEASURE": "PCT: Percent",
+        "UNIT_MULT": "0: Units",
+        "DECIMALS": "1: One"
+      }
+    },
+    {
+      "period": "2021-06",
+      "value": 4.9695123,
+      "valueText": "4.9695123",
+      "status": "",
+      "comment": "",
+      "attributes": {
+        "UNIT_MEASURE": "PCT: Percent",
+        "UNIT_MULT": "0: Units",
+        "DECIMALS": "1: One"
+      }
+    },
+    {
+      "period": "2021-07",
+      "value": 4.7353777,
+      "valueText": "4.7353777",
+      "status": "",
+      "comment": "",
+      "attributes": {
+        "UNIT_MEASURE": "PCT: Percent",
+        "UNIT_MULT": "0: Units",
+        "DECIMALS": "1: One"
+      }
+    },
+    {
+      "period": "2021-08",
+      "value": 4.4159333,
+      "valueText": "4.4159333",
+      "status": "",
+      "comment": "",
+      "attributes": {
+        "UNIT_MEASURE": "PCT: Percent",
+        "UNIT_MULT": "0: Units",
+        "DECIMALS": "1: One"
+      }
+    },
+    {
+      "period": "2021-09",
+      "value": 4.52560422,
+      "valueText": "4.52560422",
+      "status": "",
+      "comment": "",
+      "attributes": {
+        "UNIT_MEASURE": "PCT: Percent",
+        "UNIT_MULT": "0: Units",
+        "DECIMALS": "1: One"
+      }
+    },
+    {
+      "period": "2021-10",
+      "value": 4.84593243,
+      "valueText": "4.84593243",
+      "status": "",
+      "comment": "",
+      "attributes": {
+        "UNIT_MEASURE": "PCT: Percent",
+        "UNIT_MULT": "0: Units",
+        "DECIMALS": "1: One"
+      }
+    },
+    {
+      "period": "2021-11",
+      "value": 4.44630024,
+      "valueText": "4.44630024",
+      "status": "",
+      "comment": "",
+      "attributes": {
+        "UNIT_MEASURE": "PCT: Percent",
+        "UNIT_MULT": "0: Units",
+        "DECIMALS": "1: One"
+      }
+    },
+    {
+      "period": "2021-12",
+      "value": 4.02641194,
+      "valueText": "4.02641194",
+      "status": "",
+      "comment": "",
+      "attributes": {
+        "UNIT_MEASURE": "PCT: Percent",
+        "UNIT_MULT": "0: Units",
+        "DECIMALS": "1: One"
+      }
+    },
+    {
+      "period": "2022-01",
+      "value": 4.12831487,
+      "valueText": "4.12831487",
+      "status": "",
+      "comment": "",
+      "attributes": {
+        "UNIT_MEASURE": "PCT: Percent",
+        "UNIT_MULT": "0: Units",
+        "DECIMALS": "1: One"
+      }
+    },
+    {
+      "period": "2022-02",
+      "value": 3.88746552,
+      "valueText": "3.88746552",
+      "status": "",
+      "comment": "",
+      "attributes": {
+        "UNIT_MEASURE": "PCT: Percent",
+        "UNIT_MULT": "0: Units",
+        "DECIMALS": "1: One"
+      }
+    },
+    {
+      "period": "2022-03",
+      "value": 4.0174478,
+      "valueText": "4.0174478",
+      "status": "",
+      "comment": "",
+      "attributes": {
+        "UNIT_MEASURE": "PCT: Percent",
+        "UNIT_MULT": "0: Units",
+        "DECIMALS": "1: One"
+      }
+    },
+    {
+      "period": "2022-04",
+      "value": 3.86894894,
+      "valueText": "3.86894894",
+      "status": "",
+      "comment": "",
+      "attributes": {
+        "UNIT_MEASURE": "PCT: Percent",
+        "UNIT_MULT": "0: Units",
+        "DECIMALS": "1: One"
+      }
+    },
+    {
+      "period": "2022-05",
+      "value": 3.74621365,
+      "valueText": "3.74621365",
+      "status": "",
+      "comment": "",
+      "attributes": {
+        "UNIT_MEASURE": "PCT: Percent",
+        "UNIT_MULT": "0: Units",
+        "DECIMALS": "1: One"
+      }
+    },
+    {
+      "period": "2022-06",
+      "value": 3.57557109,
+      "valueText": "3.57557109",
+      "status": "",
+      "comment": "",
+      "attributes": {
+        "UNIT_MEASURE": "PCT: Percent",
+        "UNIT_MULT": "0: Units",
+        "DECIMALS": "1: One"
+      }
+    },
+    {
+      "period": "2022-07",
+      "value": 3.32264846,
+      "valueText": "3.32264846",
+      "status": "",
+      "comment": "",
+      "attributes": {
+        "UNIT_MEASURE": "PCT: Percent",
+        "UNIT_MULT": "0: Units",
+        "DECIMALS": "1: One"
+      }
+    },
+    {
+      "period": "2022-08",
+      "value": 3.39904377,
+      "valueText": "3.39904377",
+      "status": "",
+      "comment": "",
+      "attributes": {
+        "UNIT_MEASURE": "PCT: Percent",
+        "UNIT_MULT": "0: Units",
+        "DECIMALS": "1: One"
+      }
+    },
+    {
+      "period": "2022-09",
+      "value": 3.45045711,
+      "valueText": "3.45045711",
+      "status": "",
+      "comment": "",
+      "attributes": {
+        "UNIT_MEASURE": "PCT: Percent",
+        "UNIT_MULT": "0: Units",
+        "DECIMALS": "1: One"
+      }
+    },
+    {
+      "period": "2022-10",
+      "value": 3.24290667,
+      "valueText": "3.24290667",
+      "status": "",
+      "comment": "",
+      "attributes": {
+        "UNIT_MEASURE": "PCT: Percent",
+        "UNIT_MULT": "0: Units",
+        "DECIMALS": "1: One"
+      }
+    },
+    {
+      "period": "2022-11",
+      "value": 3.28060626,
+      "valueText": "3.28060626",
+      "status": "",
+      "comment": "",
+      "attributes": {
+        "UNIT_MEASURE": "PCT: Percent",
+        "UNIT_MULT": "0: Units",
+        "DECIMALS": "1: One"
+      }
+    },
+    {
+      "period": "2022-12",
+      "value": 3.28800548,
+      "valueText": "3.28800548",
+      "status": "",
+      "comment": "",
+      "attributes": {
+        "UNIT_MEASURE": "PCT: Percent",
+        "UNIT_MULT": "0: Units",
+        "DECIMALS": "1: One"
+      }
+    },
+    {
+      "period": "2023-01",
+      "value": 3.43145369,
+      "valueText": "3.43145369",
+      "status": "",
+      "comment": "",
+      "attributes": {
+        "UNIT_MEASURE": "PCT: Percent",
+        "UNIT_MULT": "0: Units",
+        "DECIMALS": "1: One"
+      }
+    },
+    {
+      "period": "2023-02",
+      "value": 3.43074053,
+      "valueText": "3.43074053",
+      "status": "",
+      "comment": "",
+      "attributes": {
+        "UNIT_MEASURE": "PCT: Percent",
+        "UNIT_MULT": "0: Units",
+        "DECIMALS": "1: One"
+      }
+    },
+    {
+      "period": "2023-03",
+      "value": 3.37498103,
+      "valueText": "3.37498103",
+      "status": "",
+      "comment": "",
+      "attributes": {
+        "UNIT_MEASURE": "PCT: Percent",
+        "UNIT_MULT": "0: Units",
+        "DECIMALS": "1: One"
+      }
+    },
+    {
+      "period": "2023-04",
+      "value": 3.6266972,
+      "valueText": "3.6266972",
+      "status": "",
+      "comment": "",
+      "attributes": {
+        "UNIT_MEASURE": "PCT: Percent",
+        "UNIT_MULT": "0: Units",
+        "DECIMALS": "1: One"
+      }
+    },
+    {
+      "period": "2023-05",
+      "value": 3.44499331,
+      "valueText": "3.44499331",
+      "status": "",
+      "comment": "",
+      "attributes": {
+        "UNIT_MEASURE": "PCT: Percent",
+        "UNIT_MULT": "0: Units",
+        "DECIMALS": "1: One"
+      }
+    },
+    {
+      "period": "2023-06",
+      "value": 3.23683754,
+      "valueText": "3.23683754",
+      "status": "",
+      "comment": "",
+      "attributes": {
+        "UNIT_MEASURE": "PCT: Percent",
+        "UNIT_MULT": "0: Units",
+        "DECIMALS": "1: One"
+      }
+    },
+    {
+      "period": "2023-07",
+      "value": 3.43967325,
+      "valueText": "3.43967325",
+      "status": "",
+      "comment": "",
+      "attributes": {
+        "UNIT_MEASURE": "PCT: Percent",
+        "UNIT_MULT": "0: Units",
+        "DECIMALS": "1: One"
+      }
+    },
+    {
+      "period": "2023-08",
+      "value": 3.44696681,
+      "valueText": "3.44696681",
+      "status": "",
+      "comment": "",
+      "attributes": {
+        "UNIT_MEASURE": "PCT: Percent",
+        "UNIT_MULT": "0: Units",
+        "DECIMALS": "1: One"
+      }
+    },
+    {
+      "period": "2023-09",
+      "value": 3.32248603,
+      "valueText": "3.32248603",
+      "status": "",
+      "comment": "",
+      "attributes": {
+        "UNIT_MEASURE": "PCT: Percent",
+        "UNIT_MULT": "0: Units",
+        "DECIMALS": "1: One"
+      }
+    },
+    {
+      "period": "2023-10",
+      "value": 3.6303679,
+      "valueText": "3.6303679",
+      "status": "",
+      "comment": "",
+      "attributes": {
+        "UNIT_MEASURE": "PCT: Percent",
+        "UNIT_MULT": "0: Units",
+        "DECIMALS": "1: One"
+      }
+    },
+    {
+      "period": "2023-11",
+      "value": 3.75823389,
+      "valueText": "3.75823389",
+      "status": "",
+      "comment": "",
+      "attributes": {
+        "UNIT_MEASURE": "PCT: Percent",
+        "UNIT_MULT": "0: Units",
+        "DECIMALS": "1: One"
+      }
+    },
+    {
+      "period": "2023-12",
+      "value": 3.75387328,
+      "valueText": "3.75387328",
+      "status": "",
+      "comment": "",
+      "attributes": {
+        "UNIT_MEASURE": "PCT: Percent",
+        "UNIT_MULT": "0: Units",
+        "DECIMALS": "1: One"
+      }
+    },
+    {
+      "period": "2024-01",
+      "value": 3.92832299,
+      "valueText": "3.92832299",
+      "status": "",
+      "comment": "",
+      "attributes": {
+        "UNIT_MEASURE": "PCT: Percent",
+        "UNIT_MULT": "0: Units",
+        "DECIMALS": "1: One"
+      }
+    },
+    {
+      "period": "2024-02",
+      "value": 3.49217446,
+      "valueText": "3.49217446",
+      "status": "",
+      "comment": "",
+      "attributes": {
+        "UNIT_MEASURE": "PCT: Percent",
+        "UNIT_MULT": "0: Units",
+        "DECIMALS": "1: One"
+      }
+    },
+    {
+      "period": "2024-03",
+      "value": 3.66170024,
+      "valueText": "3.66170024",
+      "status": "",
+      "comment": "",
+      "attributes": {
+        "UNIT_MEASURE": "PCT: Percent",
+        "UNIT_MULT": "0: Units",
+        "DECIMALS": "1: One"
+      }
+    },
+    {
+      "period": "2024-04",
+      "value": 3.80139332,
+      "valueText": "3.80139332",
+      "status": "",
+      "comment": "",
+      "attributes": {
+        "UNIT_MEASURE": "PCT: Percent",
+        "UNIT_MULT": "0: Units",
+        "DECIMALS": "1: One"
+      }
+    },
+    {
+      "period": "2024-05",
+      "value": 3.89249147,
+      "valueText": "3.89249147",
+      "status": "",
+      "comment": "",
+      "attributes": {
+        "UNIT_MEASURE": "PCT: Percent",
+        "UNIT_MULT": "0: Units",
+        "DECIMALS": "1: One"
+      }
+    },
+    {
+      "period": "2024-06",
+      "value": 3.88833824,
+      "valueText": "3.88833824",
+      "status": "",
+      "comment": "",
+      "attributes": {
+        "UNIT_MEASURE": "PCT: Percent",
+        "UNIT_MULT": "0: Units",
+        "DECIMALS": "1: One"
+      }
+    },
+    {
+      "period": "2024-07",
+      "value": 4.11988487,
+      "valueText": "4.11988487",
+      "status": "",
+      "comment": "",
+      "attributes": {
+        "UNIT_MEASURE": "PCT: Percent",
+        "UNIT_MULT": "0: Units",
+        "DECIMALS": "1: One"
+      }
+    },
+    {
+      "period": "2024-08",
+      "value": 4.00946022,
+      "valueText": "4.00946022",
+      "status": "",
+      "comment": "",
+      "attributes": {
+        "UNIT_MEASURE": "PCT: Percent",
+        "UNIT_MULT": "0: Units",
+        "DECIMALS": "1: One"
+      }
+    },
+    {
+      "period": "2024-09",
+      "value": 3.84204402,
+      "valueText": "3.84204402",
+      "status": "",
+      "comment": "",
+      "attributes": {
+        "UNIT_MEASURE": "PCT: Percent",
+        "UNIT_MULT": "0: Units",
+        "DECIMALS": "1: One"
+      }
+    },
+    {
+      "period": "2024-10",
+      "value": 3.91715037,
+      "valueText": "3.91715037",
+      "status": "",
+      "comment": "",
+      "attributes": {
+        "UNIT_MEASURE": "PCT: Percent",
+        "UNIT_MULT": "0: Units",
+        "DECIMALS": "1: One"
+      }
+    },
+    {
+      "period": "2024-11",
+      "value": 3.78846766,
+      "valueText": "3.78846766",
+      "status": "",
+      "comment": "",
+      "attributes": {
+        "UNIT_MEASURE": "PCT: Percent",
+        "UNIT_MULT": "0: Units",
+        "DECIMALS": "1: One"
+      }
+    },
+    {
+      "period": "2024-12",
+      "value": 3.97329632,
+      "valueText": "3.97329632",
+      "status": "",
+      "comment": "",
+      "attributes": {
+        "UNIT_MEASURE": "PCT: Percent",
+        "UNIT_MULT": "0: Units",
+        "DECIMALS": "1: One"
+      }
+    },
+    {
+      "period": "2025-01",
+      "value": 4.06558962,
+      "valueText": "4.06558962",
+      "status": "",
+      "comment": "",
+      "attributes": {
+        "UNIT_MEASURE": "PCT: Percent",
+        "UNIT_MULT": "0: Units",
+        "DECIMALS": "1: One"
+      }
+    },
+    {
+      "period": "2025-02",
+      "value": 3.99461091,
+      "valueText": "3.99461091",
+      "status": "",
+      "comment": "",
+      "attributes": {
+        "UNIT_MEASURE": "PCT: Percent",
+        "UNIT_MULT": "0: Units",
+        "DECIMALS": "1: One"
+      }
+    },
+    {
+      "period": "2025-03",
+      "value": 4.07642022,
+      "valueText": "4.07642022",
+      "status": "",
+      "comment": "",
+      "attributes": {
+        "UNIT_MEASURE": "PCT: Percent",
+        "UNIT_MULT": "0: Units",
+        "DECIMALS": "1: One"
+      }
+    },
+    {
+      "period": "2025-04",
+      "value": 4.12181958,
+      "valueText": "4.12181958",
+      "status": "",
+      "comment": "",
+      "attributes": {
+        "UNIT_MEASURE": "PCT: Percent",
+        "UNIT_MULT": "0: Units",
+        "DECIMALS": "1: One"
+      }
+    },
+    {
+      "period": "2025-05",
+      "value": 4.00728005,
+      "valueText": "4.00728005",
+      "status": "",
+      "comment": "",
+      "attributes": {
+        "UNIT_MEASURE": "PCT: Percent",
+        "UNIT_MULT": "0: Units",
+        "DECIMALS": "1: One"
+      }
+    },
+    {
+      "period": "2025-06",
+      "value": 4.21390706,
+      "valueText": "4.21390706",
+      "status": "",
+      "comment": "",
+      "attributes": {
+        "UNIT_MEASURE": "PCT: Percent",
+        "UNIT_MULT": "0: Units",
+        "DECIMALS": "1: One"
+      }
+    },
+    {
+      "period": "2025-07",
+      "value": 4.19390256,
+      "valueText": "4.19390256",
+      "status": "",
+      "comment": "",
+      "attributes": {
+        "UNIT_MEASURE": "PCT: Percent",
+        "UNIT_MULT": "0: Units",
+        "DECIMALS": "1: One"
+      }
+    },
+    {
+      "period": "2025-08",
+      "value": 4.19889949,
+      "valueText": "4.19889949",
+      "status": "",
+      "comment": "",
+      "attributes": {
+        "UNIT_MEASURE": "PCT: Percent",
+        "UNIT_MULT": "0: Units",
+        "DECIMALS": "1: One"
+      }
+    },
+    {
+      "period": "2025-09",
+      "value": 4.26637109,
+      "valueText": "4.26637109",
+      "status": "",
+      "comment": "",
+      "attributes": {
+        "UNIT_MEASURE": "PCT: Percent",
+        "UNIT_MULT": "0: Units",
+        "DECIMALS": "1: One"
+      }
+    },
+    {
+      "period": "2025-10",
+      "value": 4.1197077,
+      "valueText": "4.1197077",
+      "status": "",
+      "comment": "",
+      "attributes": {
+        "UNIT_MEASURE": "PCT: Percent",
+        "UNIT_MULT": "0: Units",
+        "DECIMALS": "1: One"
+      }
+    },
+    {
+      "period": "2025-11",
+      "value": 4.20642666,
+      "valueText": "4.20642666",
+      "status": "",
+      "comment": "",
+      "attributes": {
+        "UNIT_MEASURE": "PCT: Percent",
+        "UNIT_MULT": "0: Units",
+        "DECIMALS": "1: One"
+      }
+    },
+    {
+      "period": "2025-12",
+      "value": 3.99904139,
+      "valueText": "3.99904139",
+      "status": "",
+      "comment": "",
+      "attributes": {
+        "UNIT_MEASURE": "PCT: Percent",
+        "UNIT_MULT": "0: Units",
+        "DECIMALS": "1: One"
+      }
+    },
+    {
+      "period": "2026-01",
+      "value": 3.80907584,
+      "valueText": "3.80907584",
+      "status": "",
+      "comment": "",
+      "attributes": {
+        "UNIT_MEASURE": "PCT: Percent",
+        "UNIT_MULT": "0: Units",
+        "DECIMALS": "1: One"
+      }
+    },
+    {
+      "period": "2026-02",
+      "value": 4.12946666,
+      "valueText": "4.12946666",
+      "status": "",
+      "comment": "",
+      "attributes": {
+        "UNIT_MEASURE": "PCT: Percent",
+        "UNIT_MULT": "0: Units",
+        "DECIMALS": "1: One"
+      }
+    },
+    {
+      "period": "2026-03",
+      "value": 4.16216984,
+      "valueText": "4.16216984",
+      "status": "",
+      "comment": "",
+      "attributes": {
+        "UNIT_MEASURE": "PCT: Percent",
+        "UNIT_MULT": "0: Units",
+        "DECIMALS": "1: One"
+      }
+    },
+    {
+      "period": "2026-04",
+      "value": 4.26722609,
+      "valueText": "4.26722609",
+      "status": "",
+      "comment": "",
+      "attributes": {
+        "UNIT_MEASURE": "PCT: Percent",
+        "UNIT_MULT": "0: Units",
+        "DECIMALS": "1: One"
+      }
+    },
+    {
+      "period": "2026-05",
+      "value": 4.21989085,
+      "valueText": "4.21989085",
+      "status": "",
+      "comment": "",
+      "attributes": {
+        "UNIT_MEASURE": "PCT: Percent",
+        "UNIT_MULT": "0: Units",
+        "DECIMALS": "1: One"
+      }
+    },
+    {
+      "period": "2026-06",
+      "value": 4.31764717,
+      "valueText": "4.31764717",
+      "status": "",
+      "comment": "",
+      "attributes": {
+        "UNIT_MEASURE": "PCT: Percent",
+        "UNIT_MULT": "0: Units",
+        "DECIMALS": "1: One"
+      }
+    },
+    {
+      "period": "2026-07",
+      "value": 4.38625178,
+      "valueText": "4.38625178",
+      "status": "",
+      "comment": "",
+      "attributes": {
+        "UNIT_MEASURE": "PCT: Percent",
+        "UNIT_MULT": "0: Units",
+        "DECIMALS": "1: One"
+      }
+    },
+    {
+      "period": "2026-08",
+      "value": 4.53349567,
+      "valueText": "4.53349567",
+      "status": "",
+      "comment": "",
+      "attributes": {
+        "UNIT_MEASURE": "PCT: Percent",
+        "UNIT_MULT": "0: Units",
+        "DECIMALS": "1: One"
+      }
+    },
+    {
+      "period": "2026-09",
+      "value": 4.68581006,
+      "valueText": "4.68581006",
+      "status": "",
+      "comment": "",
+      "attributes": {
+        "UNIT_MEASURE": "PCT: Percent",
+        "UNIT_MULT": "0: Units",
+        "DECIMALS": "1: One"
+      }
+    },
+    {
+      "period": "2026-10",
+      "value": 4.82571012,
+      "valueText": "4.82571012",
+      "status": "",
+      "comment": "",
+      "attributes": {
+        "UNIT_MEASURE": "PCT: Percent",
+        "UNIT_MULT": "0: Units",
+        "DECIMALS": "1: One"
+      }
+    }
+  ]
+}

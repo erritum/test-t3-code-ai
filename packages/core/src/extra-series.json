@@ -1,1 +1,41 @@
-[]
+[
+  {
+    "id": "unemployment-rate-looking-for-full-time-work",
+    "title": "Unemployment rate: looking for full-time work",
+    "explanation": "The unemployment rate for people looking for full-time work. Seasonal adjustment reduces recurring seasonal effects.",
+    "keywords": "unemployment unemployed full-time work labour labor percent",
+    "dataflow": "ABS:LF(1.0.0)",
+    "seriesKey": "M14.3.1599.20.AUS.M",
+    "dimensions": {
+      "MEASURE": "M14",
+      "SEX": "3",
+      "AGE": "1599",
+      "TSEST": "20",
+      "REGION": "AUS",
+      "FREQ": "M"
+    },
+    "columns": [
+      "DATAFLOW",
+      "MEASURE",
+      "SEX",
+      "AGE",
+      "TSEST",
+      "REGION",
+      "FREQ",
+      "TIME_PERIOD",
+      "OBS_VALUE",
+      "UNIT_MEASURE",
+      "UNIT_MULT",
+      "OBS_STATUS",
+      "OBS_COMMENT",
+      "DECIMALS"
+    ],
+    "unitCode": "PCT",
+    "frequency": "monthly",
+    "topic": "LABOUR",
+    "unit": "per cent",
+    "decimals": 1,
+    "subtitle": "Persons · Australia · Seasonally adjusted",
+    "sourcePage": "https://www.abs.gov.au/statistics/labour/employment-and-unemployment/labour-force-australia"
+  }
+]
