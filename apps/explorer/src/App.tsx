@@ -27,6 +27,7 @@ import {
 } from '../../../packages/core/src/domain';
 import { seriesDefinitions } from '../../../packages/core/src/catalog';
 import { Chart } from './Chart';
+import { chartAxisDescription } from './chart-model';
 import { generatedSnapshots } from './generated-snapshots';
 import { PeriodPicker } from './PeriodPicker';
 import { colours as c } from './tokens';
@@ -454,7 +455,7 @@ export default function App() {
                       How it has changed
                     </Text>
                     <Text style={styles.bodyMuted}>
-                      {definition.unit} · {definition.frequency} · vertical axis starts at zero
+                      {definition.unit} · {definition.frequency} · {chartAxisDescription(filtered)}
                     </Text>
                   </View>
                   <Text style={styles.chartBadge}>ABS</Text>
