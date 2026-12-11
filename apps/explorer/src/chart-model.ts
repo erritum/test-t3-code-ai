@@ -14,6 +14,13 @@ export const periodLabelY = 255;
 
 export type ChartProps = { observations: Observation[]; frequency: Frequency; unit: string };
 
+/** Describe the same zero-inclusive scale used by chartModel for the visible range. */
+export function chartAxisDescription(observations: Observation[]): string {
+  return observations.some(({ value }) => value !== null && value < 0)
+    ? 'vertical axis includes negative values'
+    : 'vertical axis starts at zero';
+}
+
 export function chartModel({ observations, frequency, unit }: ChartProps) {
   const values = observations.flatMap(({ value }) => (value === null ? [] : [value]));
   if (!values.length) return null;

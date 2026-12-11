@@ -1,8 +1,11 @@
 import { readFile, writeFile } from 'node:fs/promises';
 import { resolve } from 'node:path';
 import { pathToFileURL } from 'node:url';
-import { seriesDefinitions, type SeriesDefinition } from '../packages/core/src/catalog';
-import extraSeries from '../packages/core/src/extra-series.json';
+import {
+  extraSeriesDefinitions,
+  seriesDefinitions,
+  type SeriesDefinition,
+} from '../packages/core/src/catalog';
 import { ingestSeries } from './ingest-series';
 import { readAllReleases, safeReleaseUrl, type ReleaseEntry } from './release-calendar';
 import { releaseCandidates } from './release-candidates';
@@ -154,7 +157,7 @@ async function main() {
   const stats = await syncReleases({
     ...calendar,
     existing: seriesDefinitions,
-    extras: extraSeries as SeriesDefinition[],
+    extras: extraSeriesDefinitions,
     candidates: releaseCandidates,
     dataDirectory: resolve('apps/explorer/data'),
     extraPath: resolve('packages/core/src/extra-series.json'),
