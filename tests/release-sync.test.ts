@@ -3,7 +3,7 @@ import { tmpdir } from 'node:os';
 import { join } from 'node:path';
 import { describe, expect, it, vi } from 'vitest';
 import { parse } from 'yaml';
-import { seriesDefinitions } from '../packages/core/src/catalog';
+import { normalizeExtraSeries, seriesDefinitions } from '../packages/core/src/catalog';
 import {
   fetchCalendarPage,
   MAX_CALENDAR_BYTES,
@@ -30,6 +30,34 @@ const labourHeader =
 const labourRow =
   'ABS:LF(1.0.0),M14: Unemployment rate - looking for full-time work,3: Persons,1599: Total (age),20: Seasonally Adjusted,AUS: Australia,M: Monthly,2024-01,3.2,PCT: Percent,0: Units,,,1: One';
 const entry = (url: string) => ({ url, title: 'Example', date: '2026-12-10T00:30:00Z', topic: '' });
+
+it('normalizes multiple generated series with different dimension keys', () => {
+  const trade = releaseCandidates.find(({ id }) => id === 'balance-on-goods')!;
+  const labour = releaseCandidates.find(
+    ({ id }) => id === 'unemployment-rate-looking-for-full-time-work',
+  )!;
+  // JSON imports infer absent dimension keys as optional undefined in this mixed array.
+  const mixed = [
+    {
+      ...trade,
+      dimensions: { MEASURE: 'M1', DATA_ITEM: '170', TSEST: '20', REGION: 'AUS', FREQ: 'M' },
+    },
+    {
+      ...labour,
+      dimensions: { MEASURE: 'M14', SEX: '3', AGE: '1599', TSEST: '20', REGION: 'AUS', FREQ: 'M' },
+    },
+  ];
+  const normalized = normalizeExtraSeries(mixed);
+  expect(normalized.map(({ id }) => id)).toEqual([
+    'balance-on-goods',
+    'unemployment-rate-looking-for-full-time-work',
+  ]);
+  expect(normalized[0].dimensions).toEqual(mixed[0].dimensions);
+  expect(normalized[1].dimensions).toEqual(mixed[1].dimensions);
+  expect(() => normalizeExtraSeries([{ ...trade, frequency: 'annual' }])).toThrow(
+    'Unsupported generated series frequency',
+  );
+});
 
 describe('ABS release calendar', () => {
   it('parses the official row structure and decodes text, reporting malformed rows', () => {

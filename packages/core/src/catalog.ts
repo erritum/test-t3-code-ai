@@ -19,6 +19,33 @@ export type SeriesDefinition = {
   sourcePage: string;
 };
 
+type RawExtraSeries = Omit<SeriesDefinition, 'frequency' | 'dimensions'> & {
+  frequency: string;
+  dimensions: Record<string, string | undefined>;
+};
+
+/** Normalize JSON imports with different dimension sets without losing type checks. */
+export function normalizeExtraSeries(definitions: RawExtraSeries[]): SeriesDefinition[] {
+  return definitions.map((definition) => {
+    if (definition.frequency !== 'monthly' && definition.frequency !== 'quarterly') {
+      throw new Error('Unsupported generated series frequency');
+    }
+    const entries: [string, string][] = Object.entries(definition.dimensions).map(
+      ([name, code]) => {
+        if (typeof code !== 'string') throw new Error('Invalid generated series dimension');
+        return [name, code];
+      },
+    );
+    return {
+      ...definition,
+      frequency: definition.frequency,
+      dimensions: Object.fromEntries(entries),
+    };
+  });
+}
+
+export const extraSeriesDefinitions = normalizeExtraSeries(extraSeries);
+
 const labourColumns = [
   'DATAFLOW',
   'MEASURE',
@@ -148,5 +175,5 @@ export const seriesDefinitions: SeriesDefinition[] = [
     sourcePage:
       'https://www.abs.gov.au/statistics/economy/national-accounts/australian-national-accounts-national-income-expenditure-and-product',
   },
-  ...(extraSeries as SeriesDefinition[]),
+  ...extraSeriesDefinitions,
 ];

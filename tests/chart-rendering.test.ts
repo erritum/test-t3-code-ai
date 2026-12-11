@@ -1,5 +1,10 @@
 import { expect, it } from 'vitest';
-import { chartModel, plotLeft, plotRight } from '../apps/explorer/src/chart-model';
+import {
+  chartAxisDescription,
+  chartModel,
+  plotLeft,
+  plotRight,
+} from '../apps/explorer/src/chart-model';
 import type { Observation } from '../packages/core/src/domain';
 
 function point(period: string, value: number | null, status = ''): Observation {
@@ -41,6 +46,12 @@ it('keeps negative and positive values inside the plotted range', () => {
   expect(points.every(({ y }) => y >= 30 && y <= 230)).toBe(true);
   expect(Number(chart!.ticks[0].label)).toBeLessThan(0);
   expect(Number(chart!.ticks[2].label)).toBeGreaterThan(0);
+  expect(chartAxisDescription([point('2026-01', -100)])).toBe(
+    'vertical axis includes negative values',
+  );
+  expect(chartAxisDescription([point('2026-02', 0), point('2026-03', 200)])).toBe(
+    'vertical axis starts at zero',
+  );
 });
 
 it('preserves empty and single-value charts', () => {
