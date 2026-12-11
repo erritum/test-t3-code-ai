@@ -51,6 +51,11 @@ export function renderGeneratedSnapshots(definitions: SeriesDefinition[]): strin
   ].join('\n');
 }
 
+export type SkippedRelease = {
+  url: string;
+  reason: 'not-yet-released' | 'no-reviewed-mapping';
+};
+
 type SyncOptions = {
   entries: ReleaseEntry[];
   invalid: number;
@@ -89,10 +94,16 @@ export async function syncReleases(options: SyncOptions) {
     unchanged: 0,
     failed: 0,
   };
+  const skippedReleases: SkippedRelease[] = [];
   const seen = new Set<string>();
   const completed = new Set<string>();
   const definitions = [...existing];
   for (const entry of entries) {
+    // Only publish canonical, query-free ABS URLs even if a caller bypasses the parser.
+    if (safeReleaseUrl(entry.url) !== entry.url || !Number.isFinite(Date.parse(entry.date))) {
+      stats.invalid++;
+      continue;
+    }
     if (seen.has(entry.url)) {
       stats.duplicates++;
       continue;
@@ -100,6 +111,7 @@ export async function syncReleases(options: SyncOptions) {
     seen.add(entry.url);
     if (Date.parse(entry.date) > (options.now ?? Date.now())) {
       stats.skipped++;
+      skippedReleases.push({ url: entry.url, reason: 'not-yet-released' });
       continue;
     }
     const applicable = [
@@ -110,6 +122,7 @@ export async function syncReleases(options: SyncOptions) {
     ].filter((definition) => matchesPublication(entry.url, definition.sourcePage));
     if (!applicable.length) {
       stats.skipped++;
+      skippedReleases.push({ url: entry.url, reason: 'no-reviewed-mapping' });
       continue;
     }
     stats.matched++;
@@ -149,7 +162,7 @@ export async function syncReleases(options: SyncOptions) {
     await writeFile(extraPath, `${JSON.stringify(extras, null, 2)}\n`, 'utf8');
     await writeFile(generatedPath, renderGeneratedSnapshots(extras), 'utf8');
   }
-  return stats;
+  return { ...stats, skippedReleases };
 }
 
 async function main() {
@@ -163,7 +176,16 @@ async function main() {
     extraPath: resolve('packages/core/src/extra-series.json'),
     generatedPath: resolve('apps/explorer/src/generated-snapshots.ts'),
   });
-  console.log(JSON.stringify({ pages: calendar.pages, ...stats }));
+  const { skippedReleases, ...counts } = stats;
+  const skippedReport = process.env.ABS_SKIPPED_REPORT;
+  if (skippedReport) {
+    await writeFile(
+      skippedReport,
+      `${JSON.stringify({ version: 1, invalidCount: counts.invalid, entries: skippedReleases }, null, 2)}\n`,
+      'utf8',
+    );
+  }
+  console.log(JSON.stringify({ pages: calendar.pages, ...counts }));
   const summary = process.env.GITHUB_STEP_SUMMARY;
   if (summary)
     await writeFile(
