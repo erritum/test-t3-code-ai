@@ -60,6 +60,12 @@ The [Hermes provisioning record](evidence/cloudflare-staging-monitor.md) documen
 
 The requested Access token lifetime was 90 days (2160 hours); verify the actual expiry in the Cloudflare dashboard and record owner and expiry in a restricted inventory. Renewal extends validity without replacing the secret. To rotate a healthy credential, use a short overlap if supported, write the replacement directly to GitHub's `staging-monitor` environment (keep the Client ID if unchanged), and run the manual monitor before the old secret expires. Verify that signed-out requests still redirect and that the authenticated chart flow passes. If exposure is suspected, revoke the old secret immediately rather than using overlap, replace it securely and rerun the checks. Never paste values in a command log, screenshot, issue, or chat. Do not rotate the deployment API token as part of this procedure; see the [credential lifecycle runbook](credential-lifecycle.md) for deployment-token rotation and metadata-only expiry alerts. Repository-wide rotation is tracked in [#38](https://github.com/erritum/test-t3-code-ai/issues/38).
 
+## Browser response policy
+
+Cloudflare reads the `_headers` file copied into the web export. The static app limits scripts and network requests to its own origin, denies framing and unnecessary browser permissions, prevents MIME sniffing, suppresses referrers, and asks search engines not to index staging. Inline styles remain allowed for the Expo reset and React Native Web. A search-engine directive or response header is not a substitute for Cloudflare Access.
+
+After the build containing `_headers` is deployed, run **Staging monitor** on `main` with **verify security headers** enabled. It checks the authenticated homepage headers and then exercises the chart flow with the policy in effect. Only after this passes, set `STAGING_VERIFY_HEADERS=true` if the normal and scheduled monitor should enforce the headers continuously. Clear that variable before a deliberate rollback to a build that predates the header policy, then re-verify before enabling it again. Monitor failures report header names, not response values.
+
 ## Operating and rollback
 
 ### Supervised rollback drill

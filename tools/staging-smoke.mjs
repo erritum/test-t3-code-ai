@@ -2,6 +2,7 @@ import { appendFileSync } from 'node:fs';
 import { performance } from 'node:perf_hooks';
 import { chromium } from '@playwright/test';
 import { stagingUrl } from './check-staging-access.mjs';
+import { unexpectedHeaders } from './staging-security-headers.mjs';
 
 const clientId = process.env.STAGING_ACCESS_CLIENT_ID;
 const clientSecret = process.env.STAGING_ACCESS_CLIENT_SECRET;
@@ -55,6 +56,15 @@ try {
   if (!home?.ok() || new URL(page.url()).origin !== origin)
     throw new Error('Homepage unavailable.');
   const homepageMs = Math.round(performance.now() - start);
+  const verifyHeaders = process.env.VERIFY_STAGING_HEADERS === 'true';
+  if (verifyHeaders) {
+    checkpoint = 'authenticated response headers';
+    const unexpected = unexpectedHeaders(home.headers());
+    if (unexpected.length) {
+      console.error(`Missing or unexpected response headers: ${unexpected.join(', ')}.`);
+      throw new Error('Staging response headers did not match the asset policy.');
+    }
+  }
 
   checkpoint = 'first chart';
   await page.getByLabel('Search statistics').fill('inflation');
@@ -86,6 +96,7 @@ try {
     `- Homepage DOM ready: ${homepageMs} ms`,
     `- First chart ready: ${chartReadyMs} ms (includes searching and opening the chart)`,
     '- Series switch passed; no uncaught browser errors.',
+    ...(verifyHeaders ? ['- Authenticated response headers matched the static asset policy.'] : []),
   ].join('\n');
   console.log(result);
   if (process.env.GITHUB_STEP_SUMMARY) {

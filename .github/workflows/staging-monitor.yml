@@ -6,6 +6,10 @@ on:
         description: Fail this run deliberately to test GitHub failure notifications (no credentials)
         type: boolean
         default: false
+      verify_security_headers:
+        description: Check the asset headers after a build that includes them has been deployed
+        type: boolean
+        default: false
   schedule:
     - cron: '13,43 * * * *'
 permissions:
@@ -40,6 +44,7 @@ jobs:
         env:
           STAGING_ACCESS_CLIENT_ID: ${{ secrets.STAGING_ACCESS_CLIENT_ID }}
           STAGING_ACCESS_CLIENT_SECRET: ${{ secrets.STAGING_ACCESS_CLIENT_SECRET }}
+          VERIFY_STAGING_HEADERS: ${{ inputs.verify_security_headers || vars.STAGING_VERIFY_HEADERS == 'true' }}
         run: node tools/staging-smoke.mjs
 
   alert_test:
