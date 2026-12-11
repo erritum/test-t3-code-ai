@@ -1,87 +1,120 @@
-import React from 'react';
+import React, { useState } from 'react';
 import { Text, View } from 'react-native';
-import Svg, { Circle, Line, Polyline, Text as SvgText } from 'react-native-svg';
 import {
-  chartSegments,
-  periodIndex,
-  type Frequency,
-  type Observation,
-} from '../../../packages/core/src/domain';
+  chartHeight,
+  chartModel,
+  chartWidth,
+  displayHeight,
+  periodLabelY,
+  plotLeft,
+  plotRight,
+  type ChartProps,
+} from './chart-model';
 import { colours } from './tokens';
 
-export function Chart({
-  observations,
-  frequency,
-  unit,
-}: {
-  observations: Observation[];
-  frequency: Frequency;
-  unit: string;
-}) {
-  const values = observations.flatMap((item) => (item.value === null ? [] : [item.value]));
-  if (!values.length) return <Text>No observations in this range.</Text>;
-  const first = periodIndex(observations[0].period, frequency)!;
-  const last = periodIndex(observations[observations.length - 1].period, frequency)!;
-  const maximum = Math.max(...values, 1) * 1.05;
-  const x = (period: string) =>
-    58 + ((periodIndex(period, frequency)! - first) / Math.max(last - first, 1)) * 714;
-  const y = (value: number) => 230 - (value / maximum) * 200;
-  const ticks = [0, 0.5, 1];
-  const segments = chartSegments(observations, frequency);
+export function Chart(props: ChartProps) {
+  const [width, setWidth] = useState(0);
+  const chart = chartModel(props);
+  if (!chart) return <Text>No observations in this range.</Text>;
+
+  const scale = Math.min(width / chartWidth, displayHeight / chartHeight);
+  const fontSize = Math.max(9, 12 * scale);
+  const stroke = Math.max(1.5, 3 * scale);
+  const dot = Math.max(3, 6 * scale);
+
   return (
     <View
       accessible
-      accessibilityLabel={`Line chart. ${observations[0].period} to ${observations.at(-1)?.period}. ${unit}. The full observations are available in the table below.`}
+      accessibilityLabel={chart.label}
+      onLayout={({ nativeEvent }) => setWidth(nativeEvent.layout.width)}
+      style={{ height: displayHeight, alignItems: 'center', justifyContent: 'center' }}
     >
-      <Svg viewBox="0 0 800 270" width="100%" height={260}>
-        {ticks.map((tick) => (
-          <React.Fragment key={tick}>
-            <Line
-              x1="58"
-              y1={y(maximum * tick)}
-              x2="772"
-              y2={y(maximum * tick)}
-              stroke={colours.border}
-              strokeWidth="1"
-            />
-            <SvgText
-              x="48"
-              y={y(maximum * tick) + 4}
-              textAnchor="end"
-              fill={colours.muted}
-              fontSize="12"
-            >
-              {(maximum * tick).toFixed(0)}
-            </SvgText>
-          </React.Fragment>
-        ))}
-        {segments.map((segment) =>
-          segment.length === 1 ? (
-            <Circle
-              key={segment[0].period}
-              cx={x(segment[0].period)}
-              cy={y(segment[0].value!)}
-              r="3"
-              fill={colours.primary}
-            />
-          ) : (
-            <Polyline
-              key={segment[0].period}
-              points={segment.map((item) => `${x(item.period)},${y(item.value!)}`).join(' ')}
-              fill="none"
-              stroke={colours.primary}
-              strokeWidth="3"
-              strokeLinejoin="round"
-            />
-          ),
-        )}
-        <SvgText x="58" y="255" fill={colours.muted} fontSize="12">
-          {observations[0].period}
-        </SvgText>
-        <SvgText x="772" y="255" textAnchor="end" fill={colours.muted} fontSize="12">
-          {observations.at(-1)?.period}
-        </SvgText>
-      </Svg>
+      {scale > 0 && (
+        <View
+          importantForAccessibility="no-hide-descendants"
+          style={{ width: chartWidth * scale, height: chartHeight * scale }}
+        >
+          {chart.ticks.map(({ y, label }) => (
+            <React.Fragment key={y}>
+              <View
+                style={{
+                  position: 'absolute',
+                  left: plotLeft * scale,
+                  top: y * scale,
+                  width: (plotRight - plotLeft) * scale,
+                  height: 1,
+                  backgroundColor: colours.border,
+                }}
+              />
+              <Text
+                numberOfLines={1}
+                style={{
+                  position: 'absolute',
+                  left: 0,
+                  width: 52 * scale,
+                  top: y * scale - fontSize / 2,
+                  textAlign: 'right',
+                  color: colours.muted,
+                  fontSize,
+                }}
+              >
+                {label}
+              </Text>
+            </React.Fragment>
+          ))}
+          {chart.segments.flatMap((segment) =>
+            segment.map((point, index) => {
+              const previous = segment[index - 1];
+              if (!previous) {
+                return segment.length === 1 ? (
+                  <View
+                    key={point.period}
+                    style={{
+                      position: 'absolute',
+                      left: point.x * scale - dot / 2,
+                      top: point.y * scale - dot / 2,
+                      width: dot,
+                      height: dot,
+                      borderRadius: dot / 2,
+                      backgroundColor: colours.primary,
+                    }}
+                  />
+                ) : null;
+              }
+              const length = Math.hypot(point.x - previous.x, point.y - previous.y) * scale;
+              const angle = Math.atan2(point.y - previous.y, point.x - previous.x);
+              return (
+                <View
+                  key={point.period}
+                  style={{
+                    position: 'absolute',
+                    left: ((point.x + previous.x) / 2) * scale - (length + stroke) / 2,
+                    top: ((point.y + previous.y) / 2) * scale - stroke / 2,
+                    width: length + stroke,
+                    height: stroke,
+                    borderRadius: stroke / 2,
+                    backgroundColor: colours.primary,
+                    transform: [{ rotate: `${angle}rad` }],
+                  }}
+                />
+              );
+            }),
+          )}
+          <View
+            style={{
+              position: 'absolute',
+              left: plotLeft * scale,
+              right: (chartWidth - plotRight) * scale,
+              top: periodLabelY * scale - fontSize,
+              flexDirection: 'row',
+              justifyContent: 'space-between',
+            }}
+          >
+            <Text style={{ color: colours.muted, fontSize }}>{chart.start}</Text>
+            <Text style={{ color: colours.muted, fontSize }}>{chart.end}</Text>
+          </View>
+        </View>
+      )}
     </View>
   );
 }
