@@ -1,0 +1,43 @@
+import {
+  chartSegments,
+  periodIndex,
+  type Frequency,
+  type Observation,
+} from '../../../packages/core/src/domain';
+
+export const chartWidth = 800;
+export const chartHeight = 270;
+export const displayHeight = 260;
+export const plotLeft = 58;
+export const plotRight = 772;
+export const periodLabelY = 255;
+
+export type ChartProps = { observations: Observation[]; frequency: Frequency; unit: string };
+
+export function chartModel({ observations, frequency, unit }: ChartProps) {
+  const values = observations.flatMap(({ value }) => (value === null ? [] : [value]));
+  if (!values.length) return null;
+  const start = observations[0].period;
+  const end = observations.at(-1)!.period;
+  const first = periodIndex(start, frequency)!;
+  const last = periodIndex(end, frequency)!;
+  const span = Math.max(last - first, 1);
+  const maximum = Math.max(...values, 1) * 1.05;
+  const y = (value: number) => 230 - (value / maximum) * 200;
+  return {
+    start,
+    end,
+    label: `Line chart. ${start} to ${end}. ${unit}. The full observations are available in the table below.`,
+    ticks: [0, 0.5, 1].map((fraction) => ({
+      y: y(maximum * fraction),
+      label: (maximum * fraction).toFixed(0),
+    })),
+    segments: chartSegments(observations, frequency).map((segment) =>
+      segment.map(({ period, value }) => ({
+        period,
+        x: plotLeft + ((periodIndex(period, frequency)! - first) / span) * (plotRight - plotLeft),
+        y: y(value!),
+      })),
+    ),
+  };
+}

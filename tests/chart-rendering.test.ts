@@ -1,0 +1,40 @@
+import { expect, it } from 'vitest';
+import { chartModel, plotLeft, plotRight } from '../apps/explorer/src/chart-model';
+import type { Observation } from '../packages/core/src/domain';
+
+function point(period: string, value: number | null, status = ''): Observation {
+  return { period, value, valueText: '', status, comment: '', attributes: {} };
+}
+
+it('preserves calendar spacing, gap breaks and the accessible description on both platforms', () => {
+  const chart = chartModel({
+    observations: [
+      point('2025-Q1', 1),
+      point('2025-Q2', 2),
+      point('2025-Q3', 3, 'flagged'),
+      point('2025-Q4', 4),
+      point('2026-Q2', 5),
+    ],
+    frequency: 'quarterly',
+    unit: 'index points',
+  });
+  expect(chart?.label).toContain('2025-Q1 to 2026-Q2. index points');
+  expect(chart?.segments.map((segment) => segment.map(({ period }) => period))).toEqual([
+    ['2025-Q1', '2025-Q2'],
+    ['2025-Q4'],
+    ['2026-Q2'],
+  ]);
+  expect(chart?.segments[0][0].x).toBe(plotLeft);
+  expect(chart?.segments[2][0].x).toBe(plotRight);
+  expect(chart?.segments[0][1].y).toBeLessThan(chart?.segments[0][0].y ?? 0);
+});
+
+it('preserves empty and single-value charts', () => {
+  expect(chartModel({ observations: [], frequency: 'monthly', unit: 'per cent' })).toBeNull();
+  const chart = chartModel({
+    observations: [point('2026-01', 4.1)],
+    frequency: 'monthly',
+    unit: 'per cent',
+  });
+  expect(chart?.segments[0]).toEqual([expect.objectContaining({ period: '2026-01', x: plotLeft })]);
+});
