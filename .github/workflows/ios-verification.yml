@@ -63,3 +63,25 @@ jobs:
           path: ${{ runner.temp }}/ios-simulator-test-only.zip
           if-no-files-found: error
           retention-days: 7
+      - name: Verify the standalone app renders on an iPhone simulator
+        timeout-minutes: 12
+        run: |
+          app="$RUNNER_TEMP/ios-verification/Build/Products/Release-iphonesimulator/ExplorerVerification.app"
+          xcrun simctl list devices available --json > "$RUNNER_TEMP/ios-devices.json"
+          device=$(jq -er '[.devices[][] | select(.isAvailable and (.name | startswith("iPhone")))][0].udid' "$RUNNER_TEMP/ios-devices.json")
+          trap 'xcrun simctl shutdown "$device" >/dev/null 2>&1 || true' EXIT
+          xcrun simctl boot "$device"
+          xcrun simctl bootstatus "$device" -b
+          xcrun simctl install "$device" "$app"
+          xcrun simctl launch "$device" dev.abs.explorer.verification
+          xcrun swiftc tools/check-ios-catalogue.swift -o "$RUNNER_TEMP/check-ios-catalogue"
+          for attempt in 1 2 3 4 5 6 7 8; do
+            xcrun simctl io "$device" screenshot "$RUNNER_TEMP/ios-catalogue.png"
+            if "$RUNNER_TEMP/check-ios-catalogue" "$RUNNER_TEMP/ios-catalogue.png"; then
+              echo 'The standalone iOS app rendered the catalogue without Metro.' >> "$GITHUB_STEP_SUMMARY"
+              exit 0
+            fi
+            sleep 3
+          done
+          echo 'The verification app launched, but its catalogue screen was not confirmed.' >&2
+          exit 1
