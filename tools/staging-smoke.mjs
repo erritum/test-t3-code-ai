@@ -59,14 +59,22 @@ try {
   checkpoint = 'first chart';
   await page.getByLabel('Search statistics').fill('inflation');
   await page.getByLabel('Open Consumer Price Index, all groups, Australia').click();
-  await page.getByLabel(/^Line chart\./).waitFor();
+  await page
+    .getByLabel(/^Line chart\./)
+    .locator('svg polyline, svg circle')
+    .first()
+    .waitFor();
   const chartReadyMs = Math.round(performance.now() - start);
 
   checkpoint = 'switch series';
   await page.getByRole('button', { name: /Back to discover/ }).click();
   await page.getByLabel('Search statistics').fill('unemployment');
   await page.getByRole('button', { name: 'Open Unemployment rate' }).click();
-  await page.getByLabel(/^Line chart\./).waitFor();
+  await page
+    .getByLabel(/^Line chart\./)
+    .locator('svg polyline, svg circle')
+    .first()
+    .waitFor();
   if (new URL(page.url()).searchParams.get('series') !== 'unemployment-rate') {
     throw new Error('Series did not change.');
   }
