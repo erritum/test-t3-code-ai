@@ -29,6 +29,20 @@ it('preserves calendar spacing, gap breaks and the accessible description on bot
   expect(chart?.segments[0][1].y).toBeLessThan(chart?.segments[0][0].y ?? 0);
 });
 
+it('keeps negative and positive values inside the plotted range', () => {
+  const chart = chartModel({
+    observations: [point('2026-01', -100), point('2026-02', 0), point('2026-03', 200)],
+    frequency: 'monthly',
+    unit: 'million Australian dollars',
+  });
+  const points = chart!.segments[0];
+  expect(points[0].y).toBeGreaterThan(points[1].y);
+  expect(points[1].y).toBeGreaterThan(points[2].y);
+  expect(points.every(({ y }) => y >= 30 && y <= 230)).toBe(true);
+  expect(Number(chart!.ticks[0].label)).toBeLessThan(0);
+  expect(Number(chart!.ticks[2].label)).toBeGreaterThan(0);
+});
+
 it('preserves empty and single-value charts', () => {
   expect(chartModel({ observations: [], frequency: 'monthly', unit: 'per cent' })).toBeNull();
   const chart = chartModel({

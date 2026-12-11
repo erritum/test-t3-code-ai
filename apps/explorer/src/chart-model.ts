@@ -22,16 +22,18 @@ export function chartModel({ observations, frequency, unit }: ChartProps) {
   const first = periodIndex(start, frequency)!;
   const last = periodIndex(end, frequency)!;
   const span = Math.max(last - first, 1);
+  const minimum = Math.min(...values, 0) * 1.05;
   const maximum = Math.max(...values, 1) * 1.05;
-  const y = (value: number) => 230 - (value / maximum) * 200;
+  const range = maximum - minimum;
+  const y = (value: number) => 230 - ((value - minimum) / range) * 200;
   return {
     start,
     end,
     label: `Line chart. ${start} to ${end}. ${unit}. The full observations are available in the table below.`,
-    ticks: [0, 0.5, 1].map((fraction) => ({
-      y: y(maximum * fraction),
-      label: (maximum * fraction).toFixed(0),
-    })),
+    ticks: [0, 0.5, 1].map((fraction) => {
+      const value = minimum + range * fraction;
+      return { y: y(value), label: value.toFixed(0) };
+    }),
     segments: chartSegments(observations, frequency).map((segment) =>
       segment.map(({ period, value }) => ({
         period,

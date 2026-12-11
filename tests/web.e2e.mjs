@@ -49,7 +49,7 @@ await page.reload({ waitUntil: 'networkidle' });
 await page.getByText('How it has changed').waitFor();
 await page.goto(baseUrl, { waitUntil: 'networkidle' });
 await page.getByLabel('Search statistics').fill('unemployment');
-await page.getByRole('button', { name: 'Open Unemployment rate' }).click();
+await page.getByRole('button', { name: 'Open Unemployment rate', exact: true }).click();
 await page.getByLabel('From year', { exact: true }).fill('1978');
 if (await page.getByLabel('From month').locator('option[value="01"]').count())
   throw new Error('Off-range start month offered');

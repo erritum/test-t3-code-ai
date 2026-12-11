@@ -46,8 +46,11 @@ export function parseSeries(
     const value = row.OBS_VALUE === '' ? null : Number(row.OBS_VALUE);
     // The optional fractional group starts with a dot, so its digits cannot overlap the integer.
     // eslint-disable-next-line security/detect-unsafe-regex
-    const validNumericText = /^\d+(?:\.\d+)?$/.test(row.OBS_VALUE);
-    if (value !== null && (!Number.isFinite(value) || value < 0 || !validNumericText))
+    const validNumericText = /^-?\d+(?:\.\d+)?$/.test(row.OBS_VALUE);
+    if (
+      value !== null &&
+      (!Number.isFinite(value) || (value < 0 && !definition.allowNegative) || !validNumericText)
+    )
       throw new Error(`Invalid value at ${row.TIME_PERIOD}`);
     const attributeNames = definition.columns.filter(
       (key) =>

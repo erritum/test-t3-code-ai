@@ -79,7 +79,7 @@ try {
   checkpoint = 'switch series';
   await page.getByRole('button', { name: /Back to discover/ }).click();
   await page.getByLabel('Search statistics').fill('unemployment');
-  await page.getByRole('button', { name: 'Open Unemployment rate' }).click();
+  await page.getByRole('button', { name: 'Open Unemployment rate', exact: true }).click();
   await page
     .getByLabel(/^Line chart\./)
     .locator('svg polyline, svg circle')
