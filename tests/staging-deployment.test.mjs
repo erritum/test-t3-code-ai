@@ -7,16 +7,18 @@ const ci = parse(readFileSync('.github/workflows/ci.yml', 'utf8'));
 const config = JSON.parse(readFileSync('wrangler.staging.json', 'utf8'));
 const verify = ci.jobs.verify;
 const deploy = ci.jobs.deploy_staging;
+const attest = ci.jobs.attest_staging;
 
-it('only packages and deploys when explicitly opted in on trusted main', () => {
+it('only packages, signs and deploys when explicitly opted in on trusted main', () => {
   expect(ci.on.workflow_dispatch.inputs.deploy_staging).toMatchObject({
     type: 'boolean',
     default: false,
   });
-  expect(deploy.needs).toBe('verify');
+  expect(attest.needs).toBe('verify');
+  expect(deploy.needs).toEqual(['verify', 'attest_staging']);
   expect(deploy.environment.name).toBe('staging');
   const packageStep = verify.steps.find(({ id }) => id === 'staging_package');
-  for (const condition of [packageStep.if, deploy.if]) {
+  for (const condition of [packageStep.if, attest.if, deploy.if]) {
     expect(condition).toContain("github.repository == 'erritum/test-t3-code-ai'");
     expect(condition).toContain("github.ref == 'refs/heads/main'");
     expect(condition).toContain(
@@ -42,6 +44,24 @@ it('keeps deployment credentials out of verify and pins deploy actions', () => {
   for (const step of deploy.steps.filter(({ uses }) => uses)) {
     expect(step.uses).toMatch(/@[a-f0-9]{40}$/);
   }
+});
+
+it('isolates attestation write permissions and verifies provenance before unpacking', () => {
+  expect(attest.permissions).toEqual({
+    contents: 'read',
+    'id-token': 'write',
+    attestations: 'write',
+  });
+  expect(JSON.stringify(attest)).not.toContain('CLOUDFLARE_API_TOKEN');
+  expect(deploy.permissions).toEqual({ contents: 'read', attestations: 'read' });
+  const verification = deploy.steps.find(
+    ({ name }) => name === 'Verify artifact provenance and unpack',
+  );
+  expect(verification.run).toContain('gh attestation verify');
+  expect(verification.run).toContain('--source-ref refs/heads/main --source-digest "$GITHUB_SHA"');
+  expect(verification.run.indexOf('gh attestation verify')).toBeLessThan(
+    verification.run.indexOf('tar -xzf'),
+  );
 });
 
 describe('signed-out staging probe', () => {
