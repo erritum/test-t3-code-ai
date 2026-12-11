@@ -1,0 +1,11 @@
+# Android standalone verification
+
+This is a build check for [#31](https://github.com/erritum/test-t3-code-ai/issues/31), not Android distribution or production signing. It complements Android Expo Go smoke and JavaScript bundle export: a release-variant APK packages its own bundle instead of loading it from Metro.
+
+Run **Android verification build** from GitHub Actions on `main`. The job uses a frozen pnpm install, pinned Android SDK components, a pinned Expo SDK 58 prebuild template, and a checked Gradle distribution checksum. It generates native sources only on the runner, appends `(verification)` to the test app's name, and assigns the throwaway package ID `dev.abs.explorer.verification`. The app configuration in the repository is not changed.
+
+The job assembles the `x86_64` release variant, checks that the resulting APK is signed with the template's Android debug certificate, verifies the test package ID, and checks for native libraries and the embedded JavaScript bundle. No deployment identity, production signing credential, Play Store upload, or staging Access policy is involved. The Actions artifact is labelled `android-verification-test-only`, retained for seven days, and is **not** suitable for distribution. A public workflow artifact is not a private credential store.
+
+For a device smoke, install that APK on an approved x86_64 Android emulator, without a Metro connection. Open the catalogue, render the CPI and unemployment charts, change a range, and confirm the data table opens. Record the run, APK hash, emulator version and outcome under #31. A build alone does not establish those runtime results. Prebuild with the pinned template succeeded locally; hosted verification and device results should be recorded separately.
+
+Still required for a real release: decide which native targets ship, choose a distribution identity and signing policy, build and test production-signed binaries on the intended architectures/devices, and perform applicable independent security verification. An iOS bundle export is not an iOS device or distribution build.
