@@ -1,0 +1,56 @@
+name: Staging monitor
+on:
+  workflow_dispatch:
+    inputs:
+      test_alert:
+        description: Fail this run deliberately to test GitHub failure notifications (no credentials)
+        type: boolean
+        default: false
+  schedule:
+    - cron: '13,43 * * * *'
+permissions:
+  contents: read
+jobs:
+  smoke:
+    name: Authenticated staging smoke
+    if: >-
+      github.repository == 'erritum/test-t3-code-ai' && github.ref == 'refs/heads/main' &&
+      ((github.event_name == 'workflow_dispatch' && !inputs.test_alert) ||
+       (github.event_name == 'schedule' && vars.STAGING_MONITOR_ENABLED == 'true'))
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    environment:
+      name: staging-monitor
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - uses: pnpm/action-setup@73e46992e05b19abd31f2f3c20e0e7370d762115 # v6.1.1
+        with:
+          version: 10.34.9
+      - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
+        with:
+          node-version-file: .nvmrc
+          cache: pnpm
+      - run: pnpm install --frozen-lockfile
+      - run: pnpm exec playwright install --with-deps chromium
+      - name: Verify signed-out access is blocked
+        run: node tools/check-staging-access.mjs
+      - name: Verify and time the authenticated chart flow
+        env:
+          STAGING_ACCESS_CLIENT_ID: ${{ secrets.STAGING_ACCESS_CLIENT_ID }}
+          STAGING_ACCESS_CLIENT_SECRET: ${{ secrets.STAGING_ACCESS_CLIENT_SECRET }}
+        run: node tools/staging-smoke.mjs
+
+  alert_test:
+    name: Intentional notification drill
+    if: >-
+      github.repository == 'erritum/test-t3-code-ai' && github.ref == 'refs/heads/main' &&
+      github.event_name == 'workflow_dispatch' && inputs.test_alert
+    runs-on: ubuntu-latest
+    timeout-minutes: 2
+    steps:
+      - name: Generate a labeled failure without touching staging
+        run: |
+          echo 'Intentional staging monitor notification drill.' >&2
+          exit 1

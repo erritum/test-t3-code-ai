@@ -1,0 +1,93 @@
+import { appendFileSync } from 'node:fs';
+import { performance } from 'node:perf_hooks';
+import { chromium } from '@playwright/test';
+import { stagingUrl } from './check-staging-access.mjs';
+
+const clientId = process.env.STAGING_ACCESS_CLIENT_ID;
+const clientSecret = process.env.STAGING_ACCESS_CLIENT_SECRET;
+if (!clientId || !clientSecret) throw new Error('Staging Access service credentials are missing.');
+
+const origin = new URL(stagingUrl).origin;
+let browser;
+let checkpoint = 'browser startup';
+try {
+  const browserEnv = { ...process.env };
+  delete browserEnv.STAGING_ACCESS_CLIENT_ID;
+  delete browserEnv.STAGING_ACCESS_CLIENT_SECRET;
+  browser = await chromium.launch({ env: browserEnv });
+  const context = await browser.newContext({ serviceWorkers: 'block' });
+  await context.route('**/*', async (route) => {
+    const request = route.request();
+    if (new URL(request.url()).origin !== origin || request.method() !== 'GET') {
+      await route.abort();
+      return;
+    }
+    // Use the service credentials only for this origin. Do not forward them or
+    // fulfill a redirect that could cause a second request with these headers.
+    try {
+      const response = await route.fetch({
+        headers: {
+          ...request.headers(),
+          'CF-Access-Client-Id': clientId,
+          'CF-Access-Client-Secret': clientSecret,
+        },
+        maxRedirects: 0,
+        timeout: 15_000,
+      });
+      if (response.status() >= 300 && response.status() < 400) {
+        await route.abort();
+        return;
+      }
+      await route.fulfill({ response });
+    } catch {
+      await route.abort();
+    }
+  });
+
+  const page = await context.newPage();
+  page.setDefaultTimeout(15_000);
+  let browserErrors = 0;
+  page.on('pageerror', () => browserErrors++);
+
+  checkpoint = 'authenticated homepage';
+  const start = performance.now();
+  const home = await page.goto(stagingUrl, { waitUntil: 'domcontentloaded', timeout: 20_000 });
+  if (!home?.ok() || new URL(page.url()).origin !== origin)
+    throw new Error('Homepage unavailable.');
+  const homepageMs = Math.round(performance.now() - start);
+
+  checkpoint = 'first chart';
+  await page.getByLabel('Search statistics').fill('inflation');
+  await page.getByLabel('Open Consumer Price Index, all groups, Australia').click();
+  await page.getByLabel(/^Line chart\./).waitFor();
+  const chartReadyMs = Math.round(performance.now() - start);
+
+  checkpoint = 'switch series';
+  await page.getByRole('button', { name: /Back to discover/ }).click();
+  await page.getByLabel('Search statistics').fill('unemployment');
+  await page.getByRole('button', { name: 'Open Unemployment rate' }).click();
+  await page.getByLabel(/^Line chart\./).waitFor();
+  if (new URL(page.url()).searchParams.get('series') !== 'unemployment-rate') {
+    throw new Error('Series did not change.');
+  }
+  if (browserErrors > 0) throw new Error('Uncaught browser error.');
+
+  checkpoint = 'record results';
+  const result = [
+    '### Authenticated staging smoke passed',
+    `- Homepage DOM ready: ${homepageMs} ms`,
+    `- First chart ready: ${chartReadyMs} ms (includes searching and opening the chart)`,
+    '- Series switch passed; no uncaught browser errors.',
+  ].join('\n');
+  console.log(result);
+  if (process.env.GITHUB_STEP_SUMMARY) {
+    appendFileSync(process.env.GITHUB_STEP_SUMMARY, `${result}\n`);
+  }
+} catch {
+  // Browser/request errors can include headers, URLs, or response bodies. Emit
+  // only the fixed checkpoint, not the underlying error or a Playwright trace.
+  console.error(`Authenticated staging smoke failed at: ${checkpoint}.`);
+  process.exitCode = 1;
+} finally {
+  await browser?.close();
+}
