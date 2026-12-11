@@ -38,5 +38,12 @@ it('keeps the scheduled check opt-in, read-only and outside secret-bearing envir
   expect(workflow.jobs.check).not.toHaveProperty('environment');
   expect(workflow.jobs.check.if).toContain("vars.CREDENTIAL_EXPIRY_CHECK_ENABLED == 'true'");
   expect(workflow.jobs.check.if).toContain("github.ref == 'refs/heads/main'");
-  expect(JSON.stringify(workflow)).not.toContain('secrets.');
+  expect(JSON.stringify(workflow.jobs.check)).not.toContain('secrets.');
+  expect(workflow.on.workflow_dispatch.inputs.verify_deploy_at_provider.default).toBe(false);
+  const provider = workflow.jobs.verify_deploy_at_provider;
+  expect(provider.environment).toBe('staging');
+  expect(provider.if).toContain(
+    "github.event_name == 'workflow_dispatch' && inputs.verify_deploy_at_provider",
+  );
+  expect(JSON.stringify(provider)).not.toContain('STAGING_ACCESS_CLIENT_SECRET');
 });
