@@ -1,0 +1,27 @@
+{
+  "repository": "erritum/test-t3-code-ai",
+  "issue": 31,
+  "verified_at_utc": "2026-12-11",
+  "provider": "Cloudflare Workers",
+  "plan": "free",
+  "worker_name": "abs-explorer-staging",
+  "staging_url": "https://abs-explorer-staging.ckwyil.workers.dev",
+  "deployed_artifact": "Cloudflare Hello World placeholder (real app and data not deployed)",
+  "version_urls_enabled": false,
+  "custom_domain": null,
+  "github_connected": false,
+  "access": {
+    "enabled": true,
+    "scope": "all_traffic",
+    "worker_only": true,
+    "team_domain": "frosty-frog-a0aa.cloudflareaccess.com",
+    "policy_name": "abs-explorer-staging allowlist",
+    "allowed_emails": [
+      "[redacted approved email]"
+    ]
+  },
+  "verification": {
+    "signed_out_blocked_or_redirected": true,
+    "approved_user_allowed": true
+  }
+}

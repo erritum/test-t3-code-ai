@@ -2,6 +2,22 @@
 
 This is a staging-only setup for the Expo web export, not a production or mobile deployment.
 
+## Original Cloudflare provisioning record
+
+On 2026-12-11, Hermes provisioned private staging for `erritum/test-t3-code-ai` ([issue #31](https://github.com/erritum/test-t3-code-ai/issues/31)) using Cloudflare Workers and Zero Trust, both on Free plans:
+
+- The Worker is `abs-explorer-staging` at `https://abs-explorer-staging.ckwyil.workers.dev/`. Its Access team domain is `frosty-frog-a0aa.cloudflareaccess.com`.
+- Cloudflare Access protects **all traffic** to this Worker only, not every Worker in the account. The `abs-explorer-staging allowlist` policy allows one approved email identity; the address is omitted from this public repository. The dashboard verification reported no bypass or alternate allow policies.
+- Worker version/preview URLs (`*-abs-explorer-staging.ckwyil.workers.dev`) were disabled. No custom domain was purchased, no DNS changes were made, and Cloudflare's GitHub integration was not connected.
+- At provisioning, the Worker served only Cloudflare's `Hello World!` placeholder. The Expo web export (`apps/explorer/dist`) and ABS snapshots had **not yet** been deployed. In a signed-out private browser, the URL redirected to Cloudflare Access; after the approved tester signed in, the placeholder loaded. Both checks were reported as passing.
+- At that point, the GitHub staging environment and deployment workflow, app deployment, uptime/browser probes, alerting, rollback drill, built-artifact SBOM/provenance verification, and independent security testing remained outside the provisioning work.
+
+The sanitized [Hermes staging summary](evidence/cloudflare-staging-summary.md) and [configuration snapshot](evidence/cloudflare-staging-config.json) preserve the source files as reproduced in [issue #36](https://github.com/erritum/test-t3-code-ai/issues/36#issuecomment-7605980322), with the approved email redacted. They are **historical evidence**, not live configuration or deployment instructions.
+
+### Changes since provisioning
+
+The GitHub staging environment and deployment workflow were subsequently configured, the Expo web export was deployed, and the owner reported a successful authenticated app smoke test. Cloudflare's separate GitHub integration was not connected. See the deployment record below and [issue #31](https://github.com/erritum/test-t3-code-ai/issues/31) for outstanding monitoring, alerting, rollback and release security evidence.
+
 ## Cloudflare setup and evidence
 
 | Item | What is known |

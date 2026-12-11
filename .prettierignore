@@ -2,6 +2,8 @@
 **/*.md
 apps/explorer/data/**
 pnpm-lock.yaml
+# Preserve the historical provisioning snapshot as recorded in issue #36.
+docs/evidence/cloudflare-staging-config.json
 **/node_modules/**
 **/.expo/**
 **/dist/**
