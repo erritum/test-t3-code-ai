@@ -47,3 +47,36 @@ jobs:
             This scheduled or manually triggered PR refreshes the pnpm lockfile within the existing manifest ranges. It does not upgrade pinned Expo packages or introduce major versions outside those ranges.
 
             Review the dependency diff, advisories, Expo compatibility and test results before merging. GitHub may require a maintainer to approve workflow runs for PRs created by `GITHUB_TOKEN`. No auto-merge is enabled.
+
+  action_pin_proposals:
+    if: github.repository == 'erritum/test-t3-code-ai' && github.ref == 'refs/heads/main'
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
+        with:
+          node-version-file: .nvmrc
+      - name: Prepare reviewable Action pin patch
+        id: action_pins
+        env:
+          GITHUB_TOKEN: ${{ github.token }}
+        run: |
+          node tools/refresh-action-pins.mjs
+          git diff -- .github/workflows > "$RUNNER_TEMP/action-pin-proposal.patch"
+          if [ -s "$RUNNER_TEMP/action-pin-proposal.patch" ]; then
+            echo 'changes=true' >> "$GITHUB_OUTPUT"
+            echo 'A same-major Action pin patch is available as a run artifact. Review before applying it in a PR.' >> "$GITHUB_STEP_SUMMARY"
+          else
+            echo 'No eligible same-major Action pin updates were found.' >> "$GITHUB_STEP_SUMMARY"
+          fi
+      - name: Upload Action pin proposal
+        if: steps.action_pins.outputs.changes == 'true'
+        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        with:
+          name: action-pin-proposal
+          path: ${{ runner.temp }}/action-pin-proposal.patch
+          if-no-files-found: error
+          retention-days: 14
