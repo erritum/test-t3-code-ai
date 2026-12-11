@@ -43,5 +43,6 @@ it('uses the host CPU for Vision and reports only boolean screen landmarks', () 
   const helper = readFileSync('tools/check-ios-catalogue.swift', 'utf8');
   expect(helper).toContain('request.setComputeDevice(cpu, for: .main)');
   expect(helper).toContain('recognizedText=\\(!words.isEmpty)');
+  expect(helper).toContain('exit(catalogue ? 0 : 1)');
   expect(helper).not.toContain('print(words)');
 });

@@ -87,6 +87,10 @@ jobs:
             fi
             xcrun simctl io "$device" screenshot "$RUNNER_TEMP/ios-catalogue.png"
             if "$RUNNER_TEMP/check-ios-catalogue" "$RUNNER_TEMP/ios-catalogue.png"; then
+              if ! kill -0 "$pid" 2>/dev/null; then
+                echo 'The verified app process exited during catalogue recognition.' >&2
+                exit 1
+              fi
               echo 'The standalone iOS app rendered the catalogue without Metro.' >> "$GITHUB_STEP_SUMMARY"
               exit 0
             else
