@@ -81,3 +81,37 @@ jobs:
           path: ${{ runner.temp }}/version-pin-proposal.patch
           if-no-files-found: error
           retention-days: 14
+
+  root_tooling_proposals:
+    name: Propose updates to pinned root tooling
+    if: github.repository == 'erritum/test-t3-code-ai' && github.ref == 'refs/heads/main'
+    runs-on: ubuntu-latest
+    timeout-minutes: 8
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - uses: pnpm/action-setup@73e46992e05b19abd31f2f3c20e0e7370d762115 # v6.1.1
+      - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
+        with:
+          node-version-file: .nvmrc
+      - name: Prepare root tooling and lockfile patch
+        id: proposal
+        run: |
+          node tools/refresh-root-tooling.mjs
+          if git diff --quiet -- package.json; then
+            echo 'No eligible same-major root tooling updates were found.' >> "$GITHUB_STEP_SUMMARY"
+            exit 0
+          fi
+          pnpm install --lockfile-only --no-frozen-lockfile --ignore-scripts --ignore-pnpmfile
+          git diff -- package.json pnpm-lock.yaml > "$RUNNER_TEMP/root-tooling-proposal.patch"
+          echo 'changes=true' >> "$GITHUB_OUTPUT"
+          echo 'A root tooling patch is available as a run artifact. Review it and run CI before merging.' >> "$GITHUB_STEP_SUMMARY"
+      - name: Upload root tooling proposal
+        if: steps.proposal.outputs.changes == 'true'
+        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        with:
+          name: root-tooling-proposal
+          path: ${{ runner.temp }}/root-tooling-proposal.patch
+          if-no-files-found: error
+          retention-days: 14
