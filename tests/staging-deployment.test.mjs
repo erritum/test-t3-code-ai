@@ -16,7 +16,10 @@ it('only packages, signs and deploys when explicitly opted in on trusted main', 
   });
   expect(attest.needs).toBe('verify');
   expect(deploy.needs).toEqual(['verify', 'attest_staging']);
-  expect(deploy.environment.name).toBe('staging');
+  expect(ci.on.workflow_dispatch.inputs.use_candidate_deploy_token.default).toBe(false);
+  expect(deploy.environment.name).toBe(
+    "${{ github.event_name == 'workflow_dispatch' && inputs.use_candidate_deploy_token && 'staging-deploy-rotation' || 'staging' }}",
+  );
   const packageStep = verify.steps.find(({ id }) => id === 'staging_package');
   for (const condition of [packageStep.if, attest.if, deploy.if]) {
     expect(condition).toContain("github.repository == 'erritum/test-t3-code-ai'");
@@ -33,6 +36,11 @@ it('only packages, signs and deploys when explicitly opted in on trusted main', 
 
 it('keeps deployment credentials out of verify and pins deploy actions', () => {
   expect(JSON.stringify(verify)).not.toContain('CLOUDFLARE_API_TOKEN');
+  expect(JSON.stringify(verify)).not.toContain('CLOUDFLARE_CANDIDATE_API_TOKEN');
+  const cloudflare = deploy.steps.find(({ id }) => id === 'deploy_cloudflare');
+  expect(cloudflare.with.apiToken).toContain(
+    "inputs.use_candidate_deploy_token && 'CLOUDFLARE_CANDIDATE_API_TOKEN' || 'CLOUDFLARE_API_TOKEN'",
+  );
   expect(ci.permissions).toEqual({ contents: 'read' });
   expect(config).toMatchObject({
     name: 'abs-explorer-staging',

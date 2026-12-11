@@ -10,6 +10,10 @@ on:
         description: Check the asset headers after a build that includes them has been deployed
         type: boolean
         default: false
+      use_candidate_access_token:
+        description: Validate a replacement Access credential from staging-monitor-rotation
+        type: boolean
+        default: false
   schedule:
     - cron: '13,43 * * * *'
 permissions:
@@ -24,7 +28,7 @@ jobs:
     runs-on: ubuntu-latest
     timeout-minutes: 10
     environment:
-      name: staging-monitor
+      name: ${{ github.event_name == 'workflow_dispatch' && inputs.use_candidate_access_token && 'staging-monitor-rotation' || 'staging-monitor' }}
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:
@@ -42,9 +46,10 @@ jobs:
         run: node tools/check-staging-access.mjs
       - name: Verify and time the authenticated chart flow
         env:
-          STAGING_ACCESS_CLIENT_ID: ${{ secrets.STAGING_ACCESS_CLIENT_ID }}
-          STAGING_ACCESS_CLIENT_SECRET: ${{ secrets.STAGING_ACCESS_CLIENT_SECRET }}
+          STAGING_ACCESS_CLIENT_ID: ${{ secrets[github.event_name == 'workflow_dispatch' && inputs.use_candidate_access_token && 'STAGING_CANDIDATE_ACCESS_CLIENT_ID' || 'STAGING_ACCESS_CLIENT_ID'] }}
+          STAGING_ACCESS_CLIENT_SECRET: ${{ secrets[github.event_name == 'workflow_dispatch' && inputs.use_candidate_access_token && 'STAGING_CANDIDATE_ACCESS_CLIENT_SECRET' || 'STAGING_ACCESS_CLIENT_SECRET'] }}
           VERIFY_STAGING_HEADERS: ${{ inputs.verify_security_headers || vars.STAGING_VERIFY_HEADERS == 'true' }}
+          CANDIDATE_ACCESS_TOKEN: ${{ github.event_name == 'workflow_dispatch' && inputs.use_candidate_access_token }}
         run: node tools/staging-smoke.mjs
 
   alert_test:
