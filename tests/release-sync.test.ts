@@ -192,6 +192,40 @@ it('updates an existing statistic, onboards a reviewed new series, and does not 
   }
 });
 
+it('records safe, actionable skipped URLs without including external titles or malformed links', async () => {
+  const root = await mkdtemp(join(tmpdir(), 'release-sync-skipped-'));
+  try {
+    const unknown = 'https://www.abs.gov.au/statistics/economy/unmapped/2026';
+    const future = 'https://www.abs.gov.au/statistics/economy/future/2027';
+    const result = await syncReleases({
+      entries: [
+        { ...entry(unknown), title: 'untrusted private text' },
+        entry(unknown),
+        { ...entry(future), date: '2027-01-01T00:00:00Z' },
+        entry('https://evil.example/credentials'),
+      ],
+      invalid: 0,
+      existing: [],
+      extras: [],
+      candidates: [],
+      dataDirectory: root,
+      extraPath: join(root, 'extra.json'),
+      generatedPath: join(root, 'generated.ts'),
+      pause: async () => {},
+      now: Date.parse('2026-12-11'),
+    });
+    expect(result).toMatchObject({ releases: 4, invalid: 1, duplicates: 1, skipped: 2 });
+    expect(result.skippedReleases).toEqual([
+      { url: unknown, reason: 'no-reviewed-mapping' },
+      { url: future, reason: 'not-yet-released' },
+    ]);
+    expect(JSON.stringify(result)).not.toContain('untrusted private text');
+    expect(JSON.stringify(result)).not.toContain('evil.example');
+  } finally {
+    await rm(root, { recursive: true, force: true });
+  }
+});
+
 it('preserves last-good data if an update fails and refuses an unregistered existing filename', async () => {
   const root = await mkdtemp(join(tmpdir(), 'release-sync-fail-'));
   try {
@@ -228,6 +262,11 @@ it('keeps automatic writes on trusted main and limits the proposed files', async
   const job = workflow.jobs.sync;
   expect(job.if).toContain("github.ref == 'refs/heads/main'");
   expect(job.permissions).toEqual({ contents: 'write', 'pull-requests': 'write' });
+  const report = job.steps.find(
+    (step: { name?: string }) => step.name === 'Upload skipped release report',
+  );
+  expect(report.with.name).toBe('abs-skipped-releases-${{ github.run_attempt }}');
+  expect(report.with.path).toBe('${{ runner.temp }}/abs-skipped-releases.json');
   const pr = job.steps.find(
     (step: { name?: string }) => step.name === 'Propose validated snapshot updates',
   );
