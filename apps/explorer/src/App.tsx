@@ -27,6 +27,7 @@ import {
 } from '../../../packages/core/src/domain';
 import { seriesDefinitions } from '../../../packages/core/src/catalog';
 import { Chart } from './Chart';
+import { generatedSnapshots } from './generated-snapshots';
 import { PeriodPicker } from './PeriodPicker';
 import { colours as c } from './tokens';
 
@@ -36,6 +37,7 @@ const snapshots: Record<string, Snapshot> = {
   'participation-rate': participation,
   'employment-population-ratio': employment,
   'gross-domestic-product': gdp,
+  ...generatedSnapshots,
 };
 const format = (value: number | null, decimals: number) =>
   value === null

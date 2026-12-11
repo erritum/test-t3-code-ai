@@ -1,0 +1,210 @@
+import { mkdtemp, readFile, readdir, rm, writeFile } from 'node:fs/promises';
+import { tmpdir } from 'node:os';
+import { join } from 'node:path';
+import { describe, expect, it, vi } from 'vitest';
+import { parse } from 'yaml';
+import { seriesDefinitions } from '../packages/core/src/catalog';
+import {
+  fetchCalendarPage,
+  MAX_CALENDAR_BYTES,
+  parseCalendarPage,
+  readAllReleases,
+  safeReleaseUrl,
+} from '../tools/release-calendar';
+import { ingestSeries } from '../tools/ingest-series';
+import { releaseCandidates } from '../tools/release-candidates';
+import { matchesPublication, renderGeneratedSnapshots, syncReleases } from '../tools/sync-releases';
+
+const cpi = seriesDefinitions.find(({ id }) => id === '1.10001.10.50.Q')!;
+const candidate = releaseCandidates[0];
+const row = (href: string, title = 'Example') =>
+  `<div class="views-row"><time datetime="2026-12-10T00:30:00Z">Date</time><h3><a href="${href}">${title}</a></h3></div>`;
+const page = (body: string, next = false) =>
+  `<div class="view-release-calendar view-display-id-release_calendar_latest_releases"><div class="view-content">${body}</div>${next ? '<a rel="next" href="?page=1">Next</a>' : ''}</div>`;
+const cpiHeader =
+  'DATAFLOW,MEASURE: Measure,INDEX: Index,TSEST: Adjustment Type,REGION: Region,FREQ: Frequency,TIME_PERIOD: Time Period,OBS_VALUE,UNIT_MEASURE: Unit of Measure,OBS_STATUS: Observation Status,DECIMALS: Decimals,OBS_COMMENT: Observation Comment,BASE_PERIOD: Reference Base Period';
+const cpiRow = (value: string) =>
+  `ABS:CPI(2.0.0),1: Index numbers,10001: All groups CPI,10: Original,50: Australia,Q: Quarterly,2024-Q1,${value},IN: Index Numbers,,,,25: Sep 2025 = 100.0`;
+const labourHeader =
+  'DATAFLOW,MEASURE: Measure,SEX: Sex,AGE: Age,TSEST: Adjustment Type,REGION: Region,FREQ: Frequency,TIME_PERIOD: Time Period,OBS_VALUE,UNIT_MEASURE: Unit of Measure,UNIT_MULT: Unit of Multiplier,OBS_STATUS: Observation Status,OBS_COMMENT: Observation Comment,DECIMALS: Decimals';
+const labourRow =
+  'ABS:LF(1.0.0),M14: Unemployment rate - looking for full-time work,3: Persons,1599: Total (age),20: Seasonally Adjusted,AUS: Australia,M: Monthly,2024-01,3.2,PCT: Percent,0: Units,,,1: One';
+const entry = (url: string) => ({ url, title: 'Example', date: '2026-12-10T00:30:00Z', topic: '' });
+
+describe('ABS release calendar', () => {
+  it('parses the official row structure and decodes text, reporting malformed rows', () => {
+    const result = parseCalendarPage(
+      page(row('/statistics/a/b/nov-2026', 'Prices &amp; costs') + row('https://evil.example/x')),
+    );
+    expect(result.entries).toEqual([
+      {
+        url: 'https://www.abs.gov.au/statistics/a/b/nov-2026',
+        title: 'Prices & costs',
+        date: '2026-12-10T00:30:00Z',
+        topic: '',
+      },
+    ]);
+    expect(result.invalid).toBe(1);
+    expect(result.next).toBe(false);
+    expect(() => parseCalendarPage('<html>unexpected layout</html>')).toThrow();
+  });
+  it('rejects unsafe links and matches only the exact publication or a supported period', () => {
+    for (const bad of [
+      'http://www.abs.gov.au/statistics/a',
+      'https://www.abs.gov.au.evil.example/statistics/a',
+      'https://user@www.abs.gov.au/statistics/a',
+      'https://www.abs.gov.au:444/statistics/a',
+      '/statistics/a?malicious=1',
+      '/statistics/a/%2e%2e/b',
+      '//evil.example/statistics/a',
+    ])
+      expect(safeReleaseUrl(bad)).toBeNull();
+    const source = 'https://www.abs.gov.au/statistics/economy/consumer-prices';
+    expect(matchesPublication(`${source}/sep-2026`, source)).toBe(true);
+    expect(matchesPublication(`${source}-fake/sep-2026`, source)).toBe(false);
+    expect(matchesPublication(`${source}/methodology`, source)).toBe(false);
+  });
+  it('reads every page using internally constructed pagination and bounded content', async () => {
+    const fetcher = vi.fn<typeof fetch>(
+      async (input) =>
+        new Response(page(row('/statistics/a/b/2026'), !String(input).includes('page=1'))),
+    );
+    const releases = await readAllReleases(fetcher, async () => {});
+    expect(releases.pages).toBe(2);
+    expect(releases.entries).toHaveLength(2);
+    expect(String(fetcher.mock.calls[1][0])).toBe(
+      'https://www.abs.gov.au/release-calendar/latest-releases?page=1',
+    );
+    expect(fetcher.mock.calls[0][1]).toMatchObject({
+      redirect: 'error',
+      signal: expect.any(AbortSignal),
+    });
+    await expect(
+      fetchCalendarPage(
+        0,
+        vi.fn(async () => new Response(new Uint8Array(MAX_CALENDAR_BYTES + 1))) as typeof fetch,
+      ),
+    ).rejects.toThrow('size limit');
+    await expect(
+      fetchCalendarPage(0, vi.fn(async () => new Response(null, { status: 302 })) as typeof fetch),
+    ).rejects.toThrow();
+  });
+});
+
+it('updates an existing statistic, onboards a reviewed new series, and does not repeat unchanged writes', async () => {
+  const root = await mkdtemp(join(tmpdir(), 'release-sync-'));
+  const dataDirectory = join(root, 'data');
+  const extraPath = join(root, 'extras.json');
+  const generatedPath = join(root, 'generated.ts');
+  const { mkdir } = await import('node:fs/promises');
+  await mkdir(dataDirectory);
+  try {
+    await ingestSeries(
+      cpi,
+      dataDirectory,
+      vi.fn(async () => new Response(`${cpiHeader}\n${cpiRow('1.0')}`)) as typeof fetch,
+    );
+    const fetcher = vi.fn<typeof fetch>(
+      async (input) =>
+        new Response(
+          String(input).includes('ABS,CPI,')
+            ? `${cpiHeader}\n${cpiRow('1.2')}`
+            : `${labourHeader}\n${labourRow}`,
+        ),
+    );
+    const options = {
+      entries: [
+        entry(`${cpi.sourcePage}/sep-2026`),
+        entry(`${candidate.sourcePage}/oct-2026`),
+        entry('https://www.abs.gov.au/articles/unknown'),
+        entry(`${candidate.sourcePage}/oct-2026`),
+      ],
+      invalid: 1,
+      existing: [cpi],
+      extras: [],
+      candidates: [candidate],
+      dataDirectory,
+      extraPath,
+      generatedPath,
+      fetcher,
+      pause: async () => {},
+      now: Date.parse('2026-12-11T12:00:00Z'),
+    };
+    const first = await syncReleases(options);
+    expect(first).toMatchObject({
+      releases: 5,
+      invalid: 1,
+      duplicates: 1,
+      matched: 2,
+      skipped: 1,
+      created: 1,
+      updated: 1,
+      failed: 0,
+    });
+    const definitions = JSON.parse(await readFile(extraPath, 'utf8'));
+    expect(definitions[0]).toMatchObject({ id: candidate.id, seriesKey: 'M14.3.1599.20.AUS.M' });
+    expect(
+      JSON.parse(await readFile(join(dataDirectory, `${candidate.id}.json`), 'utf8'))
+        .observations[0],
+    ).toMatchObject({ period: '2024-01', value: 3.2 });
+    expect(await readFile(generatedPath, 'utf8')).toBe(renderGeneratedSnapshots(definitions));
+    const before = await readFile(join(dataDirectory, 'cpi.json'), 'utf8');
+    const second = await syncReleases({
+      ...options,
+      existing: [cpi, candidate],
+      extras: definitions,
+    });
+    expect(second).toMatchObject({ created: 0, updated: 0, unchanged: 2 });
+    expect(await readFile(join(dataDirectory, 'cpi.json'), 'utf8')).toBe(before);
+    expect((await readdir(dataDirectory)).sort()).toEqual(
+      ['cpi.json', `${candidate.id}.json`].sort(),
+    );
+  } finally {
+    await rm(root, { recursive: true, force: true });
+  }
+});
+
+it('preserves last-good data if an update fails and refuses an unregistered existing filename', async () => {
+  const root = await mkdtemp(join(tmpdir(), 'release-sync-fail-'));
+  try {
+    await writeFile(join(root, `${candidate.id}.json`), 'unrelated file');
+    const result = await syncReleases({
+      entries: [entry(`${candidate.sourcePage}/oct-2026`)],
+      invalid: 0,
+      existing: [],
+      extras: [],
+      candidates: [candidate],
+      dataDirectory: root,
+      extraPath: join(root, 'extra.json'),
+      generatedPath: join(root, 'generated.ts'),
+      fetcher: vi.fn() as typeof fetch,
+      pause: async () => {},
+      now: Date.parse('2026-12-11'),
+    });
+    expect(result).toMatchObject({ failed: 1, created: 0 });
+    expect(await readFile(join(root, `${candidate.id}.json`), 'utf8')).toBe('unrelated file');
+    expect(() => renderGeneratedSnapshots([{ ...candidate, id: '../injection' }])).toThrow(
+      'Invalid generated',
+    );
+  } finally {
+    await rm(root, { recursive: true, force: true });
+  }
+});
+
+it('keeps automatic writes on trusted main and limits the proposed files', async () => {
+  const workflow = parse(await readFile('.github/workflows/abs-releases.yml', 'utf8'));
+  expect(workflow.permissions).toEqual({ contents: 'read' });
+  expect(workflow.on).toHaveProperty('schedule');
+  expect(workflow.on).toHaveProperty('workflow_dispatch');
+  expect(workflow.on).not.toHaveProperty('pull_request');
+  const job = workflow.jobs.sync;
+  expect(job.if).toContain("github.ref == 'refs/heads/main'");
+  expect(job.permissions).toEqual({ contents: 'write', 'pull-requests': 'write' });
+  const pr = job.steps.find(
+    (step: { name?: string }) => step.name === 'Propose validated snapshot updates',
+  );
+  expect(pr.with.branch).toBe('chore/69-abs-release-sync');
+  expect(pr.with['add-paths']).not.toContain('.github');
+  for (const step of job.steps.filter((step: { uses?: string }) => step.uses))
+    expect(step.uses).toMatch(/@[a-f0-9]{40}$/);
+});
