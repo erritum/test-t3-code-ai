@@ -8,6 +8,7 @@ export type SeriesDefinition = {
   columns: string[];
   unitCode: string;
   frequency: 'quarterly' | 'monthly';
+  allowNegative?: boolean;
   title: string;
   subtitle: string;
   topic: string;
