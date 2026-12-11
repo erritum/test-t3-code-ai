@@ -1,0 +1,65 @@
+name: iOS simulator verification build
+on:
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  build:
+    if: github.repository == 'erritum/test-t3-code-ai' && github.ref == 'refs/heads/main'
+    runs-on: macos-26
+    timeout-minutes: 45
+    env:
+      EXPO_NO_TELEMETRY: '1'
+      COCOAPODS_DISABLE_STATS: 'true'
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - uses: pnpm/action-setup@73e46992e05b19abd31f2f3c20e0e7370d762115 # v6.1.1
+      - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
+        with:
+          node-version-file: .nvmrc
+          cache: pnpm
+      - run: pnpm install --frozen-lockfile
+      - name: Generate the throwaway iOS project
+        run: |
+          node --input-type=module <<'JS'
+          import { readFileSync, writeFileSync } from 'node:fs';
+          const path = 'apps/explorer/app.json';
+          const config = JSON.parse(readFileSync(path, 'utf8'));
+          config.expo.name = 'ExplorerVerification';
+          config.expo.ios = { ...config.expo.ios, bundleIdentifier: 'dev.abs.explorer.verification' };
+          writeFileSync(path, JSON.stringify(config, null, 2) + '\n');
+          JS
+          pnpm --filter explorer exec expo prebuild --platform ios --no-install --template expo-template-bare-minimum@58.0.38
+      - name: Install native pods
+        working-directory: apps/explorer/ios
+        run: pod install
+      - name: Build release variant for the iOS simulator without signing
+        run: |
+          xcodebuild -version
+          pod --version
+          xcodebuild \
+            -workspace apps/explorer/ios/ExplorerVerification.xcworkspace \
+            -scheme ExplorerVerification -configuration Release -sdk iphonesimulator \
+            -destination 'generic/platform=iOS Simulator' -derivedDataPath "$RUNNER_TEMP/ios-verification" \
+            -jobs 2 CODE_SIGNING_ALLOWED=NO build
+      - name: Verify test bundle identity, simulator platform and bundled JavaScript
+        run: |
+          app="$RUNNER_TEMP/ios-verification/Build/Products/Release-iphonesimulator/ExplorerVerification.app"
+          test -s "$app/main.jsbundle"
+          bundle_id=$(plutil -extract CFBundleIdentifier raw "$app/Info.plist")
+          test "$bundle_id" = 'dev.abs.explorer.verification'
+          executable=$(plutil -extract CFBundleExecutable raw "$app/Info.plist")
+          test -x "$app/$executable"
+          xcrun vtool -show-build "$app/$executable" > "$RUNNER_TEMP/ios-platform.txt"
+          grep -E '[[:space:]]platform[[:space:]]+IOSSIMULATOR' "$RUNNER_TEMP/ios-platform.txt"
+          ditto -c -k --keepParent "$app" "$RUNNER_TEMP/ios-simulator-test-only.zip"
+          shasum -a 256 "$RUNNER_TEMP/ios-simulator-test-only.zip" >> "$GITHUB_STEP_SUMMARY"
+      - name: Upload simulator build (not for distribution)
+        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        with:
+          name: ios-simulator-test-only
+          path: ${{ runner.temp }}/ios-simulator-test-only.zip
+          if-no-files-found: error
+          retention-days: 7

@@ -1,0 +1,27 @@
+import { readFileSync } from 'node:fs';
+import { expect, it } from 'vitest';
+import { parse } from 'yaml';
+
+const config = parse(readFileSync('.github/workflows/ios-verification.yml', 'utf8'));
+const job = config.jobs.build;
+const step = (prefix) => job.steps.find(({ name }) => name?.startsWith(prefix));
+
+it('keeps the iOS build manual, main-only, read-only and independent of signing credentials', () => {
+  expect(Object.keys(config.on)).toEqual(['workflow_dispatch']);
+  expect(config.permissions).toEqual({ contents: 'read' });
+  expect(job.if).toContain("github.repository == 'erritum/test-t3-code-ai'");
+  expect(job.if).toContain("github.ref == 'refs/heads/main'");
+  expect(job['runs-on']).toBe('macos-26');
+  expect(job).not.toHaveProperty('environment');
+  expect(JSON.stringify(job)).not.toContain('secrets.');
+});
+
+it('builds and inspects a simulator-only bundle with embedded JavaScript', () => {
+  expect(step('Generate').run).toContain('expo-template-bare-minimum@58.0.38');
+  expect(step('Generate').run).toContain('dev.abs.explorer.verification');
+  expect(step('Build release').run).toContain('-sdk iphonesimulator');
+  expect(step('Build release').run).toContain('CODE_SIGNING_ALLOWED=NO');
+  expect(step('Verify').run).toContain('IOSSIMULATOR');
+  expect(step('Verify').run).toContain('main.jsbundle');
+  expect(step('Upload').with.name).toBe('ios-simulator-test-only');
+});
