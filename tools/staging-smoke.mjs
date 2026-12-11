@@ -88,6 +88,23 @@ try {
   if (new URL(page.url()).searchParams.get('series') !== 'unemployment-rate') {
     throw new Error('Series did not change.');
   }
+
+  checkpoint = 'trade balance chart';
+  await page.getByRole('button', { name: /Back to discover/ }).click();
+  await page.getByLabel('Search statistics').fill('balance on goods');
+  await page.getByRole('button', { name: 'Open Balance on goods', exact: true }).click();
+  const balance = page.getByLabel(/^Line chart\./);
+  await balance.locator('svg polyline, svg circle').first().waitFor();
+  await page.getByText(/vertical axis includes negative values/).waitFor();
+  const axisLabels = await balance.locator('svg text').allTextContents();
+  if (!axisLabels.some((label) => /^-\d/.test(label.trim()))) {
+    throw new Error('The negative trade balance axis was not rendered.');
+  }
+  await page.getByRole('button', { name: 'Show data table' }).click();
+  await page.getByText('Observations in selected range').waitFor();
+  if (new URL(page.url()).searchParams.get('series') !== 'balance-on-goods') {
+    throw new Error('Trade balance was not selected.');
+  }
   if (browserErrors > 0) throw new Error('Uncaught browser error.');
 
   checkpoint = 'record results';
@@ -95,7 +112,7 @@ try {
     '### Authenticated staging smoke passed',
     `- Homepage DOM ready: ${homepageMs} ms`,
     `- First chart ready: ${chartReadyMs} ms (includes searching and opening the chart)`,
-    '- Series switch passed; no uncaught browser errors.',
+    '- Series switch and trade balance chart/table passed; no uncaught browser errors.',
     ...(verifyHeaders ? ['- Authenticated response headers matched the static asset policy.'] : []),
     ...(process.env.CANDIDATE_ACCESS_TOKEN === 'true'
       ? ['- Validated the replacement service credential from staging-monitor-rotation.']
