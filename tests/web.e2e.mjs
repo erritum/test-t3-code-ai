@@ -9,7 +9,11 @@ const baseUrl = process.env.E2E_BASE_URL || 'http://localhost:8081';
 await page.goto(baseUrl, { waitUntil: 'networkidle', timeout: 120000 });
 await page.getByLabel('Search statistics').fill('inflation');
 await page.getByLabel('Open Consumer Price Index, all groups, Australia').click();
-await page.getByLabel(/^Line chart\./).locator('svg polyline').first().waitFor();
+await page
+  .getByLabel(/^Line chart\./)
+  .locator('svg polyline')
+  .first()
+  .waitFor();
 await page.getByRole('link', { name: /ABS release and definitions/ }).waitFor();
 await page.getByRole('link', { name: /View source API request/ }).waitFor();
 // Regression: open the To-year list with its arrow and pick a different year.
