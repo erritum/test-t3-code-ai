@@ -95,7 +95,17 @@ jobs:
       - name: Web build
         id: build
         if: ${{ !cancelled() && steps.install.outcome == 'success' }}
-        run: pnpm build
+        env:
+          STAGING_EXPORT: >-
+            ${{ github.repository == 'erritum/test-t3-code-ai' && github.ref == 'refs/heads/main' &&
+                ((github.event_name == 'workflow_dispatch' && inputs.deploy_staging) ||
+                 (github.event_name == 'push' && vars.STAGING_AUTO_DEPLOY == 'true')) }}
+        run: |
+          if [ "$STAGING_EXPORT" = true ]; then
+            pnpm build --source-maps external
+          else
+            pnpm build
+          fi
       - name: Summarise tests and security checks
         if: always()
         env:

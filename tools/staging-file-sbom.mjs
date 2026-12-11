@@ -2,6 +2,7 @@ import { createHash, randomUUID } from 'node:crypto';
 import { lstatSync, readFileSync, readdirSync } from 'node:fs';
 import { join } from 'node:path';
 import { pathToFileURL } from 'node:url';
+import { extractBundleComponents } from './staging-bundle-components.mjs';
 
 export function fileComponents(root) {
   if (!lstatSync(root).isDirectory()) throw new Error('Expected a real export directory.');
@@ -31,7 +32,12 @@ export function fileComponents(root) {
 
 if (process.argv[1] && import.meta.url === pathToFileURL(process.argv[1]).href) {
   const [mode, path] = process.argv.slice(2);
-  const components = fileComponents('apps/explorer/dist');
+  const root = 'apps/explorer/dist';
+  const libraries = mode === 'generate' ? extractBundleComponents(root, process.cwd()) : [];
+  const components = fileComponents(root);
+  if (components.some(({ name }) => name.endsWith('.map'))) {
+    throw new Error('Source maps must not be shipped in the staging archive.');
+  }
   if (mode === 'generate') {
     console.log(
       JSON.stringify(
@@ -43,7 +49,7 @@ if (process.argv[1] && import.meta.url === pathToFileURL(process.argv[1]).href) 
           metadata: {
             component: { type: 'application', name: 'ABS Statistics Explorer web export' },
           },
-          components,
+          components: [...components, ...libraries],
         },
         null,
         2,
@@ -53,7 +59,9 @@ if (process.argv[1] && import.meta.url === pathToFileURL(process.argv[1]).href) 
     const inventory = JSON.parse(readFileSync(path, 'utf8'));
     if (
       inventory.bomFormat !== 'CycloneDX' ||
-      JSON.stringify(inventory.components) !== JSON.stringify(components)
+      !inventory.components.some(({ type }) => type === 'library') ||
+      JSON.stringify(inventory.components.filter(({ type }) => type === 'file')) !==
+        JSON.stringify(components)
     ) {
       throw new Error('The extracted files do not match the signed inventory.');
     }
