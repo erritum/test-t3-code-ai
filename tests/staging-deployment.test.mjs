@@ -1,0 +1,61 @@
+import { readFileSync } from 'node:fs';
+import { describe, expect, it } from 'vitest';
+import { parse } from 'yaml';
+import { isStagingAccessRedirect } from '../tools/check-staging-access.mjs';
+
+const ci = parse(readFileSync('.github/workflows/ci.yml', 'utf8'));
+const config = JSON.parse(readFileSync('wrangler.staging.json', 'utf8'));
+const verify = ci.jobs.verify;
+const deploy = ci.jobs.deploy_staging;
+
+it('only packages and deploys when explicitly opted in on trusted main', () => {
+  expect(ci.on.workflow_dispatch.inputs.deploy_staging).toMatchObject({
+    type: 'boolean',
+    default: false,
+  });
+  expect(deploy.needs).toBe('verify');
+  expect(deploy.environment.name).toBe('staging');
+  const packageStep = verify.steps.find(({ id }) => id === 'staging_package');
+  for (const condition of [packageStep.if, deploy.if]) {
+    expect(condition).toContain("github.repository == 'erritum/test-t3-code-ai'");
+    expect(condition).toContain("github.ref == 'refs/heads/main'");
+    expect(condition).toContain(
+      "github.event_name == 'workflow_dispatch' && inputs.deploy_staging",
+    );
+    expect(condition).toContain(
+      "github.event_name == 'push' && vars.STAGING_AUTO_DEPLOY == 'true'",
+    );
+    expect(condition).not.toContain('always()');
+  }
+});
+
+it('keeps deployment credentials out of verify and pins deploy actions', () => {
+  expect(JSON.stringify(verify)).not.toContain('CLOUDFLARE_API_TOKEN');
+  expect(ci.permissions).toEqual({ contents: 'read' });
+  expect(config).toMatchObject({
+    name: 'abs-explorer-staging',
+    workers_dev: true,
+    preview_urls: false,
+    assets: { directory: './apps/explorer/dist' },
+  });
+  expect(config).not.toHaveProperty('main');
+  for (const step of deploy.steps.filter(({ uses }) => uses)) {
+    expect(step.uses).toMatch(/@[a-f0-9]{40}$/);
+  }
+});
+
+describe('signed-out staging probe', () => {
+  const origin = 'https://frosty-frog-a0aa.cloudflareaccess.com';
+  const login = `${origin}/cdn-cgi/access/login/staging`;
+
+  it('accepts only a redirect to the expected Cloudflare Access login', () => {
+    expect(isStagingAccessRedirect(302, login)).toBe(true);
+    expect(isStagingAccessRedirect(200, login)).toBe(false);
+    expect(isStagingAccessRedirect(302, `${origin}/other`)).toBe(false);
+    expect(isStagingAccessRedirect(302, 'https://example.org/cdn-cgi/access/login/staging')).toBe(
+      false,
+    );
+    expect(isStagingAccessRedirect(302, '/cdn-cgi/access/login/staging')).toBe(false);
+    expect(isStagingAccessRedirect(302, null)).toBe(false);
+  });
+});
