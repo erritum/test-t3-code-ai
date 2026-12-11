@@ -1,7 +1,7 @@
 import { readdirSync } from 'node:fs';
 import { pathToFileURL } from 'node:url';
 
-const stagingUrl = 'https://abs-explorer-staging.ckwyil.workers.dev/';
+export const stagingUrl = 'https://abs-explorer-staging.ckwyil.workers.dev/';
 const accessOrigin = 'https://frosty-frog-a0aa.cloudflareaccess.com';
 
 export function isStagingAccessRedirect(status, location) {

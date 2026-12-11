@@ -43,6 +43,17 @@ For a future supervised run:
 
 The Actions artifact can be visible to signed-in GitHub users of this public repository. This is a build of the already tracked app and public source snapshots; never bundle secrets or restricted data. The archive digest is an integrity check, not a signed attestation or built-artifact SBOM.
 
+## Authenticated staging monitoring
+
+The `Staging monitor` workflow first verifies that a signed-out request is redirected to Access, then uses a dedicated Cloudflare Access service identity to open the web app, render the CPI chart and switch to unemployment. It reports homepage and chart-ready time and fails on an uncaught browser error. It does not send credentials to ABS or another origin, follow authenticated redirects, or upload browser traces. Timings are individual synthetic observations, not a user performance baseline or an uptime SLA. A delayed GitHub schedule or successful Access redirect alone is not evidence of app availability.
+
+1. In Cloudflare **Zero Trust → Access controls → Service credentials → Service Tokens**, create an expiring token for this check, such as `abs-explorer-staging-monitor`. On the existing staging Access application, add a **Service Auth** policy that includes only this token. Keep the existing approved-user Allow policy. Do not add a Bypass or account-wide policy, and do not reuse the Cloudflare deploy token.
+2. Add the Client ID and Client Secret directly to the main-only GitHub `staging-monitor` environment as `STAGING_ACCESS_CLIENT_ID` and `STAGING_ACCESS_CLIENT_SECRET`. Do not send their values in chat or store them in the deployment environment. Record the token owner and expiry in a restricted inventory; rotation is tracked in [#38](https://github.com/erritum/test-t3-code-ai/issues/38).
+3. From **Actions → Staging monitor → Run workflow**, choose `main` and leave the notification-drill checkbox off. Confirm both the signed-out and authenticated checks pass. Run it again with **test notification** selected: this creates a deliberately failed workflow without reaching staging or reading credentials. The intended operator must confirm receipt via their GitHub Actions notification settings. A red run alone is not proof that an alert arrived; a manual test also does not establish who receives scheduled failure alerts.
+4. After the pilot, set the repository Actions variable `STAGING_MONITOR_ENABLED` to `true` to allow the half-hour schedule. Confirm the first scheduled run and independently verify failure alert routing. Remove the variable to stop scheduled checks. This does not enable automatic deployment.
+
+Hosted authenticated checks and alert delivery are unverified until these steps are exercised. A separate uptime provider or alert channel may still be needed for release if the Actions cadence and notifications are insufficient.
+
 ## Operating and rollback
 
 - Do not enable automatic deployment until the pilot and recovery steps pass. To enable it afterwards, set the **repository** Actions variable `STAGING_AUTO_DEPLOY` to `true`; only successful `main` pushes can deploy. Remove the variable to stop automatic deployment. Manual deployments still require explicit opt-in and a successful `verify`.
