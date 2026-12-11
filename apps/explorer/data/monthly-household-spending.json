@@ -1,0 +1,1909 @@
+{
+  "dataflow": "ABS:HSI_M(1.6.0)",
+  "seriesKey": "7.TOT.CUR.20.AUS.M",
+  "retrievedAt": "2026-12-11T09:03:03.139Z",
+  "requestUrl": "https://data.api.abs.gov.au/rest/data/ABS,HSI_M,1.6.0/7.TOT.CUR.20.AUS.M?dimensionAtObservation=AllDimensions",
+  "checksum": "56675794d67048375004d07d622a2d658b1ef2d7ecfff142fecd7a94ab18209f",
+  "dimensions": {
+    "MEASURE": "7: Household spending",
+    "CATEGORY": "TOT: Total",
+    "PRICE_ADJUSTMENT": "CUR: Current Price",
+    "TSEST": "20: Seasonally Adjusted",
+    "STATE": "AUS: Australia",
+    "FREQ": "M: Monthly"
+  },
+  "observations": [
+    {
+      "period": "2012-07",
+      "value": 44202.2,
+      "valueText": "44202.2",
+      "status": "",
+      "comment": "Estimates up to and including December 2018 are derived using a different methodology - see the Methodology page for more information.",
+      "attributes": {
+        "UNIT_MEASURE": "AUD: Australian Dollars",
+        "UNIT_MULT": "6: Millions"
+      }
+    },
+    {
+      "period": "2012-08",
+      "value": 44741.1,
+      "valueText": "44741.1",
+      "status": "",
+      "comment": "Estimates up to and including December 2018 are derived using a different methodology - see the Methodology page for more information.",
+      "attributes": {
+        "UNIT_MEASURE": "AUD: Australian Dollars",
+        "UNIT_MULT": "6: Millions"
+      }
+    },
+    {
+      "period": "2012-09",
+      "value": 44667.8,
+      "valueText": "44667.8",
+      "status": "",
+      "comment": "Estimates up to and including December 2018 are derived using a different methodology - see the Methodology page for more information.",
+      "attributes": {
+        "UNIT_MEASURE": "AUD: Australian Dollars",
+        "UNIT_MULT": "6: Millions"
+      }
+    },
+    {
+      "period": "2012-10",
+      "value": 44637.1,
+      "valueText": "44637.1",
+      "status": "",
+      "comment": "Estimates up to and including December 2018 are derived using a different methodology - see the Methodology page for more information.",
+      "attributes": {
+        "UNIT_MEASURE": "AUD: Australian Dollars",
+        "UNIT_MULT": "6: Millions"
+      }
+    },
+    {
+      "period": "2012-11",
+      "value": 44478.6,
+      "valueText": "44478.6",
+      "status": "",
+      "comment": "Estimates up to and including December 2018 are derived using a different methodology - see the Methodology page for more information.",
+      "attributes": {
+        "UNIT_MEASURE": "AUD: Australian Dollars",
+        "UNIT_MULT": "6: Millions"
+      }
+    },
+    {
+      "period": "2012-12",
+      "value": 44814.6,
+      "valueText": "44814.6",
+      "status": "",
+      "comment": "Estimates up to and including December 2018 are derived using a different methodology - see the Methodology page for more information.",
+      "attributes": {
+        "UNIT_MEASURE": "AUD: Australian Dollars",
+        "UNIT_MULT": "6: Millions"
+      }
+    },
+    {
+      "period": "2013-01",
+      "value": 45152,
+      "valueText": "45152",
+      "status": "",
+      "comment": "Estimates up to and including December 2018 are derived using a different methodology - see the Methodology page for more information.",
+      "attributes": {
+        "UNIT_MEASURE": "AUD: Australian Dollars",
+        "UNIT_MULT": "6: Millions"
+      }
+    },
+    {
+      "period": "2013-02",
+      "value": 45433.3,
+      "valueText": "45433.3",
+      "status": "",
+      "comment": "Estimates up to and including December 2018 are derived using a different methodology - see the Methodology page for more information.",
+      "attributes": {
+        "UNIT_MEASURE": "AUD: Australian Dollars",
+        "UNIT_MULT": "6: Millions"
+      }
+    },
+    {
+      "period": "2013-03",
+      "value": 45201.2,
+      "valueText": "45201.2",
+      "status": "",
+      "comment": "Estimates up to and including December 2018 are derived using a different methodology - see the Methodology page for more information.",
+      "attributes": {
+        "UNIT_MEASURE": "AUD: Australian Dollars",
+        "UNIT_MULT": "6: Millions"
+      }
+    },
+    {
+      "period": "2013-04",
+      "value": 45230.8,
+      "valueText": "45230.8",
+      "status": "",
+      "comment": "Estimates up to and including December 2018 are derived using a different methodology - see the Methodology page for more information.",
+      "attributes": {
+        "UNIT_MEASURE": "AUD: Australian Dollars",
+        "UNIT_MULT": "6: Millions"
+      }
+    },
+    {
+      "period": "2013-05",
+      "value": 45578.7,
+      "valueText": "45578.7",
+      "status": "",
+      "comment": "Estimates up to and including December 2018 are derived using a different methodology - see the Methodology page for more information.",
+      "attributes": {
+        "UNIT_MEASURE": "AUD: Australian Dollars",
+        "UNIT_MULT": "6: Millions"
+      }
+    },
+    {
+      "period": "2013-06",
+      "value": 45427.4,
+      "valueText": "45427.4",
+      "status": "",
+      "comment": "Estimates up to and including December 2018 are derived using a different methodology - see the Methodology page for more information.",
+      "attributes": {
+        "UNIT_MEASURE": "AUD: Australian Dollars",
+        "UNIT_MULT": "6: Millions"
+      }
+    },
+    {
+      "period": "2013-07",
+      "value": 45745.7,
+      "valueText": "45745.7",
+      "status": "",
+      "comment": "Estimates up to and including December 2018 are derived using a different methodology - see the Methodology page for more information.",
+      "attributes": {
+        "UNIT_MEASURE": "AUD: Australian Dollars",
+        "UNIT_MULT": "6: Millions"
+      }
+    },
+    {
+      "period": "2013-08",
+      "value": 46006.3,
+      "valueText": "46006.3",
+      "status": "",
+      "comment": "Estimates up to and including December 2018 are derived using a different methodology - see the Methodology page for more information.",
+      "attributes": {
+        "UNIT_MEASURE": "AUD: Australian Dollars",
+        "UNIT_MULT": "6: Millions"
+      }
+    },
+    {
+      "period": "2013-09",
+      "value": 45970.9,
+      "valueText": "45970.9",
+      "status": "",
+      "comment": "Estimates up to and including December 2018 are derived using a different methodology - see the Methodology page for more information.",
+      "attributes": {
+        "UNIT_MEASURE": "AUD: Australian Dollars",
+        "UNIT_MULT": "6: Millions"
+      }
+    },
+    {
+      "period": "2013-10",
+      "value": 45711.4,
+      "valueText": "45711.4",
+      "status": "",
+      "comment": "Estimates up to and including December 2018 are derived using a different methodology - see the Methodology page for more information.",
+      "attributes": {
+        "UNIT_MEASURE": "AUD: Australian Dollars",
+        "UNIT_MULT": "6: Millions"
+      }
+    },
+    {
+      "period": "2013-11",
+      "value": 46185.6,
+      "valueText": "46185.6",
+      "status": "",
+      "comment": "Estimates up to and including December 2018 are derived using a different methodology - see the Methodology page for more information.",
+      "attributes": {
+        "UNIT_MEASURE": "AUD: Australian Dollars",
+        "UNIT_MULT": "6: Millions"
+      }
+    },
+    {
+      "period": "2013-12",
+      "value": 46738.2,
+      "valueText": "46738.2",
+      "status": "",
+      "comment": "Estimates up to and including December 2018 are derived using a different methodology - see the Methodology page for more information.",
+      "attributes": {
+        "UNIT_MEASURE": "AUD: Australian Dollars",
+        "UNIT_MULT": "6: Millions"
+      }
+    },
+    {
+      "period": "2014-01",
+      "value": 46841.7,
+      "valueText": "46841.7",
+      "status": "",
+      "comment": "Estimates up to and including December 2018 are derived using a different methodology - see the Methodology page for more information.",
+      "attributes": {
+        "UNIT_MEASURE": "AUD: Australian Dollars",
+        "UNIT_MULT": "6: Millions"
+      }
+    },
+    {
+      "period": "2014-02",
+      "value": 46716.3,
+      "valueText": "46716.3",
+      "status": "",
+      "comment": "Estimates up to and including December 2018 are derived using a different methodology - see the Methodology page for more information.",
+      "attributes": {
+        "UNIT_MEASURE": "AUD: Australian Dollars",
+        "UNIT_MULT": "6: Millions"
+      }
+    },
+    {
+      "period": "2014-03",
+      "value": 47244.7,
+      "valueText": "47244.7",
+      "status": "",
+      "comment": "Estimates up to and including December 2018 are derived using a different methodology - see the Methodology page for more information.",
+      "attributes": {
+        "UNIT_MEASURE": "AUD: Australian Dollars",
+        "UNIT_MULT": "6: Millions"
+      }
+    },
+    {
+      "period": "2014-04",
+      "value": 47284,
+      "valueText": "47284",
+      "status": "",
+      "comment": "Estimates up to and including December 2018 are derived using a different methodology - see the Methodology page for more information.",
+      "attributes": {
+        "UNIT_MEASURE": "AUD: Australian Dollars",
+        "UNIT_MULT": "6: Millions"
+      }
+    },
+    {
+      "period": "2014-05",
+      "value": 47290,
+      "valueText": "47290",
+      "status": "",
+      "comment": "Estimates up to and including December 2018 are derived using a different methodology - see the Methodology page for more information.",
+      "attributes": {
+        "UNIT_MEASURE": "AUD: Australian Dollars",
+        "UNIT_MULT": "6: Millions"
+      }
+    },
+    {
+      "period": "2014-06",
+      "value": 47310.8,
+      "valueText": "47310.8",
+      "status": "",
+      "comment": "Estimates up to and including December 2018 are derived using a different methodology - see the Methodology page for more information.",
+      "attributes": {
+        "UNIT_MEASURE": "AUD: Australian Dollars",
+        "UNIT_MULT": "6: Millions"
+      }
+    },
+    {
+      "period": "2014-07",
+      "value": 47940.6,
+      "valueText": "47940.6",
+      "status": "",
+      "comment": "Estimates up to and including December 2018 are derived using a different methodology - see the Methodology page for more information.",
+      "attributes": {
+        "UNIT_MEASURE": "AUD: Australian Dollars",
+        "UNIT_MULT": "6: Millions"
+      }
+    },
+    {
+      "period": "2014-08",
+      "value": 47561.8,
+      "valueText": "47561.8",
+      "status": "",
+      "comment": "Estimates up to and including December 2018 are derived using a different methodology - see the Methodology page for more information.",
+      "attributes": {
+        "UNIT_MEASURE": "AUD: Australian Dollars",
+        "UNIT_MULT": "6: Millions"
+      }
+    },
+    {
+      "period": "2014-09",
+      "value": 48060,
+      "valueText": "48060",
+      "status": "",
+      "comment": "Estimates up to and including December 2018 are derived using a different methodology - see the Methodology page for more information.",
+      "attributes": {
+        "UNIT_MEASURE": "AUD: Australian Dollars",
+        "UNIT_MULT": "6: Millions"
+      }
+    },
+    {
+      "period": "2014-10",
+      "value": 48287.1,
+      "valueText": "48287.1",
+      "status": "",
+      "comment": "Estimates up to and including December 2018 are derived using a different methodology - see the Methodology page for more information.",
+      "attributes": {
+        "UNIT_MEASURE": "AUD: Australian Dollars",
+        "UNIT_MULT": "6: Millions"
+      }
+    },
+    {
+      "period": "2014-11",
+      "value": 48222.9,
+      "valueText": "48222.9",
+      "status": "",
+      "comment": "Estimates up to and including December 2018 are derived using a different methodology - see the Methodology page for more information.",
+      "attributes": {
+        "UNIT_MEASURE": "AUD: Australian Dollars",
+        "UNIT_MULT": "6: Millions"
+      }
+    },
+    {
+      "period": "2014-12",
+      "value": 48201,
+      "valueText": "48201",
+      "status": "",
+      "comment": "Estimates up to and including December 2018 are derived using a different methodology - see the Methodology page for more information.",
+      "attributes": {
+        "UNIT_MEASURE": "AUD: Australian Dollars",
+        "UNIT_MULT": "6: Millions"
+      }
+    },
+    {
+      "period": "2015-01",
+      "value": 48166,
+      "valueText": "48166",
+      "status": "",
+      "comment": "Estimates up to and including December 2018 are derived using a different methodology - see the Methodology page for more information.",
+      "attributes": {
+        "UNIT_MEASURE": "AUD: Australian Dollars",
+        "UNIT_MULT": "6: Millions"
+      }
+    },
+    {
+      "period": "2015-02",
+      "value": 49090.2,
+      "valueText": "49090.2",
+      "status": "",
+      "comment": "Estimates up to and including December 2018 are derived using a different methodology - see the Methodology page for more information.",
+      "attributes": {
+        "UNIT_MEASURE": "AUD: Australian Dollars",
+        "UNIT_MULT": "6: Millions"
+      }
+    },
+    {
+      "period": "2015-03",
+      "value": 49180.3,
+      "valueText": "49180.3",
+      "status": "",
+      "comment": "Estimates up to and including December 2018 are derived using a different methodology - see the Methodology page for more information.",
+      "attributes": {
+        "UNIT_MEASURE": "AUD: Australian Dollars",
+        "UNIT_MULT": "6: Millions"
+      }
+    },
+    {
+      "period": "2015-04",
+      "value": 49163.2,
+      "valueText": "49163.2",
+      "status": "",
+      "comment": "Estimates up to and including December 2018 are derived using a different methodology - see the Methodology page for more information.",
+      "attributes": {
+        "UNIT_MEASURE": "AUD: Australian Dollars",
+        "UNIT_MULT": "6: Millions"
+      }
+    },
+    {
+      "period": "2015-05",
+      "value": 49210.9,
+      "valueText": "49210.9",
+      "status": "",
+      "comment": "Estimates up to and including December 2018 are derived using a different methodology - see the Methodology page for more information.",
+      "attributes": {
+        "UNIT_MEASURE": "AUD: Australian Dollars",
+        "UNIT_MULT": "6: Millions"
+      }
+    },
+    {
+      "period": "2015-06",
+      "value": 49802,
+      "valueText": "49802",
+      "status": "",
+      "comment": "Estimates up to and including December 2018 are derived using a different methodology - see the Methodology page for more information.",
+      "attributes": {
+        "UNIT_MEASURE": "AUD: Australian Dollars",
+        "UNIT_MULT": "6: Millions"
+      }
+    },
+    {
+      "period": "2015-07",
+      "value": 50071.2,
+      "valueText": "50071.2",
+      "status": "",
+      "comment": "Estimates up to and including December 2018 are derived using a different methodology - see the Methodology page for more information.",
+      "attributes": {
+        "UNIT_MEASURE": "AUD: Australian Dollars",
+        "UNIT_MULT": "6: Millions"
+      }
+    },
+    {
+      "period": "2015-08",
+      "value": 50037.9,
+      "valueText": "50037.9",
+      "status": "",
+      "comment": "Estimates up to and including December 2018 are derived using a different methodology - see the Methodology page for more information.",
+      "attributes": {
+        "UNIT_MEASURE": "AUD: Australian Dollars",
+        "UNIT_MULT": "6: Millions"
+      }
+    },
+    {
+      "period": "2015-09",
+      "value": 50139.6,
+      "valueText": "50139.6",
+      "status": "",
+      "comment": "Estimates up to and including December 2018 are derived using a different methodology - see the Methodology page for more information.",
+      "attributes": {
+        "UNIT_MEASURE": "AUD: Australian Dollars",
+        "UNIT_MULT": "6: Millions"
+      }
+    },
+    {
+      "period": "2015-10",
+      "value": 50602.5,
+      "valueText": "50602.5",
+      "status": "",
+      "comment": "Estimates up to and including December 2018 are derived using a different methodology - see the Methodology page for more information.",
+      "attributes": {
+        "UNIT_MEASURE": "AUD: Australian Dollars",
+        "UNIT_MULT": "6: Millions"
+      }
+    },
+    {
+      "period": "2015-11",
+      "value": 50160,
+      "valueText": "50160",
+      "status": "",
+      "comment": "Estimates up to and including December 2018 are derived using a different methodology - see the Methodology page for more information.",
+      "attributes": {
+        "UNIT_MEASURE": "AUD: Australian Dollars",
+        "UNIT_MULT": "6: Millions"
+      }
+    },
+    {
+      "period": "2015-12",
+      "value": 50102.4,
+      "valueText": "50102.4",
+      "status": "",
+      "comment": "Estimates up to and including December 2018 are derived using a different methodology - see the Methodology page for more information.",
+      "attributes": {
+        "UNIT_MEASURE": "AUD: Australian Dollars",
+        "UNIT_MULT": "6: Millions"
+      }
+    },
+    {
+      "period": "2016-01",
+      "value": 50281.3,
+      "valueText": "50281.3",
+      "status": "",
+      "comment": "Estimates up to and including December 2018 are derived using a different methodology - see the Methodology page for more information.",
+      "attributes": {
+        "UNIT_MEASURE": "AUD: Australian Dollars",
+        "UNIT_MULT": "6: Millions"
+      }
+    },
+    {
+      "period": "2016-02",
+      "value": 50330.7,
+      "valueText": "50330.7",
+      "status": "",
+      "comment": "Estimates up to and including December 2018 are derived using a different methodology - see the Methodology page for more information.",
+      "attributes": {
+        "UNIT_MEASURE": "AUD: Australian Dollars",
+        "UNIT_MULT": "6: Millions"
+      }
+    },
+    {
+      "period": "2016-03",
+      "value": 50527,
+      "valueText": "50527",
+      "status": "",
+      "comment": "Estimates up to and including December 2018 are derived using a different methodology - see the Methodology page for more information.",
+      "attributes": {
+        "UNIT_MEASURE": "AUD: Australian Dollars",
+        "UNIT_MULT": "6: Millions"
+      }
+    },
+    {
+      "period": "2016-04",
+      "value": 51181.1,
+      "valueText": "51181.1",
+      "status": "",
+      "comment": "Estimates up to and including December 2018 are derived using a different methodology - see the Methodology page for more information.",
+      "attributes": {
+        "UNIT_MEASURE": "AUD: Australian Dollars",
+        "UNIT_MULT": "6: Millions"
+      }
+    },
+    {
+      "period": "2016-05",
+      "value": 51254,
+      "valueText": "51254",
+      "status": "",
+      "comment": "Estimates up to and including December 2018 are derived using a different methodology - see the Methodology page for more information.",
+      "attributes": {
+        "UNIT_MEASURE": "AUD: Australian Dollars",
+        "UNIT_MULT": "6: Millions"
+      }
+    },
+    {
+      "period": "2016-06",
+      "value": 51593.9,
+      "valueText": "51593.9",
+      "status": "",
+      "comment": "Estimates up to and including December 2018 are derived using a different methodology - see the Methodology page for more information.",
+      "attributes": {
+        "UNIT_MEASURE": "AUD: Australian Dollars",
+        "UNIT_MULT": "6: Millions"
+      }
+    },
+    {
+      "period": "2016-07",
+      "value": 51265.5,
+      "valueText": "51265.5",
+      "status": "",
+      "comment": "Estimates up to and including December 2018 are derived using a different methodology - see the Methodology page for more information.",
+      "attributes": {
+        "UNIT_MEASURE": "AUD: Australian Dollars",
+        "UNIT_MULT": "6: Millions"
+      }
+    },
+    {
+      "period": "2016-08",
+      "value": 51577.7,
+      "valueText": "51577.7",
+      "status": "",
+      "comment": "Estimates up to and including December 2018 are derived using a different methodology - see the Methodology page for more information.",
+      "attributes": {
+        "UNIT_MEASURE": "AUD: Australian Dollars",
+        "UNIT_MULT": "6: Millions"
+      }
+    },
+    {
+      "period": "2016-09",
+      "value": 51466.2,
+      "valueText": "51466.2",
+      "status": "",
+      "comment": "Estimates up to and including December 2018 are derived using a different methodology - see the Methodology page for more information.",
+      "attributes": {
+        "UNIT_MEASURE": "AUD: Australian Dollars",
+        "UNIT_MULT": "6: Millions"
+      }
+    },
+    {
+      "period": "2016-10",
+      "value": 51781.1,
+      "valueText": "51781.1",
+      "status": "",
+      "comment": "Estimates up to and including December 2018 are derived using a different methodology - see the Methodology page for more information.",
+      "attributes": {
+        "UNIT_MEASURE": "AUD: Australian Dollars",
+        "UNIT_MULT": "6: Millions"
+      }
+    },
+    {
+      "period": "2016-11",
+      "value": 51781.8,
+      "valueText": "51781.8",
+      "status": "",
+      "comment": "Estimates up to and including December 2018 are derived using a different methodology - see the Methodology page for more information.",
+      "attributes": {
+        "UNIT_MEASURE": "AUD: Australian Dollars",
+        "UNIT_MULT": "6: Millions"
+      }
+    },
+    {
+      "period": "2016-12",
+      "value": 52353.5,
+      "valueText": "52353.5",
+      "status": "",
+      "comment": "Estimates up to and including December 2018 are derived using a different methodology - see the Methodology page for more information.",
+      "attributes": {
+        "UNIT_MEASURE": "AUD: Australian Dollars",
+        "UNIT_MULT": "6: Millions"
+      }
+    },
+    {
+      "period": "2017-01",
+      "value": 52502.7,
+      "valueText": "52502.7",
+      "status": "",
+      "comment": "Estimates up to and including December 2018 are derived using a different methodology - see the Methodology page for more information.",
+      "attributes": {
+        "UNIT_MEASURE": "AUD: Australian Dollars",
+        "UNIT_MULT": "6: Millions"
+      }
+    },
+    {
+      "period": "2017-02",
+      "value": 52439.8,
+      "valueText": "52439.8",
+      "status": "",
+      "comment": "Estimates up to and including December 2018 are derived using a different methodology - see the Methodology page for more information.",
+      "attributes": {
+        "UNIT_MEASURE": "AUD: Australian Dollars",
+        "UNIT_MULT": "6: Millions"
+      }
+    },
+    {
+      "period": "2017-03",
+      "value": 52380.5,
+      "valueText": "52380.5",
+      "status": "",
+      "comment": "Estimates up to and including December 2018 are derived using a different methodology - see the Methodology page for more information.",
+      "attributes": {
+        "UNIT_MEASURE": "AUD: Australian Dollars",
+        "UNIT_MULT": "6: Millions"
+      }
+    },
+    {
+      "period": "2017-04",
+      "value": 52671.1,
+      "valueText": "52671.1",
+      "status": "",
+      "comment": "Estimates up to and including December 2018 are derived using a different methodology - see the Methodology page for more information.",
+      "attributes": {
+        "UNIT_MEASURE": "AUD: Australian Dollars",
+        "UNIT_MULT": "6: Millions"
+      }
+    },
+    {
+      "period": "2017-05",
+      "value": 53004.2,
+      "valueText": "53004.2",
+      "status": "",
+      "comment": "Estimates up to and including December 2018 are derived using a different methodology - see the Methodology page for more information.",
+      "attributes": {
+        "UNIT_MEASURE": "AUD: Australian Dollars",
+        "UNIT_MULT": "6: Millions"
+      }
+    },
+    {
+      "period": "2017-06",
+      "value": 53116,
+      "valueText": "53116",
+      "status": "",
+      "comment": "Estimates up to and including December 2018 are derived using a different methodology - see the Methodology page for more information.",
+      "attributes": {
+        "UNIT_MEASURE": "AUD: Australian Dollars",
+        "UNIT_MULT": "6: Millions"
+      }
+    },
+    {
+      "period": "2017-07",
+      "value": 53027.2,
+      "valueText": "53027.2",
+      "status": "",
+      "comment": "Estimates up to and including December 2018 are derived using a different methodology - see the Methodology page for more information.",
+      "attributes": {
+        "UNIT_MEASURE": "AUD: Australian Dollars",
+        "UNIT_MULT": "6: Millions"
+      }
+    },
+    {
+      "period": "2017-08",
+      "value": 52929.4,
+      "valueText": "52929.4",
+      "status": "",
+      "comment": "Estimates up to and including December 2018 are derived using a different methodology - see the Methodology page for more information.",
+      "attributes": {
+        "UNIT_MEASURE": "AUD: Australian Dollars",
+        "UNIT_MULT": "6: Millions"
+      }
+    },
+    {
+      "period": "2017-09",
+      "value": 53351.6,
+      "valueText": "53351.6",
+      "status": "",
+      "comment": "Estimates up to and including December 2018 are derived using a different methodology - see the Methodology page for more information.",
+      "attributes": {
+        "UNIT_MEASURE": "AUD: Australian Dollars",
+        "UNIT_MULT": "6: Millions"
+      }
+    },
+    {
+      "period": "2017-10",
+      "value": 53716,
+      "valueText": "53716",
+      "status": "",
+      "comment": "Estimates up to and including December 2018 are derived using a different methodology - see the Methodology page for more information.",
+      "attributes": {
+        "UNIT_MEASURE": "AUD: Australian Dollars",
+        "UNIT_MULT": "6: Millions"
+      }
+    },
+    {
+      "period": "2017-11",
+      "value": 54505.4,
+      "valueText": "54505.4",
+      "status": "",
+      "comment": "Estimates up to and including December 2018 are derived using a different methodology - see the Methodology page for more information.",
+      "attributes": {
+        "UNIT_MEASURE": "AUD: Australian Dollars",
+        "UNIT_MULT": "6: Millions"
+      }
+    },
+    {
+      "period": "2017-12",
+      "value": 54704.4,
+      "valueText": "54704.4",
+      "status": "",
+      "comment": "Estimates up to and including December 2018 are derived using a different methodology - see the Methodology page for more information.",
+      "attributes": {
+        "UNIT_MEASURE": "AUD: Australian Dollars",
+        "UNIT_MULT": "6: Millions"
+      }
+    },
+    {
+      "period": "2018-01",
+      "value": 54292.8,
+      "valueText": "54292.8",
+      "status": "",
+      "comment": "Estimates up to and including December 2018 are derived using a different methodology - see the Methodology page for more information.",
+      "attributes": {
+        "UNIT_MEASURE": "AUD: Australian Dollars",
+        "UNIT_MULT": "6: Millions"
+      }
+    },
+    {
+      "period": "2018-02",
+      "value": 55239,
+      "valueText": "55239",
+      "status": "",
+      "comment": "Estimates up to and including December 2018 are derived using a different methodology - see the Methodology page for more information.",
+      "attributes": {
+        "UNIT_MEASURE": "AUD: Australian Dollars",
+        "UNIT_MULT": "6: Millions"
+      }
+    },
+    {
+      "period": "2018-03",
+      "value": 54662,
+      "valueText": "54662",
+      "status": "",
+      "comment": "Estimates up to and including December 2018 are derived using a different methodology - see the Methodology page for more information.",
+      "attributes": {
+        "UNIT_MEASURE": "AUD: Australian Dollars",
+        "UNIT_MULT": "6: Millions"
+      }
+    },
+    {
+      "period": "2018-04",
+      "value": 55173.7,
+      "valueText": "55173.7",
+      "status": "",
+      "comment": "Estimates up to and including December 2018 are derived using a different methodology - see the Methodology page for more information.",
+      "attributes": {
+        "UNIT_MEASURE": "AUD: Australian Dollars",
+        "UNIT_MULT": "6: Millions"
+      }
+    },
+    {
+      "period": "2018-05",
+      "value": 55831.3,
+      "valueText": "55831.3",
+      "status": "",
+      "comment": "Estimates up to and including December 2018 are derived using a different methodology - see the Methodology page for more information.",
+      "attributes": {
+        "UNIT_MEASURE": "AUD: Australian Dollars",
+        "UNIT_MULT": "6: Millions"
+      }
+    },
+    {
+      "period": "2018-06",
+      "value": 56433.8,
+      "valueText": "56433.8",
+      "status": "",
+      "comment": "Estimates up to and including December 2018 are derived using a different methodology - see the Methodology page for more information.",
+      "attributes": {
+        "UNIT_MEASURE": "AUD: Australian Dollars",
+        "UNIT_MULT": "6: Millions"
+      }
+    },
+    {
+      "period": "2018-07",
+      "value": 55790.4,
+      "valueText": "55790.4",
+      "status": "",
+      "comment": "Estimates up to and including December 2018 are derived using a different methodology - see the Methodology page for more information.",
+      "attributes": {
+        "UNIT_MEASURE": "AUD: Australian Dollars",
+        "UNIT_MULT": "6: Millions"
+      }
+    },
+    {
+      "period": "2018-08",
+      "value": 56032.7,
+      "valueText": "56032.7",
+      "status": "",
+      "comment": "Estimates up to and including December 2018 are derived using a different methodology - see the Methodology page for more information.",
+      "attributes": {
+        "UNIT_MEASURE": "AUD: Australian Dollars",
+        "UNIT_MULT": "6: Millions"
+      }
+    },
+    {
+      "period": "2018-09",
+      "value": 56083.5,
+      "valueText": "56083.5",
+      "status": "",
+      "comment": "Estimates up to and including December 2018 are derived using a different methodology - see the Methodology page for more information.",
+      "attributes": {
+        "UNIT_MEASURE": "AUD: Australian Dollars",
+        "UNIT_MULT": "6: Millions"
+      }
+    },
+    {
+      "period": "2018-10",
+      "value": 56379.8,
+      "valueText": "56379.8",
+      "status": "",
+      "comment": "Estimates up to and including December 2018 are derived using a different methodology - see the Methodology page for more information.",
+      "attributes": {
+        "UNIT_MEASURE": "AUD: Australian Dollars",
+        "UNIT_MULT": "6: Millions"
+      }
+    },
+    {
+      "period": "2018-11",
+      "value": 56745.4,
+      "valueText": "56745.4",
+      "status": "",
+      "comment": "Estimates up to and including December 2018 are derived using a different methodology - see the Methodology page for more information.",
+      "attributes": {
+        "UNIT_MEASURE": "AUD: Australian Dollars",
+        "UNIT_MULT": "6: Millions"
+      }
+    },
+    {
+      "period": "2018-12",
+      "value": 56719.4,
+      "valueText": "56719.4",
+      "status": "",
+      "comment": "Estimates up to and including December 2018 are derived using a different methodology - see the Methodology page for more information.",
+      "attributes": {
+        "UNIT_MEASURE": "AUD: Australian Dollars",
+        "UNIT_MULT": "6: Millions"
+      }
+    },
+    {
+      "period": "2019-01",
+      "value": 56602.8,
+      "valueText": "56602.8",
+      "status": "",
+      "comment": "",
+      "attributes": {
+        "UNIT_MEASURE": "AUD: Australian Dollars",
+        "UNIT_MULT": "6: Millions"
+      }
+    },
+    {
+      "period": "2019-02",
+      "value": 56117.7,
+      "valueText": "56117.7",
+      "status": "",
+      "comment": "",
+      "attributes": {
+        "UNIT_MEASURE": "AUD: Australian Dollars",
+        "UNIT_MULT": "6: Millions"
+      }
+    },
+    {
+      "period": "2019-03",
+      "value": 56501.6,
+      "valueText": "56501.6",
+      "status": "",
+      "comment": "",
+      "attributes": {
+        "UNIT_MEASURE": "AUD: Australian Dollars",
+        "UNIT_MULT": "6: Millions"
+      }
+    },
+    {
+      "period": "2019-04",
+      "value": 55626.1,
+      "valueText": "55626.1",
+      "status": "",
+      "comment": "",
+      "attributes": {
+        "UNIT_MEASURE": "AUD: Australian Dollars",
+        "UNIT_MULT": "6: Millions"
+      }
+    },
+    {
+      "period": "2019-05",
+      "value": 56045,
+      "valueText": "56045",
+      "status": "",
+      "comment": "",
+      "attributes": {
+        "UNIT_MEASURE": "AUD: Australian Dollars",
+        "UNIT_MULT": "6: Millions"
+      }
+    },
+    {
+      "period": "2019-06",
+      "value": 55874.5,
+      "valueText": "55874.5",
+      "status": "",
+      "comment": "",
+      "attributes": {
+        "UNIT_MEASURE": "AUD: Australian Dollars",
+        "UNIT_MULT": "6: Millions"
+      }
+    },
+    {
+      "period": "2019-07",
+      "value": 56176.3,
+      "valueText": "56176.3",
+      "status": "",
+      "comment": "",
+      "attributes": {
+        "UNIT_MEASURE": "AUD: Australian Dollars",
+        "UNIT_MULT": "6: Millions"
+      }
+    },
+    {
+      "period": "2019-08",
+      "value": 56413.4,
+      "valueText": "56413.4",
+      "status": "",
+      "comment": "",
+      "attributes": {
+        "UNIT_MEASURE": "AUD: Australian Dollars",
+        "UNIT_MULT": "6: Millions"
+      }
+    },
+    {
+      "period": "2019-09",
+      "value": 56117.7,
+      "valueText": "56117.7",
+      "status": "",
+      "comment": "",
+      "attributes": {
+        "UNIT_MEASURE": "AUD: Australian Dollars",
+        "UNIT_MULT": "6: Millions"
+      }
+    },
+    {
+      "period": "2019-10",
+      "value": 56367.4,
+      "valueText": "56367.4",
+      "status": "",
+      "comment": "",
+      "attributes": {
+        "UNIT_MEASURE": "AUD: Australian Dollars",
+        "UNIT_MULT": "6: Millions"
+      }
+    },
+    {
+      "period": "2019-11",
+      "value": 55923.6,
+      "valueText": "55923.6",
+      "status": "",
+      "comment": "",
+      "attributes": {
+        "UNIT_MEASURE": "AUD: Australian Dollars",
+        "UNIT_MULT": "6: Millions"
+      }
+    },
+    {
+      "period": "2019-12",
+      "value": 56648.6,
+      "valueText": "56648.6",
+      "status": "",
+      "comment": "",
+      "attributes": {
+        "UNIT_MEASURE": "AUD: Australian Dollars",
+        "UNIT_MULT": "6: Millions"
+      }
+    },
+    {
+      "period": "2020-01",
+      "value": 56835.4,
+      "valueText": "56835.4",
+      "status": "",
+      "comment": "",
+      "attributes": {
+        "UNIT_MEASURE": "AUD: Australian Dollars",
+        "UNIT_MULT": "6: Millions"
+      }
+    },
+    {
+      "period": "2020-02",
+      "value": 55257.8,
+      "valueText": "55257.8",
+      "status": "",
+      "comment": "",
+      "attributes": {
+        "UNIT_MEASURE": "AUD: Australian Dollars",
+        "UNIT_MULT": "6: Millions"
+      }
+    },
+    {
+      "period": "2020-03",
+      "value": 53468.7,
+      "valueText": "53468.7",
+      "status": "",
+      "comment": "",
+      "attributes": {
+        "UNIT_MEASURE": "AUD: Australian Dollars",
+        "UNIT_MULT": "6: Millions"
+      }
+    },
+    {
+      "period": "2020-04",
+      "value": 42692.3,
+      "valueText": "42692.3",
+      "status": "",
+      "comment": "",
+      "attributes": {
+        "UNIT_MEASURE": "AUD: Australian Dollars",
+        "UNIT_MULT": "6: Millions"
+      }
+    },
+    {
+      "period": "2020-05",
+      "value": 50250.5,
+      "valueText": "50250.5",
+      "status": "",
+      "comment": "",
+      "attributes": {
+        "UNIT_MEASURE": "AUD: Australian Dollars",
+        "UNIT_MULT": "6: Millions"
+      }
+    },
+    {
+      "period": "2020-06",
+      "value": 53779,
+      "valueText": "53779",
+      "status": "",
+      "comment": "",
+      "attributes": {
+        "UNIT_MEASURE": "AUD: Australian Dollars",
+        "UNIT_MULT": "6: Millions"
+      }
+    },
+    {
+      "period": "2020-07",
+      "value": 56222.1,
+      "valueText": "56222.1",
+      "status": "",
+      "comment": "",
+      "attributes": {
+        "UNIT_MEASURE": "AUD: Australian Dollars",
+        "UNIT_MULT": "6: Millions"
+      }
+    },
+    {
+      "period": "2020-08",
+      "value": 52918.8,
+      "valueText": "52918.8",
+      "status": "",
+      "comment": "",
+      "attributes": {
+        "UNIT_MEASURE": "AUD: Australian Dollars",
+        "UNIT_MULT": "6: Millions"
+      }
+    },
+    {
+      "period": "2020-09",
+      "value": 52891.2,
+      "valueText": "52891.2",
+      "status": "",
+      "comment": "",
+      "attributes": {
+        "UNIT_MEASURE": "AUD: Australian Dollars",
+        "UNIT_MULT": "6: Millions"
+      }
+    },
+    {
+      "period": "2020-10",
+      "value": 53908.3,
+      "valueText": "53908.3",
+      "status": "",
+      "comment": "",
+      "attributes": {
+        "UNIT_MEASURE": "AUD: Australian Dollars",
+        "UNIT_MULT": "6: Millions"
+      }
+    },
+    {
+      "period": "2020-11",
+      "value": 55645.4,
+      "valueText": "55645.4",
+      "status": "",
+      "comment": "",
+      "attributes": {
+        "UNIT_MEASURE": "AUD: Australian Dollars",
+        "UNIT_MULT": "6: Millions"
+      }
+    },
+    {
+      "period": "2020-12",
+      "value": 56082.7,
+      "valueText": "56082.7",
+      "status": "",
+      "comment": "",
+      "attributes": {
+        "UNIT_MEASURE": "AUD: Australian Dollars",
+        "UNIT_MULT": "6: Millions"
+      }
+    },
+    {
+      "period": "2021-01",
+      "value": 55489.8,
+      "valueText": "55489.8",
+      "status": "",
+      "comment": "",
+      "attributes": {
+        "UNIT_MEASURE": "AUD: Australian Dollars",
+        "UNIT_MULT": "6: Millions"
+      }
+    },
+    {
+      "period": "2021-02",
+      "value": 54806,
+      "valueText": "54806",
+      "status": "",
+      "comment": "",
+      "attributes": {
+        "UNIT_MEASURE": "AUD: Australian Dollars",
+        "UNIT_MULT": "6: Millions"
+      }
+    },
+    {
+      "period": "2021-03",
+      "value": 56046.9,
+      "valueText": "56046.9",
+      "status": "",
+      "comment": "",
+      "attributes": {
+        "UNIT_MEASURE": "AUD: Australian Dollars",
+        "UNIT_MULT": "6: Millions"
+      }
+    },
+    {
+      "period": "2021-04",
+      "value": 56514.4,
+      "valueText": "56514.4",
+      "status": "",
+      "comment": "",
+      "attributes": {
+        "UNIT_MEASURE": "AUD: Australian Dollars",
+        "UNIT_MULT": "6: Millions"
+      }
+    },
+    {
+      "period": "2021-05",
+      "value": 56619.4,
+      "valueText": "56619.4",
+      "status": "",
+      "comment": "",
+      "attributes": {
+        "UNIT_MEASURE": "AUD: Australian Dollars",
+        "UNIT_MULT": "6: Millions"
+      }
+    },
+    {
+      "period": "2021-06",
+      "value": 55556.9,
+      "valueText": "55556.9",
+      "status": "",
+      "comment": "",
+      "attributes": {
+        "UNIT_MEASURE": "AUD: Australian Dollars",
+        "UNIT_MULT": "6: Millions"
+      }
+    },
+    {
+      "period": "2021-07",
+      "value": 53817.2,
+      "valueText": "53817.2",
+      "status": "",
+      "comment": "",
+      "attributes": {
+        "UNIT_MEASURE": "AUD: Australian Dollars",
+        "UNIT_MULT": "6: Millions"
+      }
+    },
+    {
+      "period": "2021-08",
+      "value": 52523.3,
+      "valueText": "52523.3",
+      "status": "",
+      "comment": "",
+      "attributes": {
+        "UNIT_MEASURE": "AUD: Australian Dollars",
+        "UNIT_MULT": "6: Millions"
+      }
+    },
+    {
+      "period": "2021-09",
+      "value": 54012.5,
+      "valueText": "54012.5",
+      "status": "",
+      "comment": "",
+      "attributes": {
+        "UNIT_MEASURE": "AUD: Australian Dollars",
+        "UNIT_MULT": "6: Millions"
+      }
+    },
+    {
+      "period": "2021-10",
+      "value": 57286.6,
+      "valueText": "57286.6",
+      "status": "",
+      "comment": "",
+      "attributes": {
+        "UNIT_MEASURE": "AUD: Australian Dollars",
+        "UNIT_MULT": "6: Millions"
+      }
+    },
+    {
+      "period": "2021-11",
+      "value": 59941.3,
+      "valueText": "59941.3",
+      "status": "",
+      "comment": "",
+      "attributes": {
+        "UNIT_MEASURE": "AUD: Australian Dollars",
+        "UNIT_MULT": "6: Millions"
+      }
+    },
+    {
+      "period": "2021-12",
+      "value": 60562,
+      "valueText": "60562",
+      "status": "",
+      "comment": "",
+      "attributes": {
+        "UNIT_MEASURE": "AUD: Australian Dollars",
+        "UNIT_MULT": "6: Millions"
+      }
+    },
+    {
+      "period": "2022-01",
+      "value": 60268.9,
+      "valueText": "60268.9",
+      "status": "",
+      "comment": "",
+      "attributes": {
+        "UNIT_MEASURE": "AUD: Australian Dollars",
+        "UNIT_MULT": "6: Millions"
+      }
+    },
+    {
+      "period": "2022-02",
+      "value": 62946.2,
+      "valueText": "62946.2",
+      "status": "",
+      "comment": "",
+      "attributes": {
+        "UNIT_MEASURE": "AUD: Australian Dollars",
+        "UNIT_MULT": "6: Millions"
+      }
+    },
+    {
+      "period": "2022-03",
+      "value": 64182.6,
+      "valueText": "64182.6",
+      "status": "",
+      "comment": "",
+      "attributes": {
+        "UNIT_MEASURE": "AUD: Australian Dollars",
+        "UNIT_MULT": "6: Millions"
+      }
+    },
+    {
+      "period": "2022-04",
+      "value": 65686.6,
+      "valueText": "65686.6",
+      "status": "",
+      "comment": "",
+      "attributes": {
+        "UNIT_MEASURE": "AUD: Australian Dollars",
+        "UNIT_MULT": "6: Millions"
+      }
+    },
+    {
+      "period": "2022-05",
+      "value": 66547.3,
+      "valueText": "66547.3",
+      "status": "",
+      "comment": "",
+      "attributes": {
+        "UNIT_MEASURE": "AUD: Australian Dollars",
+        "UNIT_MULT": "6: Millions"
+      }
+    },
+    {
+      "period": "2022-06",
+      "value": 67323.1,
+      "valueText": "67323.1",
+      "status": "",
+      "comment": "",
+      "attributes": {
+        "UNIT_MEASURE": "AUD: Australian Dollars",
+        "UNIT_MULT": "6: Millions"
+      }
+    },
+    {
+      "period": "2022-07",
+      "value": 68668,
+      "valueText": "68668",
+      "status": "",
+      "comment": "",
+      "attributes": {
+        "UNIT_MEASURE": "AUD: Australian Dollars",
+        "UNIT_MULT": "6: Millions"
+      }
+    },
+    {
+      "period": "2022-08",
+      "value": 68940.7,
+      "valueText": "68940.7",
+      "status": "",
+      "comment": "",
+      "attributes": {
+        "UNIT_MEASURE": "AUD: Australian Dollars",
+        "UNIT_MULT": "6: Millions"
+      }
+    },
+    {
+      "period": "2022-09",
+      "value": 69910.6,
+      "valueText": "69910.6",
+      "status": "",
+      "comment": "",
+      "attributes": {
+        "UNIT_MEASURE": "AUD: Australian Dollars",
+        "UNIT_MULT": "6: Millions"
+      }
+    },
+    {
+      "period": "2022-10",
+      "value": 71074.1,
+      "valueText": "71074.1",
+      "status": "",
+      "comment": "",
+      "attributes": {
+        "UNIT_MEASURE": "AUD: Australian Dollars",
+        "UNIT_MULT": "6: Millions"
+      }
+    },
+    {
+      "period": "2022-11",
+      "value": 70669.8,
+      "valueText": "70669.8",
+      "status": "",
+      "comment": "",
+      "attributes": {
+        "UNIT_MEASURE": "AUD: Australian Dollars",
+        "UNIT_MULT": "6: Millions"
+      }
+    },
+    {
+      "period": "2022-12",
+      "value": 70862.1,
+      "valueText": "70862.1",
+      "status": "",
+      "comment": "",
+      "attributes": {
+        "UNIT_MEASURE": "AUD: Australian Dollars",
+        "UNIT_MULT": "6: Millions"
+      }
+    },
+    {
+      "period": "2023-01",
+      "value": 71865.3,
+      "valueText": "71865.3",
+      "status": "",
+      "comment": "",
+      "attributes": {
+        "UNIT_MEASURE": "AUD: Australian Dollars",
+        "UNIT_MULT": "6: Millions"
+      }
+    },
+    {
+      "period": "2023-02",
+      "value": 72073.7,
+      "valueText": "72073.7",
+      "status": "",
+      "comment": "",
+      "attributes": {
+        "UNIT_MEASURE": "AUD: Australian Dollars",
+        "UNIT_MULT": "6: Millions"
+      }
+    },
+    {
+      "period": "2023-03",
+      "value": 71834.8,
+      "valueText": "71834.8",
+      "status": "",
+      "comment": "",
+      "attributes": {
+        "UNIT_MEASURE": "AUD: Australian Dollars",
+        "UNIT_MULT": "6: Millions"
+      }
+    },
+    {
+      "period": "2023-04",
+      "value": 72660.2,
+      "valueText": "72660.2",
+      "status": "",
+      "comment": "",
+      "attributes": {
+        "UNIT_MEASURE": "AUD: Australian Dollars",
+        "UNIT_MULT": "6: Millions"
+      }
+    },
+    {
+      "period": "2023-05",
+      "value": 72652.4,
+      "valueText": "72652.4",
+      "status": "",
+      "comment": "",
+      "attributes": {
+        "UNIT_MEASURE": "AUD: Australian Dollars",
+        "UNIT_MULT": "6: Millions"
+      }
+    },
+    {
+      "period": "2023-06",
+      "value": 72598.7,
+      "valueText": "72598.7",
+      "status": "",
+      "comment": "",
+      "attributes": {
+        "UNIT_MEASURE": "AUD: Australian Dollars",
+        "UNIT_MULT": "6: Millions"
+      }
+    },
+    {
+      "period": "2023-07",
+      "value": 72718.9,
+      "valueText": "72718.9",
+      "status": "",
+      "comment": "",
+      "attributes": {
+        "UNIT_MEASURE": "AUD: Australian Dollars",
+        "UNIT_MULT": "6: Millions"
+      }
+    },
+    {
+      "period": "2023-08",
+      "value": 73267.9,
+      "valueText": "73267.9",
+      "status": "",
+      "comment": "",
+      "attributes": {
+        "UNIT_MEASURE": "AUD: Australian Dollars",
+        "UNIT_MULT": "6: Millions"
+      }
+    },
+    {
+      "period": "2023-09",
+      "value": 74363.3,
+      "valueText": "74363.3",
+      "status": "",
+      "comment": "",
+      "attributes": {
+        "UNIT_MEASURE": "AUD: Australian Dollars",
+        "UNIT_MULT": "6: Millions"
+      }
+    },
+    {
+      "period": "2023-10",
+      "value": 73556.9,
+      "valueText": "73556.9",
+      "status": "",
+      "comment": "",
+      "attributes": {
+        "UNIT_MEASURE": "AUD: Australian Dollars",
+        "UNIT_MULT": "6: Millions"
+      }
+    },
+    {
+      "period": "2023-11",
+      "value": 73993.5,
+      "valueText": "73993.5",
+      "status": "",
+      "comment": "",
+      "attributes": {
+        "UNIT_MEASURE": "AUD: Australian Dollars",
+        "UNIT_MULT": "6: Millions"
+      }
+    },
+    {
+      "period": "2023-12",
+      "value": 73497.6,
+      "valueText": "73497.6",
+      "status": "",
+      "comment": "",
+      "attributes": {
+        "UNIT_MEASURE": "AUD: Australian Dollars",
+        "UNIT_MULT": "6: Millions"
+      }
+    },
+    {
+      "period": "2024-01",
+      "value": 74717.2,
+      "valueText": "74717.2",
+      "status": "",
+      "comment": "",
+      "attributes": {
+        "UNIT_MEASURE": "AUD: Australian Dollars",
+        "UNIT_MULT": "6: Millions"
+      }
+    },
+    {
+      "period": "2024-02",
+      "value": 74501.1,
+      "valueText": "74501.1",
+      "status": "",
+      "comment": "",
+      "attributes": {
+        "UNIT_MEASURE": "AUD: Australian Dollars",
+        "UNIT_MULT": "6: Millions"
+      }
+    },
+    {
+      "period": "2024-03",
+      "value": 74076.8,
+      "valueText": "74076.8",
+      "status": "",
+      "comment": "",
+      "attributes": {
+        "UNIT_MEASURE": "AUD: Australian Dollars",
+        "UNIT_MULT": "6: Millions"
+      }
+    },
+    {
+      "period": "2024-04",
+      "value": 74507.5,
+      "valueText": "74507.5",
+      "status": "",
+      "comment": "",
+      "attributes": {
+        "UNIT_MEASURE": "AUD: Australian Dollars",
+        "UNIT_MULT": "6: Millions"
+      }
+    },
+    {
+      "period": "2024-05",
+      "value": 74556.7,
+      "valueText": "74556.7",
+      "status": "",
+      "comment": "",
+      "attributes": {
+        "UNIT_MEASURE": "AUD: Australian Dollars",
+        "UNIT_MULT": "6: Millions"
+      }
+    },
+    {
+      "period": "2024-06",
+      "value": 74643.9,
+      "valueText": "74643.9",
+      "status": "",
+      "comment": "",
+      "attributes": {
+        "UNIT_MEASURE": "AUD: Australian Dollars",
+        "UNIT_MULT": "6: Millions"
+      }
+    },
+    {
+      "period": "2024-07",
+      "value": 74391.3,
+      "valueText": "74391.3",
+      "status": "",
+      "comment": "",
+      "attributes": {
+        "UNIT_MEASURE": "AUD: Australian Dollars",
+        "UNIT_MULT": "6: Millions"
+      }
+    },
+    {
+      "period": "2024-08",
+      "value": 75042.1,
+      "valueText": "75042.1",
+      "status": "",
+      "comment": "",
+      "attributes": {
+        "UNIT_MEASURE": "AUD: Australian Dollars",
+        "UNIT_MULT": "6: Millions"
+      }
+    },
+    {
+      "period": "2024-09",
+      "value": 74935.3,
+      "valueText": "74935.3",
+      "status": "",
+      "comment": "",
+      "attributes": {
+        "UNIT_MEASURE": "AUD: Australian Dollars",
+        "UNIT_MULT": "6: Millions"
+      }
+    },
+    {
+      "period": "2024-10",
+      "value": 75798.9,
+      "valueText": "75798.9",
+      "status": "",
+      "comment": "",
+      "attributes": {
+        "UNIT_MEASURE": "AUD: Australian Dollars",
+        "UNIT_MULT": "6: Millions"
+      }
+    },
+    {
+      "period": "2024-11",
+      "value": 76155.7,
+      "valueText": "76155.7",
+      "status": "",
+      "comment": "",
+      "attributes": {
+        "UNIT_MEASURE": "AUD: Australian Dollars",
+        "UNIT_MULT": "6: Millions"
+      }
+    },
+    {
+      "period": "2024-12",
+      "value": 76514.5,
+      "valueText": "76514.5",
+      "status": "",
+      "comment": "",
+      "attributes": {
+        "UNIT_MEASURE": "AUD: Australian Dollars",
+        "UNIT_MULT": "6: Millions"
+      }
+    },
+    {
+      "period": "2025-01",
+      "value": 76970.8,
+      "valueText": "76970.8",
+      "status": "",
+      "comment": "",
+      "attributes": {
+        "UNIT_MEASURE": "AUD: Australian Dollars",
+        "UNIT_MULT": "6: Millions"
+      }
+    },
+    {
+      "period": "2025-02",
+      "value": 77177.3,
+      "valueText": "77177.3",
+      "status": "",
+      "comment": "",
+      "attributes": {
+        "UNIT_MEASURE": "AUD: Australian Dollars",
+        "UNIT_MULT": "6: Millions"
+      }
+    },
+    {
+      "period": "2025-03",
+      "value": 77287.4,
+      "valueText": "77287.4",
+      "status": "",
+      "comment": "",
+      "attributes": {
+        "UNIT_MEASURE": "AUD: Australian Dollars",
+        "UNIT_MULT": "6: Millions"
+      }
+    },
+    {
+      "period": "2025-04",
+      "value": 77350.7,
+      "valueText": "77350.7",
+      "status": "",
+      "comment": "",
+      "attributes": {
+        "UNIT_MEASURE": "AUD: Australian Dollars",
+        "UNIT_MULT": "6: Millions"
+      }
+    },
+    {
+      "period": "2025-05",
+      "value": 78134.8,
+      "valueText": "78134.8",
+      "status": "",
+      "comment": "",
+      "attributes": {
+        "UNIT_MEASURE": "AUD: Australian Dollars",
+        "UNIT_MULT": "6: Millions"
+      }
+    },
+    {
+      "period": "2025-06",
+      "value": 78293.1,
+      "valueText": "78293.1",
+      "status": "",
+      "comment": "",
+      "attributes": {
+        "UNIT_MEASURE": "AUD: Australian Dollars",
+        "UNIT_MULT": "6: Millions"
+      }
+    },
+    {
+      "period": "2025-07",
+      "value": 78476.4,
+      "valueText": "78476.4",
+      "status": "",
+      "comment": "",
+      "attributes": {
+        "UNIT_MEASURE": "AUD: Australian Dollars",
+        "UNIT_MULT": "6: Millions"
+      }
+    },
+    {
+      "period": "2025-08",
+      "value": 78584.3,
+      "valueText": "78584.3",
+      "status": "",
+      "comment": "",
+      "attributes": {
+        "UNIT_MEASURE": "AUD: Australian Dollars",
+        "UNIT_MULT": "6: Millions"
+      }
+    },
+    {
+      "period": "2025-09",
+      "value": 78897.1,
+      "valueText": "78897.1",
+      "status": "",
+      "comment": "",
+      "attributes": {
+        "UNIT_MEASURE": "AUD: Australian Dollars",
+        "UNIT_MULT": "6: Millions"
+      }
+    },
+    {
+      "period": "2025-10",
+      "value": 80002.1,
+      "valueText": "80002.1",
+      "status": "",
+      "comment": "",
+      "attributes": {
+        "UNIT_MEASURE": "AUD: Australian Dollars",
+        "UNIT_MULT": "6: Millions"
+      }
+    },
+    {
+      "period": "2025-11",
+      "value": 80706,
+      "valueText": "80706",
+      "status": "",
+      "comment": "",
+      "attributes": {
+        "UNIT_MEASURE": "AUD: Australian Dollars",
+        "UNIT_MULT": "6: Millions"
+      }
+    },
+    {
+      "period": "2025-12",
+      "value": 80336.4,
+      "valueText": "80336.4",
+      "status": "",
+      "comment": "",
+      "attributes": {
+        "UNIT_MEASURE": "AUD: Australian Dollars",
+        "UNIT_MULT": "6: Millions"
+      }
+    },
+    {
+      "period": "2026-01",
+      "value": 80621.2,
+      "valueText": "80621.2",
+      "status": "",
+      "comment": "",
+      "attributes": {
+        "UNIT_MEASURE": "AUD: Australian Dollars",
+        "UNIT_MULT": "6: Millions"
+      }
+    },
+    {
+      "period": "2026-02",
+      "value": 80817.7,
+      "valueText": "80817.7",
+      "status": "",
+      "comment": "",
+      "attributes": {
+        "UNIT_MEASURE": "AUD: Australian Dollars",
+        "UNIT_MULT": "6: Millions"
+      }
+    },
+    {
+      "period": "2026-03",
+      "value": 82206.6,
+      "valueText": "82206.6",
+      "status": "",
+      "comment": "",
+      "attributes": {
+        "UNIT_MEASURE": "AUD: Australian Dollars",
+        "UNIT_MULT": "6: Millions"
+      }
+    },
+    {
+      "period": "2026-04",
+      "value": 81420.7,
+      "valueText": "81420.7",
+      "status": "",
+      "comment": "",
+      "attributes": {
+        "UNIT_MEASURE": "AUD: Australian Dollars",
+        "UNIT_MULT": "6: Millions"
+      }
+    },
+    {
+      "period": "2026-05",
+      "value": 82381.6,
+      "valueText": "82381.6",
+      "status": "",
+      "comment": "",
+      "attributes": {
+        "UNIT_MEASURE": "AUD: Australian Dollars",
+        "UNIT_MULT": "6: Millions"
+      }
+    },
+    {
+      "period": "2026-06",
+      "value": 83056.3,
+      "valueText": "83056.3",
+      "status": "",
+      "comment": "",
+      "attributes": {
+        "UNIT_MEASURE": "AUD: Australian Dollars",
+        "UNIT_MULT": "6: Millions"
+      }
+    },
+    {
+      "period": "2026-07",
+      "value": 83866.2,
+      "valueText": "83866.2",
+      "status": "",
+      "comment": "",
+      "attributes": {
+        "UNIT_MEASURE": "AUD: Australian Dollars",
+        "UNIT_MULT": "6: Millions"
+      }
+    },
+    {
+      "period": "2026-08",
+      "value": 83805.1,
+      "valueText": "83805.1",
+      "status": "",
+      "comment": "",
+      "attributes": {
+        "UNIT_MEASURE": "AUD: Australian Dollars",
+        "UNIT_MULT": "6: Millions"
+      }
+    },
+    {
+      "period": "2026-09",
+      "value": 84265.3,
+      "valueText": "84265.3",
+      "status": "",
+      "comment": "",
+      "attributes": {
+        "UNIT_MEASURE": "AUD: Australian Dollars",
+        "UNIT_MULT": "6: Millions"
+      }
+    },
+    {
+      "period": "2026-10",
+      "value": 84324.6,
+      "valueText": "84324.6",
+      "status": "",
+      "comment": "",
+      "attributes": {
+        "UNIT_MEASURE": "AUD: Australian Dollars",
+        "UNIT_MULT": "6: Millions"
+      }
+    }
+  ]
+}
