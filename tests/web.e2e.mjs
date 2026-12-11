@@ -132,6 +132,17 @@ await page.getByRole('button', { name: 'Open Gross domestic product' }).click();
 await page
   .getByText('million Australian dollars · quarterly · vertical axis starts at zero')
   .waitFor();
+await page.getByRole('button', { name: /Back to discover/ }).click();
+await page.getByLabel('Search statistics').fill('balance on goods');
+await page.getByRole('button', { name: 'Open Balance on goods', exact: true }).click();
+const tradeChart = page.getByLabel(/^Line chart\./);
+await tradeChart.locator('svg polyline, svg circle').first().waitFor();
+await page.getByText(/vertical axis includes negative values/).waitFor();
+const tradeTicks = await tradeChart.locator('svg text').allTextContents();
+if (!tradeTicks.some((label) => /^-\d/.test(label.trim())))
+  throw new Error('The trade balance chart did not render a negative axis tick');
+await page.getByRole('button', { name: 'Show data table' }).click();
+await page.getByText('Observations in selected range').waitFor();
 // On narrow layouts the From list overlaps the To controls; both must remain clickable.
 await page.setViewportSize({ width: 390, height: 844 });
 await page.goto(baseUrl, { waitUntil: 'networkidle' });
@@ -159,6 +170,6 @@ if ((await page.getByLabel('To year', { exact: true }).inputValue()) !== '2024')
 await page.goto(`${baseUrl}/?series=unknown`, { waitUntil: 'networkidle' });
 await page.getByText(/chart link is invalid or unavailable/).waitFor();
 console.log(
-  'Web smoke passed: CPI, monthly unemployment, GDP, ranges, tables, CSV content and URL reload',
+  'Web smoke passed: CPI, monthly unemployment, GDP, trade balance, ranges, tables, CSV content and URL reload',
 );
 await browser.close();
