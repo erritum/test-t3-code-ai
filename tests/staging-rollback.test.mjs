@@ -14,7 +14,7 @@ it('requires explicit manual confirmation on main and serializes with staging de
   expect(job.if).toContain('inputs.confirm');
   expect(job.if).toContain("vars.STAGING_AUTO_DEPLOY != 'true'");
   expect(job.concurrency).toEqual(deploy.concurrency);
-  expect(job.environment).toEqual(deploy.environment);
+  expect(job.environment).toEqual({ name: 'staging', url: deploy.environment.url });
 });
 
 it('uses only the validated version output with the fixed staging Worker', () => {

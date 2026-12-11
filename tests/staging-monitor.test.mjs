@@ -11,16 +11,22 @@ describe('staging monitoring workflow', () => {
     expect(workflow.jobs.smoke.if).toContain("github.repository == 'erritum/test-t3-code-ai'");
     expect(workflow.jobs.smoke.if).toContain("github.ref == 'refs/heads/main'");
     expect(workflow.jobs.smoke.if).toContain("vars.STAGING_MONITOR_ENABLED == 'true'");
-    expect(workflow.jobs.smoke.environment.name).toBe('staging-monitor');
+    expect(workflow.on.workflow_dispatch.inputs.use_candidate_access_token.default).toBe(false);
+    expect(workflow.jobs.smoke.environment.name).toBe(
+      "${{ github.event_name == 'workflow_dispatch' && inputs.use_candidate_access_token && 'staging-monitor-rotation' || 'staging-monitor' }}",
+    );
     expect(JSON.stringify(workflow)).not.toContain('CLOUDFLARE_API_TOKEN');
   });
 
   it('passes the service credentials only to the browser probe step', () => {
     const credentialSteps = workflow.jobs.smoke.steps.filter((step) =>
-      JSON.stringify(step).includes('secrets.'),
+      JSON.stringify(step).includes('secrets['),
     );
     expect(credentialSteps).toHaveLength(1);
     expect(credentialSteps[0].run).toBe('node tools/staging-smoke.mjs');
+    expect(credentialSteps[0].env.STAGING_ACCESS_CLIENT_SECRET).toContain(
+      "inputs.use_candidate_access_token && 'STAGING_CANDIDATE_ACCESS_CLIENT_SECRET' || 'STAGING_ACCESS_CLIENT_SECRET'",
+    );
   });
 
   it('keeps the intentionally failing notification drill away from staging and secrets', () => {

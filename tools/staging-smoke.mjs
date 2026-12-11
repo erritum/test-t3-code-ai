@@ -97,6 +97,9 @@ try {
     `- First chart ready: ${chartReadyMs} ms (includes searching and opening the chart)`,
     '- Series switch passed; no uncaught browser errors.',
     ...(verifyHeaders ? ['- Authenticated response headers matched the static asset policy.'] : []),
+    ...(process.env.CANDIDATE_ACCESS_TOKEN === 'true'
+      ? ['- Validated the replacement service credential from staging-monitor-rotation.']
+      : []),
   ].join('\n');
   console.log(result);
   if (process.env.GITHUB_STEP_SUMMARY) {
