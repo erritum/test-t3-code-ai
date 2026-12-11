@@ -1,0 +1,43 @@
+import { appendFileSync } from 'node:fs';
+import { pathToFileURL } from 'node:url';
+
+const dayMs = 86_400_000;
+export const warningDays = 14;
+const rule = /^\d{4}-\d{2}-\d{2}$/;
+
+export function expiryStatus(date, now = Date.now()) {
+  if (!date) return 'Missing expiry metadata';
+  if (!rule.test(date) || date.length !== 10) return 'Invalid expiry metadata';
+  const expiry = Date.parse(`${date}T00:00:00Z`);
+  if (!Number.isFinite(expiry) || new Date(expiry).toISOString().slice(0, 10) !== date) {
+    return 'Invalid expiry metadata';
+  }
+  if (expiry <= now) return 'Expiry date reached';
+  if (expiry - now <= warningDays * dayMs) return `Rotation due within ${warningDays} days`;
+  return 'Outside rotation window';
+}
+
+export function checkCredentialExpiries(env, now = Date.now()) {
+  const deployment = expiryStatus(env.STAGING_DEPLOY_TOKEN_EXPIRES_ON, now);
+  const monitoring = expiryStatus(env.STAGING_ACCESS_TOKEN_EXPIRES_ON, now);
+  const ok = [deployment, monitoring].every((value) => value === 'Outside rotation window');
+  const summary = [
+    '### Staging credential expiry check',
+    '',
+    '| Credential | Status |',
+    '| --- | --- |',
+    `| Cloudflare staging deploy | ${deployment} |`,
+    `| Cloudflare Access monitor | ${monitoring} |`,
+    '',
+    'This checks recorded expiry metadata, not whether credentials are valid or rotated.',
+  ].join('\n');
+  return { ok, summary };
+}
+
+if (process.argv[1] && import.meta.url === pathToFileURL(process.argv[1]).href) {
+  const { ok, summary } = checkCredentialExpiries(process.env);
+  console.log(summary);
+  if (process.env.GITHUB_STEP_SUMMARY)
+    appendFileSync(process.env.GITHUB_STEP_SUMMARY, `${summary}\n`);
+  if (!ok) process.exitCode = 1;
+}
