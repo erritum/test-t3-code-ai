@@ -8,13 +8,17 @@ This is a staging-only setup for the Expo web export, not a production or mobile
 | --- | --- |
 | Endpoint | `https://abs-explorer-staging.ckwyil.workers.dev/` is reachable. The hostname identifies Worker `abs-explorer-staging` on the `ckwyil.workers.dev` subdomain. |
 | Signed-out access | Independently checked: an unauthenticated GET to `/` returned HTTP 302 to the Cloudflare Access sign-in path on `frosty-frog-a0aa.cloudflareaccess.com`. The probe does not follow the redirect or log its query string. |
-| Signed-in access | On 2026-12-11, an approved tester signed in and loaded the `Hello World!` placeholder, as reported in the dashboard verification and [Hermes provisioning record](https://github.com/erritum/test-t3-code-ai/issues/36#issuecomment-7605980322). The actual Expo export and ABS snapshots have not been deployed. |
+| Signed-in access | On 2026-12-11, an approved tester loaded the original `Hello World!` placeholder, as reported in the [Hermes provisioning record](https://github.com/erritum/test-t3-code-ai/issues/36#issuecomment-7605980322). The actual Expo export has since been deployed, but its authenticated chart and interaction checks remain unverified. |
 | Dashboard configuration | The supplied dashboard verification confirms Cloudflare Workers and Zero Trust on their Free plans, with Access protecting **All traffic** for this Worker only. The `abs-explorer-staging allowlist` policy allows one approved identity. There are no bypass rules, alternate routes, custom domains or DNS changes. Preview/version URLs are disabled and no Cloudflare GitHub integration is connected. The approved email is intentionally omitted. |
-| GitHub environment | `staging` allows only `main`. `CLOUDFLARE_ACCOUNT_ID` is present; `CLOUDFLARE_API_TOKEN` is still needed. This environment is separate from Cloudflare's Git integration. |
+| GitHub environment | `staging` allows only `main`. `CLOUDFLARE_ACCOUNT_ID` and the `CLOUDFLARE_API_TOKEN` secret are configured. This environment is separate from Cloudflare's Git integration. |
 
 The redirect is evidence of an access gate, not evidence of the deployed app's health. [Cloudflare's Worker Access guide](https://developers.cloudflare.com/workers/configuration/cloudflare-access/#protect-one-worker) describes the dashboard settings to verify.
 
 ## First supervised deployment
+
+The [first supervised run](https://github.com/erritum/test-t3-code-ai/actions/runs/48688588213) passed `verify` and deployed the Expo export from commit `a7b403abb46a8abc2e8cee469a5e9e048e2a5b43`. Cloudflare reported version `68f498a1-3e96-471e-8ff7-e9779f783071`. The archive SHA-256 `e84577c3f1a77596833d04b7fe221086f04b62339319de8de3cf29883a361359` was independently checked after download; the GitHub artifact expires on 2026-12-25 at 01:16 UTC. The post-deploy signed-out checks passed. Authenticated app smoke and a rollback drill are still required before enabling automatic deployment.
+
+For a future supervised run:
 
 1. Verify the Cloudflare dashboard items above. Approve use of the account for staging. Create a revocable Cloudflare API token with only the Workers deployment rights needed, restricted to the selected account. Do not use a Global API Key or grant Access, DNS, or billing write permissions to CI. Review the account-wide blast radius of the Workers edit permission before issuing a token.
 2. In GitHub **Settings → Environments → staging**, confirm the existing `CLOUDFLARE_ACCOUNT_ID` environment variable and add `CLOUDFLARE_API_TOKEN` as an environment secret. Do not put the token in the app bundle, repository files, issue comments, or agent prompts. Leave the repository variable `STAGING_AUTO_DEPLOY` unset for the pilot.
