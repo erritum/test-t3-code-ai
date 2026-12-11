@@ -70,18 +70,33 @@ jobs:
           xcrun simctl list devices available --json > "$RUNNER_TEMP/ios-devices.json"
           device=$(jq -er '[.devices[][] | select(.isAvailable and (.name | startswith("iPhone")))][0].udid' "$RUNNER_TEMP/ios-devices.json")
           trap 'xcrun simctl shutdown "$device" >/dev/null 2>&1 || true' EXIT
+          xcrun swiftc tools/check-ios-catalogue.swift -o "$RUNNER_TEMP/check-ios-catalogue"
           xcrun simctl boot "$device"
           xcrun simctl bootstatus "$device" -b
           xcrun simctl install "$device" "$app"
-          xcrun simctl launch "$device" dev.abs.explorer.verification
-          xcrun swiftc tools/check-ios-catalogue.swift -o "$RUNNER_TEMP/check-ios-catalogue"
+          launch=$(xcrun simctl launch "$device" dev.abs.explorer.verification)
+          pid=${launch##*: }
+          if [[ ! "$pid" =~ ^[1-9][0-9]*$ ]]; then
+            echo 'The simulator did not report a valid application process ID.' >&2
+            exit 1
+          fi
           for attempt in 1 2 3 4 5 6 7 8; do
+            if ! kill -0 "$pid" 2>/dev/null; then
+              echo 'The iOS app process exited before catalogue rendering was confirmed.' >&2
+              exit 1
+            fi
             xcrun simctl io "$device" screenshot "$RUNNER_TEMP/ios-catalogue.png"
             if "$RUNNER_TEMP/check-ios-catalogue" "$RUNNER_TEMP/ios-catalogue.png"; then
               echo 'The standalone iOS app rendered the catalogue without Metro.' >> "$GITHUB_STEP_SUMMARY"
               exit 0
+            else
+              result=$?
+              if [ "$result" -ne 1 ]; then
+                echo 'The screenshot recognition tool could not evaluate the rendered frame.' >&2
+                exit "$result"
+              fi
             fi
             sleep 3
           done
-          echo 'The verification app launched, but its catalogue screen was not confirmed.' >&2
+          echo 'The verification app stayed running, but its catalogue screen was not confirmed.' >&2
           exit 1

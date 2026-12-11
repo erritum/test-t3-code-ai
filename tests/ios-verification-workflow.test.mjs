@@ -33,5 +33,15 @@ it('requires a fresh simulator launch and catalogue recognition without uploadin
   expect(smoke.run).toContain('xcrun simctl launch "$device" dev.abs.explorer.verification');
   expect(smoke.run).toContain('tools/check-ios-catalogue.swift');
   expect(smoke.run).toContain('exit 1');
+  expect(smoke.run).toContain('kill -0 "$pid"');
+  expect(smoke.run).toContain('if [ "$result" -ne 1 ]');
+  expect(smoke.run.indexOf('swiftc')).toBeLessThan(smoke.run.indexOf('simctl launch'));
   expect(step('Upload').with.path).not.toContain('.png');
+});
+
+it('uses the host CPU for Vision and reports only boolean screen landmarks', () => {
+  const helper = readFileSync('tools/check-ios-catalogue.swift', 'utf8');
+  expect(helper).toContain('request.setComputeDevice(cpu, for: .main)');
+  expect(helper).toContain('recognizedText=\\(!words.isEmpty)');
+  expect(helper).not.toContain('print(words)');
 });

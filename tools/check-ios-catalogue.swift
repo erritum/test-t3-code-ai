@@ -1,3 +1,4 @@
+import CoreML
 import Darwin
 import Foundation
 import Vision
@@ -14,6 +15,15 @@ request.recognitionLanguages = ["en-US"]
 
 let screenshot = URL(fileURLWithPath: CommandLine.arguments[1])
 do {
+    let stages = try request.supportedComputeStageDevices
+    guard let cpu = stages[.main]?.first(where: {
+        if case .cpu = $0 { return true }
+        return false
+    }) else {
+        fputs("No CPU device is available for screenshot recognition.\n", stderr)
+        exit(2)
+    }
+    request.setComputeDevice(cpu, for: .main)
     try VNImageRequestHandler(url: screenshot, options: [:]).perform([request])
 } catch {
     fputs("Could not read the simulator screenshot.\n", stderr)
@@ -28,4 +38,5 @@ let words = (request.results ?? [])
 
 let app = words.contains("statistics explorer")
 let catalogue = words.contains("find the story in the numbers") || words.contains("explore the catalogue")
+print("iOS catalogue landmarks: recognizedText=\(!words.isEmpty), appTitle=\(app), catalogue=\(catalogue).")
 exit(app && catalogue ? 0 : 1)
