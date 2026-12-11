@@ -25,3 +25,13 @@ it('builds and inspects a simulator-only bundle with embedded JavaScript', () =>
   expect(step('Verify').run).toContain('main.jsbundle');
   expect(step('Upload').with.name).toBe('ios-simulator-test-only');
 });
+
+it('requires a fresh simulator launch and catalogue recognition without uploading screenshots', () => {
+  const smoke = step('Verify the standalone');
+  expect(smoke['timeout-minutes']).toBe(12);
+  expect(smoke.run).toContain('xcrun simctl install');
+  expect(smoke.run).toContain('xcrun simctl launch "$device" dev.abs.explorer.verification');
+  expect(smoke.run).toContain('tools/check-ios-catalogue.swift');
+  expect(smoke.run).toContain('exit 1');
+  expect(step('Upload').with.path).not.toContain('.png');
+});
