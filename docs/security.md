@@ -1,6 +1,6 @@
 # Security baseline and threat model
 
-**Status:** initial engineering baseline; not a security assessment or compliance claim. Security, engineering and legal owners are **unassigned**. Review this document and exceptions at least quarterly and after material changes or incidents. This repository currently has no production deployment, backend, database, container or staging environment. [Issue #16](https://github.com/erritum/test-t3-code-ai/issues/16) tracks the baseline; [#13](https://github.com/erritum/test-t3-code-ai/issues/13), [#14](https://github.com/erritum/test-t3-code-ai/issues/14) and [#15](https://github.com/erritum/test-t3-code-ai/issues/15) cover updates, standards and fuller PR reporting.
+**Status:** initial engineering baseline; not a security assessment or compliance claim. Security, engineering and legal owners are **unassigned**. Review this document and exceptions at least quarterly and after material changes or incidents. This repository currently has no production deployment, backend, database or container. A [private staging endpoint](staging.md) exists, but the app deployment and release controls are not yet verified. [Issue #16](https://github.com/erritum/test-t3-code-ai/issues/16) tracks the baseline; [#13](https://github.com/erritum/test-t3-code-ai/issues/13), [#14](https://github.com/erritum/test-t3-code-ai/issues/14) and [#15](https://github.com/erritum/test-t3-code-ai/issues/15) cover updates, standards and fuller PR reporting.
 
 ## Trust boundaries and risk
 
