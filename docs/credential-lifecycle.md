@@ -12,11 +12,15 @@ No repository-level Actions secrets were listed in the metadata check. This does
 
 ## Expiry alert setup
 
-The **Staging credential expiry** workflow reads only non-secret repository variables. It does not read or modify GitHub secrets, access Cloudflare, or rotate anything. In **Settings → Secrets and variables → Actions → Variables**, record the verified UTC expiry dates as `YYYY-MM-DD` in `STAGING_DEPLOY_TOKEN_EXPIRES_ON` and `STAGING_ACCESS_TOKEN_EXPIRES_ON`. Treat the start of each UTC date as the conservative deadline. Confirm values against Cloudflare before saving; do not use invented dates or `never`.
+By default, the **Staging credential expiry** workflow reads only non-secret repository variables. The scheduled path does not read or modify secrets, access Cloudflare, or rotate anything. In **Settings → Secrets and variables → Actions → Variables**, record the verified UTC expiry dates as `YYYY-MM-DD` in `STAGING_DEPLOY_TOKEN_EXPIRES_ON` and `STAGING_ACCESS_TOKEN_EXPIRES_ON`. Treat the start of each UTC date as the conservative deadline. Confirm values against Cloudflare before saving; do not use invented dates or `never`.
 
 1. Run the workflow manually on `main`. It reports each credential's status without printing the dates, and fails if metadata is missing, invalid, outside the supported format, or within 14 days of expiry (including expired).
 2. Once the dates and the manual run are verified, set `CREDENTIAL_EXPIRY_CHECK_ENABLED` to `true` to check daily. Confirm the first scheduled run and notify the intended operator on failure using their GitHub Actions notification settings. A failed check is not proof that an email reached anyone.
 3. Update the corresponding date from Cloudflare after renewal or rotation. Disable the schedule by removing `CREDENTIAL_EXPIRY_CHECK_ENABLED`, not by inventing dates. A passing check verifies metadata only, not provider state or credential validity.
+
+### Verify deployment credential metadata at the provider
+
+Select **Read status and expiry from Cloudflare** on a manual run from `main`. This runs only the provider check in the protected `staging` environment. It sends the existing deployment token only to Cloudflare's official account or user token verification endpoint using GET with redirects disabled. It reports an allowlisted status and whether the expiry is within the rotation window. It does not print the token, token ID, exact dates, or the response body. A missing finite expiry fails the check; it does not prove the token has no expiry, because Cloudflare may omit the field. Verify the date in the provider dashboard before recording it in the metadata-only check. This does not verify Workers deployment permissions, read the Access monitor credential, rotate secrets, or deploy.
 
 ## Rotate with overlap, then verify
 
