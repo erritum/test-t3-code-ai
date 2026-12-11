@@ -1,3 +1,5 @@
+import extraSeries from './extra-series.json';
+
 export type SeriesDefinition = {
   id: string;
   dataflow: string;
@@ -145,4 +147,5 @@ export const seriesDefinitions: SeriesDefinition[] = [
     sourcePage:
       'https://www.abs.gov.au/statistics/economy/national-accounts/australian-national-accounts-national-income-expenditure-and-product',
   },
+  ...(extraSeries as SeriesDefinition[]),
 ];

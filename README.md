@@ -64,6 +64,8 @@ Find the other series IDs in [`packages/core/src/catalog.ts`](packages/core/src/
 
 Each fetch uses the official ABS HTTPS host, rejects redirects and enforces the 10 MB response limit while streaming. It validates the CSV and preserves the last good snapshot if that series fails validation or a previously ingested period is missing. If a later series fails, earlier successful refreshes remain in place. The snapshot records the request, retrieval time and SHA-256 checksum; the refresh command reports the row count.
 
+The [ABS latest releases sync](docs/abs-release-sync.md) also checks the release calendar, refreshes matching series, and proposes reviewed new mappings through a PR. Unmapped or ambiguous releases are reported rather than guessed.
+
 Refreshes use per-series lock files. If a refresh is interrupted, remove the corresponding `apps/explorer/data/*.json.lock` file **only after confirming that no refresh is still running**.
 
 ## Checks and build

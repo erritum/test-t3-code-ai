@@ -1,4 +1,5 @@
 import { createHash, randomUUID } from 'node:crypto';
+import { isDeepStrictEqual } from 'node:util';
 import { open, readFile, rename, unlink } from 'node:fs/promises';
 import { resolve } from 'node:path';
 import { z } from 'zod';
@@ -97,6 +98,14 @@ export async function ingestSeries(
         throw new Error(
           'Coverage dropped compared with the last snapshot; review the source before replacing it',
         );
+      }
+      // Preserve the existing file and timestamp when the validated content has not changed.
+      if (
+        previous.checksum === snapshot.checksum &&
+        isDeepStrictEqual(previous.dimensions, snapshot.dimensions) &&
+        isDeepStrictEqual(previous.observations, snapshot.observations)
+      ) {
+        return previous;
       }
     }
     const tempFile = await open(temporary, 'wx');
