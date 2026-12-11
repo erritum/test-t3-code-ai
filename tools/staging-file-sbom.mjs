@@ -30,15 +30,33 @@ export function fileComponents(root) {
   return components;
 }
 
-if (process.argv[1] && import.meta.url === pathToFileURL(process.argv[1]).href) {
-  const [mode, path] = process.argv.slice(2);
-  const root = 'apps/explorer/dist';
-  const libraries = mode === 'generate' ? extractBundleComponents(root, process.cwd()) : [];
+function shippableFiles(root) {
   const components = fileComponents(root);
   if (components.some(({ name }) => name.endsWith('.map'))) {
     throw new Error('Source maps must not be shipped in the staging archive.');
   }
+  return components;
+}
+
+export function verifyFileInventory(root, inventory) {
+  const components = shippableFiles(root);
+  if (
+    inventory.bomFormat !== 'CycloneDX' ||
+    !inventory.components.some(({ type }) => type === 'library') ||
+    JSON.stringify(inventory.components.filter(({ type }) => type === 'file')) !==
+      JSON.stringify(components)
+  ) {
+    throw new Error('The extracted files do not match the signed inventory.');
+  }
+  return components.length;
+}
+
+if (process.argv[1] && import.meta.url === pathToFileURL(process.argv[1]).href) {
+  const [mode, path] = process.argv.slice(2);
+  const root = 'apps/explorer/dist';
   if (mode === 'generate') {
+    const libraries = extractBundleComponents(root, process.cwd());
+    const components = shippableFiles(root);
     console.log(
       JSON.stringify(
         {
@@ -57,15 +75,8 @@ if (process.argv[1] && import.meta.url === pathToFileURL(process.argv[1]).href) 
     );
   } else if (mode === 'verify' && path) {
     const inventory = JSON.parse(readFileSync(path, 'utf8'));
-    if (
-      inventory.bomFormat !== 'CycloneDX' ||
-      !inventory.components.some(({ type }) => type === 'library') ||
-      JSON.stringify(inventory.components.filter(({ type }) => type === 'file')) !==
-        JSON.stringify(components)
-    ) {
-      throw new Error('The extracted files do not match the signed inventory.');
-    }
-    console.log(`Verified ${components.length} exported files against the inventory.`);
+    const count = verifyFileInventory(root, inventory);
+    console.log(`Verified ${count} exported files against the inventory.`);
   } else {
     throw new Error('Expected generate or verify <inventory>.');
   }
