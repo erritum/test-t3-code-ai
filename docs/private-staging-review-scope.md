@@ -7,7 +7,7 @@
 | Item | Scope |
 | --- | --- |
 | Owner | `@erritum` coordinates authorization and release sign-off. |
-| Independent reviewer | Unassigned. Select someone who did not implement the controls being reviewed. |
+| Reviewer | `@erritum`. Review qualifies as independent only for controls they did not implement. Arrange a separate reviewer for any controls they implemented. |
 | Target | `https://abs-explorer-staging.ckwyil.workers.dev/`, the private web app only. Record the Worker version, Git commit, and signed archive digest at the start. |
 | Access | Named, temporary, least-privilege Cloudflare Access identity. Never share deployment tokens, monitoring credentials, or login codes. Remove reviewer access when testing ends. |
 | Window | Owner and reviewer to agree before testing; use low-volume checks and stop on unexpected disruption or exposure. |
