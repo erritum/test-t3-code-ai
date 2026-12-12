@@ -11,6 +11,7 @@ import {
   View,
 } from 'react-native';
 import { StatusBar } from 'expo-status-bar';
+import { Picker } from '@react-native-picker/picker';
 import cpi from '../data/cpi.json';
 import unemployment from '../data/unemployment-rate.json';
 import participation from '../data/participation-rate.json';
@@ -26,6 +27,8 @@ import {
   type Snapshot,
 } from '../../../packages/core/src/domain';
 import { seriesDefinitions } from '../../../packages/core/src/catalog';
+import releaseRanks from '../../../packages/core/src/release-calendar-ranks.json';
+import { catalogueResults, catalogueSortOptions, type CatalogueSort } from './catalogue-results';
 import { Chart } from './Chart';
 import { chartAxisDescription } from './chart-model';
 import { generatedSnapshots } from './generated-snapshots';
@@ -81,19 +84,24 @@ function Button({
   label,
   onPress,
   secondary = false,
+  disabled = false,
 }: {
   label: string;
   onPress: () => void;
   secondary?: boolean;
+  disabled?: boolean;
 }) {
   return (
     <Pressable
       accessibilityRole="button"
+      accessibilityState={{ disabled }}
+      disabled={disabled}
       onPress={onPress}
       style={({ pressed }) => [
         styles.button,
         secondary && styles.buttonSecondary,
         pressed && { opacity: 0.75 },
+        disabled && { opacity: 0.45 },
       ]}
     >
       <Text style={[styles.buttonText, secondary && styles.buttonSecondaryText]}>{label}</Text>
@@ -137,6 +145,8 @@ export default function App() {
   const [detail, setDetail] = useState(initial.detail);
   const [selectedId, setSelectedId] = useState(initial.id);
   const [query, setQuery] = useState('');
+  const [catalogueSort, setCatalogueSort] = useState<CatalogueSort>('name-asc');
+  const [cataloguePage, setCataloguePage] = useState(1);
   const [start, setStart] = useState(initial.start);
   const [end, setEnd] = useState(initial.end);
   const [draftStart, setDraftStart] = useState(initial.start);
@@ -160,11 +170,25 @@ export default function App() {
     (item) => item.status || item.comment || item.value === null,
   ).length;
   const missing = missingPeriods(observations, definition.frequency);
-  const matches = seriesDefinitions.filter((item) =>
-    `${item.title} ${item.subtitle} ${item.topic} ${item.keywords} ${item.frequency} ${item.unit}`
-      .toLowerCase()
-      .includes(query.trim().toLowerCase()),
+  const catalogue = catalogueResults(
+    seriesDefinitions,
+    query,
+    catalogueSort,
+    releaseRanks,
+    cataloguePage,
   );
+
+  function changeQuery(value: string) {
+    setQuery(value);
+    setCataloguePage(1);
+  }
+
+  function changeSort(value: string | number) {
+    const option = catalogueSortOptions.find((item) => item.value === value);
+    if (!option || option.value === catalogueSort) return;
+    setCatalogueSort(option.value);
+    setCataloguePage(1);
+  }
 
   function navigateDetail(show: boolean, nextStart = start, nextEnd = end, nextId = selectedId) {
     setDetail(show);
@@ -324,7 +348,7 @@ export default function App() {
                   placeholder="Search statistics, e.g. CPI or inflation"
                   placeholderTextColor="#687d7a"
                   value={query}
-                  onChangeText={setQuery}
+                  onChangeText={changeQuery}
                   style={styles.searchInput}
                 />
               </View>
@@ -336,15 +360,53 @@ export default function App() {
                   </Text>
                 </View>
                 <Text style={styles.count}>
-                  {matches.length} {matches.length === 1 ? 'statistic' : 'statistics'}
+                  {catalogue.total} {catalogue.total === 1 ? 'statistic' : 'statistics'}
                 </Text>
               </View>
               <Text style={styles.bodyMuted}>
                 A small collection of prices, labour and economic series. Other ABS statistics are
                 not yet catalogued.
               </Text>
-              {matches.length ? (
-                matches.map((item) => {
+              <View style={styles.catalogueControls}>
+                <Text style={styles.factLabel}>SORT STATISTICS</Text>
+                <Picker
+                  accessibilityLabel="Sort statistics"
+                  selectedValue={catalogueSort}
+                  onValueChange={changeSort}
+                  style={styles.cataloguePicker}
+                >
+                  {catalogueSortOptions.map((option) => (
+                    <Picker.Item key={option.value} {...option} />
+                  ))}
+                </Picker>
+                {catalogue.total > 0 && (
+                  <View style={styles.cataloguePager}>
+                    <Text accessibilityLiveRegion="polite" style={styles.bodyMuted}>
+                      Page {catalogue.page} of {catalogue.pageCount} · Showing{' '}
+                      {catalogue.offset + 1}–{catalogue.offset + catalogue.items.length} of{' '}
+                      {catalogue.total}
+                    </Text>
+                    {catalogue.pageCount > 1 && (
+                      <View style={styles.cataloguePager}>
+                        <Button
+                          label="Previous page"
+                          secondary
+                          disabled={catalogue.page === 1}
+                          onPress={() => setCataloguePage(catalogue.page - 1)}
+                        />
+                        <Button
+                          label="Next page"
+                          secondary
+                          disabled={catalogue.page === catalogue.pageCount}
+                          onPress={() => setCataloguePage(catalogue.page + 1)}
+                        />
+                      </View>
+                    )}
+                  </View>
+                )}
+              </View>
+              {catalogue.items.length ? (
+                catalogue.items.map((item) => {
                   const points = snapshots[item.id].observations;
                   const newest = points.at(-1)!;
                   return (
@@ -394,7 +456,7 @@ export default function App() {
                     Try “CPI”, “unemployment”, “employment” or “GDP”. This catalogue contains only a
                     small selection.
                   </Text>
-                  <Button label="Clear search" secondary onPress={() => setQuery('')} />
+                  <Button label="Clear search" secondary onPress={() => changeQuery('')} />
                 </View>
               )}
               <View style={styles.infoBand}>
@@ -757,6 +819,18 @@ const styles = StyleSheet.create({
   },
   sectionTitle: { color: c.ink, fontSize: 23, fontWeight: '700', lineHeight: 30 },
   count: { color: c.muted, fontSize: 13 },
+  catalogueControls: { gap: 8, marginTop: 16, maxWidth: 720 },
+  cataloguePicker: {
+    minHeight: 48,
+    width: '100%',
+    maxWidth: 320,
+    color: c.ink,
+    backgroundColor: c.surface,
+    borderColor: c.border,
+    borderWidth: 1,
+    borderRadius: 8,
+  },
+  cataloguePager: { flexDirection: 'row', flexWrap: 'wrap', alignItems: 'center', gap: 10 },
   bodyMuted: { color: c.muted, fontSize: 14, lineHeight: 22 },
   card: {
     marginTop: 20,
