@@ -66,6 +66,8 @@ Each fetch uses the official ABS HTTPS host, rejects redirects and enforces the 
 
 The [ABS latest releases sync](docs/abs-release-sync.md) also checks the release calendar, refreshes matching series, and proposes reviewed new mappings through a PR. Unmapped or ambiguous releases are reported rather than guessed.
 
+The catalogue shows six statistics per page. Search filters the full catalogue, and **Sort statistics** orders the filtered results by name or by the captured [ABS Latest Releases](https://www.abs.gov.au/release-calendar/latest-releases) list order. Unmatched statistics are shown last in either release-order direction.
+
 Refreshes use per-series lock files. If a refresh is interrupted, remove the corresponding `apps/explorer/data/*.json.lock` file **only after confirming that no refresh is still running**.
 
 ## Checks and build

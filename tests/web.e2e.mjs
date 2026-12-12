@@ -7,7 +7,44 @@ const browser = await chromium.launch({
 const page = await browser.newPage();
 const baseUrl = process.env.E2E_BASE_URL || 'http://localhost:8081';
 await page.goto(baseUrl, { waitUntil: 'networkidle', timeout: 120000 });
-await page.getByLabel('Search statistics').fill('inflation');
+const search = page.getByLabel('Search statistics');
+const sort = page.getByLabel('Sort statistics', { exact: true });
+const previous = page.getByRole('button', { name: 'Previous page', exact: true });
+const next = page.getByRole('button', { name: 'Next page', exact: true });
+const cards = page.getByRole('button', { name: /^Open / });
+const firstPage = await cards.first().getAttribute('aria-label');
+if (!(await previous.isDisabled()) || (await cards.count()) !== 6)
+  throw new Error('Expected a bounded first page with Previous disabled');
+await next.click();
+await page.getByText(/^Page 2 of/).waitFor();
+const pager = await page.getByText(/^Page 2 of/).textContent();
+if (
+  (pager?.startsWith('Page 2 of 2 ') && !(await next.isDisabled())) ||
+  !(await previous.isEnabled())
+)
+  throw new Error('Expected page navigation to respect the boundaries');
+const laterCard = await cards.first().getAttribute('aria-label');
+if (laterCard === firstPage) throw new Error('Next page repeated the first card');
+await cards.first().click();
+await page.getByRole('button', { name: /Back to discover/ }).click();
+await page.getByText(/^Page 2 of/).waitFor();
+await sort.selectOption('name-desc');
+await page.getByText(/^Page 1 of/).waitFor();
+if ((await cards.first().getAttribute('aria-label')) === firstPage)
+  throw new Error('Reversing name order did not change the first result');
+await sort.selectOption('release-newest');
+const newest = await cards.first().getAttribute('aria-label');
+await sort.selectOption('release-oldest');
+if ((await cards.first().getAttribute('aria-label')) === newest)
+  throw new Error('Reversing release order did not change the first result');
+await next.click();
+await search.fill('no-such-statistic-test');
+await page.getByText('No matching statistics').waitFor();
+if (await next.count()) throw new Error('Empty catalogue still has a pager');
+await page.getByRole('button', { name: 'Clear search' }).click();
+await page.getByText(/^Page 1 of/).waitFor();
+await sort.selectOption('name-asc');
+await search.fill('inflation');
 await page.getByLabel('Open Consumer Price Index, all groups, Australia').click();
 await page
   .getByLabel(/^Line chart\./)
@@ -146,6 +183,7 @@ await page.getByText('Observations in selected range').waitFor();
 // On narrow layouts the From list overlaps the To controls; both must remain clickable.
 await page.setViewportSize({ width: 390, height: 844 });
 await page.goto(baseUrl, { waitUntil: 'networkidle' });
+await search.fill('inflation');
 await page.getByLabel('Open Consumer Price Index, all groups, Australia').click();
 await page.getByRole('button', { name: 'Choose from year from list' }).click();
 await page
