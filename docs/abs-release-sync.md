@@ -2,7 +2,7 @@
 
 `pnpm sync:releases` checks the [ABS latest releases calendar](https://www.abs.gov.au/release-calendar/latest-releases), matches publications to configured series, and refreshes validated snapshots. It follows numbered calendar pages until there is no next page (maximum 50), with one-second pauses between page and series requests. Requests use official HTTPS hosts, reject redirects, enforce size and timeout bounds, and never execute retrieved HTML. Check ABS terms and attribution before any public redistribution; this job does not settle licensing.
 
-The daily **ABS latest releases** workflow runs at 21:47 UTC and supports **Run workflow** on `main`. It opens or updates a reviewable `chore/69-abs-release-sync` PR containing only snapshots, the generated snapshot imports, extra catalogue definitions, and captured calendar ranks. The workflow does not push to `main`, approve PRs, or merge them. Review the diff, source metadata, changes to previously published values, the workflow summary, required checks, and any manual approval requested for bot PRs. Skipped entries are not implicitly added. To pause, disable the workflow in GitHub Actions.
+The daily **ABS latest releases** workflow runs at 21:47 UTC and supports **Run workflow** on `main`. It opens or updates a reviewable `chore/69-abs-release-sync` PR containing only snapshots, the generated snapshot imports, and extra catalogue definitions. The workflow does not push to `main`, approve PRs, or merge them. Review the diff, source metadata, changes to previously published values, the workflow summary, required checks, and any manual approval requested for bot PRs. Skipped entries are not implicitly added. To pause, disable the workflow in GitHub Actions.
 
 ## Matching and onboarding
 
@@ -14,7 +14,9 @@ Each known or approved series uses `ingestSeries` and its existing ABS API and s
 
 ## Catalogue ordering
 
-The sync records each catalogue series’ first matching published row in `packages/core/src/release-calendar-ranks.json`, in ABS calendar order across all fetched pages. It skips future rows and does not sort by publication timestamp or snapshot retrieval time. The app bundles the last reviewed rank file, so it does not fetch the calendar when you browse the catalogue. A change to calendar order alone can produce a data PR. Statistics with no matching row sort after the ranked statistics in either direction.
+The release calendar triggers refreshes and helps discover releases; it does not determine catalogue order. The **Latest data period first** and **Oldest data period first** options compare each bundled snapshot’s latest period with a numeric observation. Quarters compare by their ending month so that, for example, September and Q3 tie. Ties are sorted by name and then series ID; series without a usable data period come last in both directions.
+
+This is the period the data covers, not an ABS publication date or the time the app fetched the data. Revising an older value does not change the order unless the latest available period changes. The app needs no calendar or API request to sort. If the calendar sync fails, the app still sorts the last reviewed snapshots, though those snapshots may become stale.
 
 ## Verification and recovery
 

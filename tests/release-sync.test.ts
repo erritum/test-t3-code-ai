@@ -13,12 +13,7 @@ import {
 } from '../tools/release-calendar';
 import { ingestSeries } from '../tools/ingest-series';
 import { releaseCandidates } from '../tools/release-candidates';
-import {
-  matchesPublication,
-  releaseCalendarRanks,
-  renderGeneratedSnapshots,
-  syncReleases,
-} from '../tools/sync-releases';
+import { matchesPublication, renderGeneratedSnapshots, syncReleases } from '../tools/sync-releases';
 
 const cpi = seriesDefinitions.find(({ id }) => id === '1.10001.10.50.Q')!;
 const candidate = releaseCandidates[0];
@@ -94,6 +89,7 @@ describe('ABS release calendar', () => {
       expect(safeReleaseUrl(bad)).toBeNull();
     const source = 'https://www.abs.gov.au/statistics/economy/consumer-prices';
     expect(matchesPublication(`${source}/sep-2026`, source)).toBe(true);
+    expect(matchesPublication(`${source}/sep-quarter-2026`, source)).toBe(true);
     expect(matchesPublication(`${source}-fake/sep-2026`, source)).toBe(false);
     expect(matchesPublication(`${source}/methodology`, source)).toBe(false);
   });
@@ -122,32 +118,6 @@ describe('ABS release calendar', () => {
       fetchCalendarPage(0, vi.fn(async () => new Response(null, { status: 302 })) as typeof fetch),
     ).rejects.toThrow();
   });
-});
-
-it('preserves calendar row order across pages and chooses the first matching release', async () => {
-  const publication = 'https://www.abs.gov.au/statistics/economy/example';
-  const firstPage = page(
-    row(`${publication}/sep-quarter-2026`).replace('2026-12-10', '2026-12-01') +
-      row('/articles/example'),
-    true,
-  );
-  const secondPage = page(row(`${cpi.sourcePage}/nov-2026`) + row(`${publication}/oct-2026`));
-  const fetcher = vi.fn<typeof fetch>(
-    async (input) => new Response(String(input).includes('page=1') ? secondPage : firstPage),
-  );
-  const { entries: releases } = await readAllReleases(fetcher, async () => {});
-  expect(
-    releaseCalendarRanks(
-      [{ ...entry(`${cpi.sourcePage}/dec-2026`), date: '2027-01-01T00:00:00Z' }, ...releases],
-      [
-        cpi,
-        { ...candidate, id: 'example-a', sourcePage: publication },
-        { ...candidate, id: 'example-b', sourcePage: publication },
-        candidate,
-      ],
-      Date.parse('2026-12-12'),
-    ),
-  ).toEqual({ [cpi.id]: 2, 'example-a': 0, 'example-b': 0 });
 });
 
 it('updates an existing statistic, onboards a reviewed new series, and does not repeat unchanged writes', async () => {
@@ -200,7 +170,6 @@ it('updates an existing statistic, onboards a reviewed new series, and does not 
       updated: 1,
       failed: 0,
     });
-    expect(first.ranks).toEqual({ [cpi.id]: 0, [candidate.id]: 1 });
     const definitions = JSON.parse(await readFile(extraPath, 'utf8'));
     expect(definitions[0]).toMatchObject({ id: candidate.id, seriesKey: 'M14.3.1599.20.AUS.M' });
     expect(
@@ -338,7 +307,6 @@ it('keeps automatic writes on trusted main and limits the proposed files', async
     (step: { name?: string }) => step.name === 'Propose validated snapshot updates',
   );
   expect(pr.with.branch).toBe('chore/69-abs-release-sync');
-  expect(pr.with['add-paths']).toContain('packages/core/src/release-calendar-ranks.json');
   expect(pr.with['add-paths']).not.toContain('.github');
   for (const step of job.steps.filter((step: { uses?: string }) => step.uses))
     expect(step.uses).toMatch(/@[a-f0-9]{40}$/);

@@ -1,6 +1,11 @@
 import { describe, expect, it } from 'vitest';
-import { cataloguePageSize, catalogueResults } from '../apps/explorer/src/catalogue-results';
+import {
+  cataloguePageSize,
+  catalogueResults,
+  latestDataPeriodEnds,
+} from '../apps/explorer/src/catalogue-results';
 import { seriesDefinitions } from '../packages/core/src/catalog';
+import type { Observation } from '../packages/core/src/domain';
 
 const fixture = seriesDefinitions[0];
 const item = (id: string, title: string, keywords = 'economy') => ({
@@ -12,23 +17,32 @@ const item = (id: string, title: string, keywords = 'economy') => ({
 });
 const entries = [
   item('c', 'Charlie'),
-  item('u', 'Unmatched'),
+  item('u', 'Unavailable'),
   item('a', 'Alpha'),
   item('b', 'Bravo'),
   item('v', 'Invalid'),
 ];
 const ids = (result: ReturnType<typeof catalogueResults>) => result.items.map(({ id }) => id);
+const observation = (period: string, value: number | null = 1): Observation => ({
+  period,
+  value,
+  valueText: value === null ? '' : String(value),
+  status: '',
+  comment: '',
+  attributes: {},
+});
 
 describe('catalogue ordering', () => {
   it('sorts by displayed title in either direction without changing the catalogue', () => {
-    expect(ids(catalogueResults(entries, '', 'name-asc', {}, 1))).toEqual([
+    const ends = new Map();
+    expect(ids(catalogueResults(entries, '', 'name-asc', ends, 1))).toEqual([
       'a',
       'b',
       'c',
       'v',
       'u',
     ]);
-    expect(ids(catalogueResults(entries, '', 'name-desc', {}, 1))).toEqual([
+    expect(ids(catalogueResults(entries, '', 'name-desc', ends, 1))).toEqual([
       'u',
       'v',
       'c',
@@ -37,37 +51,50 @@ describe('catalogue ordering', () => {
     ]);
     expect(entries[0].id).toBe('c');
     expect(
-      ids(catalogueResults([item('z', 'Same'), item('a', 'Same')], '', 'name-asc', {}, 1)),
+      ids(catalogueResults([item('z', 'Same'), item('a', 'Same')], '', 'name-asc', ends, 1)),
     ).toEqual(['a', 'z']);
   });
 
-  it('reverses matched calendar positions but keeps unranked entries last and ties stable', () => {
-    const ranks = { a: 25, b: 25, c: 3, v: -1 };
-    expect(ids(catalogueResults(entries, '', 'release-newest', ranks, 1))).toEqual([
+  it('compares the latest usable monthly and quarterly observations by ending month', () => {
+    const definitions = entries.map((entry) => ({
+      ...entry,
+      frequency:
+        entry.id === 'a' || entry.id === 'v' ? ('quarterly' as const) : ('monthly' as const),
+    }));
+    const ends = latestDataPeriodEnds(definitions, {
+      a: {
+        observations: [
+          observation('2026-Q3'),
+          observation('2026-Q2'),
+          observation('2026-Q4', null),
+        ],
+      },
+      b: { observations: [observation('2026-09', 0)] },
+      c: {
+        observations: [
+          observation('2026-10'),
+          observation('2026-08'),
+          observation('2026-11', null),
+        ],
+      },
+      v: { observations: [observation('2026-Q5'), observation('2026-Q1', null)] },
+    });
+    expect(ends.size).toBe(3);
+    expect(ends.get('a')).toBe(ends.get('b'));
+    expect(ids(catalogueResults(definitions, '', 'period-newest', ends, 1))).toEqual([
       'c',
       'a',
       'b',
       'v',
       'u',
     ]);
-    expect(ids(catalogueResults(entries, '', 'release-oldest', ranks, 1))).toEqual([
+    expect(ids(catalogueResults(definitions, '', 'period-oldest', ends, 1))).toEqual([
       'a',
       'b',
       'c',
       'v',
       'u',
     ]);
-    expect(
-      ids(
-        catalogueResults(
-          [item('constructor', 'First'), item('b', 'Ranked')],
-          '',
-          'release-newest',
-          { b: 0 },
-          1,
-        ),
-      ),
-    ).toEqual(['b', 'constructor']);
   });
 });
 
@@ -77,9 +104,9 @@ describe('catalogue pages', () => {
   ).reverse();
 
   it('applies search and ordering before slicing and clamps page boundaries', () => {
-    const ranks = Object.fromEntries(many.map(({ id }, index) => [id, index]));
-    const first = catalogueResults(many, ' GROUP ', 'release-oldest', ranks, 0);
-    const last = catalogueResults(many, ' GROUP ', 'release-oldest', ranks, 99);
+    const ends = new Map(many.map(({ id }, index) => [id, many.length - index]));
+    const first = catalogueResults(many, ' GROUP ', 'period-oldest', ends, 0);
+    const last = catalogueResults(many, ' GROUP ', 'period-oldest', ends, 99);
     expect(first).toMatchObject({ total: 8, page: 1, pageCount: 2, offset: 0 });
     expect(first.items).toHaveLength(cataloguePageSize);
     expect(last).toMatchObject({ total: 8, page: 2, pageCount: 2, offset: 6 });
@@ -96,15 +123,16 @@ describe('catalogue pages', () => {
   });
 
   it('handles empty searches and exact page-size boundaries', () => {
-    expect(catalogueResults(many, 'no matches here', 'name-asc', {}, 2)).toEqual({
+    const ends = new Map();
+    expect(catalogueResults(many, 'no matches here', 'name-asc', ends, 2)).toEqual({
       items: [],
       total: 0,
       page: 1,
       pageCount: 0,
       offset: 0,
     });
-    expect(catalogueResults(many.slice(0, cataloguePageSize), '', 'name-asc', {}, 2)).toMatchObject(
-      { page: 1, pageCount: 1, total: cataloguePageSize },
-    );
+    expect(
+      catalogueResults(many.slice(0, cataloguePageSize), '', 'name-asc', ends, 2),
+    ).toMatchObject({ page: 1, pageCount: 1, total: cataloguePageSize });
   });
 });
