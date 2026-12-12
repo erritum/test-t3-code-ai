@@ -31,26 +31,6 @@ export function matchesPublication(release: string, source: string): boolean {
   return periodFormats.some((pattern) => pattern.exec(suffix)?.[0] === suffix);
 }
 
-/** Keep the first matching row in feed order, never sort by a timestamp. */
-export function releaseCalendarRanks(
-  entries: readonly ReleaseEntry[],
-  definitions: readonly SeriesDefinition[],
-  now = Date.now(),
-): Record<string, number> {
-  const published = entries.filter((entry) => Date.parse(entry.date) <= now);
-  const ranks = Object.entries(
-    Object.fromEntries(
-      definitions.map(({ id, sourcePage }) => [
-        id,
-        published.findIndex(({ url }) => matchesPublication(url, sourcePage)),
-      ]),
-    ),
-  );
-  return Object.fromEntries(
-    ranks.filter(([, rank]) => rank >= 0).sort(([a], [b]) => a.localeCompare(b)),
-  );
-}
-
 export function renderGeneratedSnapshots(definitions: SeriesDefinition[]): string {
   const ordered = [...definitions].sort((a, b) => a.id.localeCompare(b.id));
   if (new Set(ordered.map((definition) => definition.id)).size !== ordered.length)
@@ -225,11 +205,7 @@ export async function syncReleases(options: SyncOptions) {
     await writeFile(extraPath, `${JSON.stringify(extras, null, 2)}\n`, 'utf8');
     await writeFile(generatedPath, renderGeneratedSnapshots(extras), 'utf8');
   }
-  return {
-    ...stats,
-    skippedReleases,
-    ranks: releaseCalendarRanks(entries, definitions, options.now),
-  };
+  return { ...stats, skippedReleases };
 }
 
 async function main() {
@@ -243,12 +219,7 @@ async function main() {
     extraPath: resolve('packages/core/src/extra-series.json'),
     generatedPath: resolve('apps/explorer/src/generated-snapshots.ts'),
   });
-  const { skippedReleases, ranks, ...counts } = stats;
-  const rankFile = resolve('packages/core/src/release-calendar-ranks.json');
-  const rankJson = `${JSON.stringify(ranks, null, 2)}\n`;
-  if ((await readOptional(rankFile))?.replaceAll('\r\n', '\n') !== rankJson) {
-    await writeFile(rankFile, rankJson, 'utf8');
-  }
+  const { skippedReleases, ...counts } = stats;
   const skippedByCategory = Object.fromEntries(
     (
       [

@@ -32,11 +32,11 @@ await sort.selectOption('name-desc');
 await page.getByText(/^Page 1 of/).waitFor();
 if ((await cards.first().getAttribute('aria-label')) === firstPage)
   throw new Error('Reversing name order did not change the first result');
-await sort.selectOption('release-newest');
+await sort.selectOption({ label: 'Latest data period first' });
 const newest = await cards.first().getAttribute('aria-label');
-await sort.selectOption('release-oldest');
+await sort.selectOption({ label: 'Oldest data period first' });
 if ((await cards.first().getAttribute('aria-label')) === newest)
-  throw new Error('Reversing release order did not change the first result');
+  throw new Error('Reversing data period order did not change the first result');
 await next.click();
 await search.fill('no-such-statistic-test');
 await page.getByText('No matching statistics').waitFor();

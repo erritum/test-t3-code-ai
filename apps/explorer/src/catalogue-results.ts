@@ -1,10 +1,11 @@
 import type { SeriesDefinition } from '../../../packages/core/src/catalog';
+import { periodIndex, type Snapshot } from '../../../packages/core/src/domain';
 
 export const catalogueSortOptions = [
   { value: 'name-asc', label: 'Name A–Z' },
   { value: 'name-desc', label: 'Name Z–A' },
-  { value: 'release-newest', label: 'Newest ABS release first' },
-  { value: 'release-oldest', label: 'Oldest ABS release first' },
+  { value: 'period-newest', label: 'Latest data period first' },
+  { value: 'period-oldest', label: 'Oldest data period first' },
 ] as const;
 
 export type CatalogueSort = (typeof catalogueSortOptions)[number]['value'];
@@ -15,11 +16,30 @@ function compareName(a: SeriesDefinition, b: SeriesDefinition) {
   return names.compare(a.title, b.title) || (a.id < b.id ? -1 : Number(a.id > b.id));
 }
 
+export function latestDataPeriodEnds(
+  definitions: readonly SeriesDefinition[],
+  snapshots: Readonly<Partial<Record<string, Pick<Snapshot, 'observations'>>>>,
+): ReadonlyMap<string, number> {
+  const ends = new Map<string, number>();
+  for (const { id, frequency } of definitions) {
+    if (!Object.hasOwn(snapshots, id)) continue;
+    for (const { period, value } of snapshots[id]?.observations ?? []) {
+      if (value === null) continue;
+      const index = periodIndex(period, frequency);
+      if (index === null) continue;
+      // Compare both frequencies on the same scale: the last month of the period.
+      const end = frequency === 'quarterly' ? index * 3 + 2 : index;
+      if (end > (ends.get(id) ?? -1)) ends.set(id, end);
+    }
+  }
+  return ends;
+}
+
 export function catalogueResults(
   definitions: readonly SeriesDefinition[],
   query: string,
   sort: CatalogueSort,
-  ranks: Readonly<Record<string, number>>,
+  periodEnds: ReadonlyMap<string, number>,
   requestedPage: number,
 ) {
   const term = query.trim().toLowerCase();
@@ -28,19 +48,14 @@ export function catalogueResults(
       .toLowerCase()
       .includes(term),
   );
-  const rank = (id: string) => {
-    if (!Object.hasOwn(ranks, id)) return undefined;
-    const value = ranks[id];
-    return Number.isSafeInteger(value) && value >= 0 ? value : undefined;
-  };
   results.sort((a, b) => {
     if (sort === 'name-asc') return compareName(a, b);
     if (sort === 'name-desc') return compareName(b, a);
-    const aRank = rank(a.id);
-    const bRank = rank(b.id);
-    if (aRank === undefined) return bRank === undefined ? compareName(a, b) : 1;
-    if (bRank === undefined) return -1;
-    return (sort === 'release-oldest' ? bRank - aRank : aRank - bRank) || compareName(a, b);
+    const aEnd = periodEnds.get(a.id);
+    const bEnd = periodEnds.get(b.id);
+    if (aEnd === undefined) return bEnd === undefined ? compareName(a, b) : 1;
+    if (bEnd === undefined) return -1;
+    return (sort === 'period-oldest' ? aEnd - bEnd : bEnd - aEnd) || compareName(a, b);
   });
   const pageCount = Math.ceil(results.length / cataloguePageSize);
   const page = Math.min(Math.max(1, requestedPage), Math.max(1, pageCount));

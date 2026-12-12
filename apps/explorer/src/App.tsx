@@ -27,8 +27,12 @@ import {
   type Snapshot,
 } from '../../../packages/core/src/domain';
 import { seriesDefinitions } from '../../../packages/core/src/catalog';
-import releaseRanks from '../../../packages/core/src/release-calendar-ranks.json';
-import { catalogueResults, catalogueSortOptions, type CatalogueSort } from './catalogue-results';
+import {
+  catalogueResults,
+  catalogueSortOptions,
+  latestDataPeriodEnds,
+  type CatalogueSort,
+} from './catalogue-results';
 import { Chart } from './Chart';
 import { chartAxisDescription } from './chart-model';
 import { generatedSnapshots } from './generated-snapshots';
@@ -43,6 +47,7 @@ const snapshots: Record<string, Snapshot> = {
   'gross-domestic-product': gdp,
   ...generatedSnapshots,
 };
+const periodEnds = latestDataPeriodEnds(seriesDefinitions, snapshots);
 const format = (value: number | null, decimals: number) =>
   value === null
     ? 'Not available'
@@ -174,7 +179,7 @@ export default function App() {
     seriesDefinitions,
     query,
     catalogueSort,
-    releaseRanks,
+    periodEnds,
     cataloguePage,
   );
 
