@@ -9,7 +9,7 @@ Evidence reviewed on 2026-12-11 for [release blocker #31](https://github.com/err
 | Rollback | The [supervised rollback drill](https://github.com/erritum/test-t3-code-ai/issues/31#issuecomment-7607686238) restored a known-good build and passed signed-out Access and authenticated chart checks. This does not make every deployment recoverable or establish a backup retention policy. |
 | Archive recovery | Downloaded the [signed staging archive](https://github.com/erritum/test-t3-code-ai/actions/runs/48716646644), verified both attestations and restored four files into an empty local directory. The web smoke passed against the recovered files with the archived browser headers applied. This was a local restore, not a deploy or a backup of user data. |
 | Manual alerting | The owner received email for the [intentionally failing notification drill](https://github.com/erritum/test-t3-code-ai/actions/runs/48696385243). No authenticated probe was run during that drill. |
-| Scheduled monitoring and alerts | The opt-in monitor setting was enabled. No scheduled run was present in hosted history at review time. Scheduled execution and failure delivery are unverified; the manual dispatch evidence below does not establish either. |
+| Scheduled monitoring and alerts | A [scheduled monitor run](https://github.com/erritum/test-t3-code-ai/actions/runs/48844650887) passed the signed-out and authenticated checks. Scheduled failure delivery still needs the [separate alert drill](../private-staging-review-scope.md#scheduled-alert-drill). |
 
 ## Initial synthetic timing sample
 
@@ -29,6 +29,6 @@ Nearest-rank p75: **678 ms** for homepage DOM ready and **832 ms** for the first
 
 ## Outstanding release sign-off
 
-- Confirm a scheduled monitor run and deliver a scheduled failure alert to the named operator. If GitHub does not deliver scheduled runs consistently, review a separate monitored scheduler or uptime provider before relying on it for release.
+- Confirm a scheduled failure alert reaches the intended operator. If GitHub does not deliver scheduled runs consistently, review a separate monitored scheduler or uptime provider before relying on it for release.
 - Arrange an independent reviewer with written authorization for the private staging environment only. Record the deployed version, allowed assets, time window, approved test identities, excluded third parties, how to stop the test, and where to send sanitized findings. Record remediation and independent retest. A repo maintainer's CI run is not independent assessment.
 - The [Android verification build](../android-verification.md) and standalone emulator smoke passed. The separate [iOS simulator verification build](../ios-verification.md) needs a hosted run and runtime smoke. Confirm native release scope, verify production-signed device builds and applicable access controls, and record recovery and artifact retention for launch. There is currently no persistent application database to restore.
