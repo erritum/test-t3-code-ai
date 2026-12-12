@@ -195,12 +195,19 @@ it('updates an existing statistic, onboards a reviewed new series, and does not 
 it('records safe, actionable skipped URLs without including external titles or malformed links', async () => {
   const root = await mkdtemp(join(tmpdir(), 'release-sync-skipped-'));
   try {
-    const unknown = 'https://www.abs.gov.au/statistics/economy/unmapped/2026';
+    const unknown = 'https://www.abs.gov.au/statistics/economy/unmapped/sep-2026';
+    const article = 'https://www.abs.gov.au/articles/some-feature';
+    const media = 'https://www.abs.gov.au/media-centre/media-releases/some-statement';
+    const microdata =
+      'https://www.abs.gov.au/statistics/microdata-tablebuilder/available-microdata-tablebuilder/example';
     const future = 'https://www.abs.gov.au/statistics/economy/future/2027';
     const result = await syncReleases({
       entries: [
         { ...entry(unknown), title: 'untrusted private text' },
         entry(unknown),
+        entry(article),
+        entry(media),
+        entry(microdata),
         { ...entry(future), date: '2027-01-01T00:00:00Z' },
         entry('https://evil.example/credentials'),
       ],
@@ -214,10 +221,38 @@ it('records safe, actionable skipped URLs without including external titles or m
       pause: async () => {},
       now: Date.parse('2026-12-11'),
     });
-    expect(result).toMatchObject({ releases: 4, invalid: 1, duplicates: 1, skipped: 2 });
+    expect(result).toMatchObject({ releases: 7, invalid: 1, duplicates: 1, skipped: 5 });
     expect(result.skippedReleases).toEqual([
-      { url: unknown, reason: 'no-reviewed-mapping' },
-      { url: future, reason: 'not-yet-released' },
+      {
+        url: unknown,
+        publication: 'https://www.abs.gov.au/statistics/economy/unmapped',
+        category: 'unmapped-statistics',
+        reason: 'no-reviewed-mapping',
+      },
+      {
+        url: article,
+        publication: article,
+        category: 'article',
+        reason: 'non-series-publication',
+      },
+      {
+        url: media,
+        publication: media,
+        category: 'media-release',
+        reason: 'non-series-publication',
+      },
+      {
+        url: microdata,
+        publication: microdata,
+        category: 'microdata-or-tablebuilder',
+        reason: 'non-series-publication',
+      },
+      {
+        url: future,
+        publication: 'https://www.abs.gov.au/statistics/economy/future',
+        category: 'future',
+        reason: 'not-yet-released',
+      },
     ]);
     expect(JSON.stringify(result)).not.toContain('untrusted private text');
     expect(JSON.stringify(result)).not.toContain('evil.example');

@@ -53,8 +53,50 @@ export function renderGeneratedSnapshots(definitions: SeriesDefinition[]): strin
 
 export type SkippedRelease = {
   url: string;
-  reason: 'not-yet-released' | 'no-reviewed-mapping';
+  publication: string;
+  category:
+    | 'future'
+    | 'article'
+    | 'media-release'
+    | 'microdata-or-tablebuilder'
+    | 'methodology-or-reference'
+    | 'unmapped-statistics';
+  reason: 'not-yet-released' | 'non-series-publication' | 'no-reviewed-mapping';
 };
+
+export function classifySkippedRelease(url: string, future: boolean): Omit<SkippedRelease, 'url'> {
+  const parsed = new URL(url);
+  const parts = parsed.pathname.split('/').filter(Boolean);
+  const publicationPath =
+    parts.length > 2 &&
+    periodFormats.some(
+      (pattern) => pattern.exec(parts.at(-1)!.toLowerCase())?.[0] === parts.at(-1)!.toLowerCase(),
+    )
+      ? `/${parts.slice(0, -1).join('/')}`
+      : parsed.pathname;
+  const publication = `https://www.abs.gov.au${publicationPath}`;
+  if (future) {
+    return { publication, category: 'future', reason: 'not-yet-released' };
+  }
+  if (parts[0] === 'articles') {
+    return { publication, category: 'article', reason: 'non-series-publication' };
+  }
+  if (parts[0] === 'media-centre') {
+    return { publication, category: 'media-release', reason: 'non-series-publication' };
+  }
+  if (parts[1] === 'microdata-tablebuilder') {
+    return { publication, category: 'microdata-or-tablebuilder', reason: 'non-series-publication' };
+  }
+  if (
+    parts[1] === 'detailed-methodology-information' ||
+    parts[1] === 'classifications' ||
+    parts[1] === 'standards' ||
+    parts[1] === 'research'
+  ) {
+    return { publication, category: 'methodology-or-reference', reason: 'non-series-publication' };
+  }
+  return { publication, category: 'unmapped-statistics', reason: 'no-reviewed-mapping' };
+}
 
 type SyncOptions = {
   entries: ReleaseEntry[];
@@ -111,7 +153,7 @@ export async function syncReleases(options: SyncOptions) {
     seen.add(entry.url);
     if (Date.parse(entry.date) > (options.now ?? Date.now())) {
       stats.skipped++;
-      skippedReleases.push({ url: entry.url, reason: 'not-yet-released' });
+      skippedReleases.push({ url: entry.url, ...classifySkippedRelease(entry.url, true) });
       continue;
     }
     const applicable = [
@@ -122,7 +164,7 @@ export async function syncReleases(options: SyncOptions) {
     ].filter((definition) => matchesPublication(entry.url, definition.sourcePage));
     if (!applicable.length) {
       stats.skipped++;
-      skippedReleases.push({ url: entry.url, reason: 'no-reviewed-mapping' });
+      skippedReleases.push({ url: entry.url, ...classifySkippedRelease(entry.url, false) });
       continue;
     }
     stats.matched++;
@@ -177,20 +219,52 @@ async function main() {
     generatedPath: resolve('apps/explorer/src/generated-snapshots.ts'),
   });
   const { skippedReleases, ...counts } = stats;
+  const skippedByCategory = Object.fromEntries(
+    (
+      [
+        'unmapped-statistics',
+        'article',
+        'media-release',
+        'microdata-or-tablebuilder',
+        'methodology-or-reference',
+        'future',
+      ] as const
+    ).map((category) => [
+      category,
+      skippedReleases.filter((item) => item.category === category).length,
+    ]),
+  );
+  const unmappedPublications = [
+    ...new Set(
+      skippedReleases
+        .filter((item) => item.category === 'unmapped-statistics')
+        .map((item) => item.publication),
+    ),
+  ].sort();
   const skippedReport = process.env.ABS_SKIPPED_REPORT;
   if (skippedReport) {
     await writeFile(
       skippedReport,
-      `${JSON.stringify({ version: 1, invalidCount: counts.invalid, entries: skippedReleases }, null, 2)}\n`,
+      `${JSON.stringify(
+        {
+          version: 2,
+          invalidCount: counts.invalid,
+          countsByCategory: skippedByCategory,
+          unmappedPublications,
+          entries: skippedReleases,
+        },
+        null,
+        2,
+      )}\n`,
       'utf8',
     );
   }
-  console.log(JSON.stringify({ pages: calendar.pages, ...counts }));
+  console.log(JSON.stringify({ pages: calendar.pages, ...counts, skippedByCategory }));
   const summary = process.env.GITHUB_STEP_SUMMARY;
   if (summary)
     await writeFile(
       summary,
-      `## ABS latest releases sync\n\nPages: ${calendar.pages}; releases: ${stats.releases}; matched: ${stats.matched}; skipped: ${stats.skipped}; invalid: ${stats.invalid}; duplicates: ${stats.duplicates}; created: ${stats.created}; updated: ${stats.updated}; unchanged: ${stats.unchanged}; failed: ${stats.failed}.\n\nReview unmapped entries at ${'https://www.abs.gov.au/release-calendar/latest-releases'}. A skipped release was not added.\n`,
+      `## ABS latest releases sync\n\nPages: ${calendar.pages}; releases: ${stats.releases}; matched: ${stats.matched}; skipped: ${stats.skipped}; invalid: ${stats.invalid}; duplicates: ${stats.duplicates}; created: ${stats.created}; updated: ${stats.updated}; unchanged: ${stats.unchanged}; failed: ${stats.failed}.\n\nSkipped breakdown: unmapped statistics ${skippedByCategory['unmapped-statistics']} (${unmappedPublications.length} unique publications); articles ${skippedByCategory.article}; media releases ${skippedByCategory['media-release']}; microdata/TableBuilder ${skippedByCategory['microdata-or-tablebuilder']}; methodology/reference ${skippedByCategory['methodology-or-reference']}; future ${skippedByCategory.future}.\n\nReview unmapped entries at ${'https://www.abs.gov.au/release-calendar/latest-releases'}. A skipped release was not added.\n`,
       { flag: 'a' },
     );
 }
